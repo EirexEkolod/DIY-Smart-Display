@@ -187,6 +187,8 @@ body:not(.bocka) .vara .prick{display:none}
 .mork #uvBlock{background:rgba(255,255,255,.07)}
 
 /* Till Signe */
+#kMus{flex:none;width:19%;margin-right:1rem;background-repeat:no-repeat;background-position:center bottom;background-size:contain;background-origin:content-box;padding:1.2rem .8rem 1.1rem}
+.utanmus #kMus{display:none}
 #kBrev{flex:1.1;margin-right:1rem;display:flex;flex-direction:column}
 #brev{padding-top:1.5rem}
 .brevdag{font-size:1rem;font-weight:600;color:#5f5a56;margin-bottom:.7rem}
@@ -389,9 +391,11 @@ body:not(.bocka) .vara .prick{display:none}
 .staende #ssKnapp span{display:none}
 .staende #flikar #las svg{margin:0}
 .staende #las span{display:none}
-.staende #signe{flex-direction:column}
-.staende #kBrev{margin:0 0 1rem}
-.staende #kBild{flex:1.2}
+.staende #signe{flex-wrap:wrap;align-content:stretch}
+.staende #kMus{width:26%;height:calc(40% - 1rem);margin:0 1rem 1rem 0}
+.staende #kBrev{flex:1;height:calc(40% - 1rem);margin:0 0 1rem}
+.staende #kBild{flex:none;width:100%;height:60%}
+.staende.utanmus #kBrev{width:100%}
 .staende #listor #kUpp{width:100%;margin-right:0}
 .staende #kSl,.staende #kGlob{width:calc(50% - 1rem);height:calc(33.3% - 1rem)}
 .staende #kKlk{width:calc(30% - 1rem);height:calc(33.3% - 1rem)}
@@ -425,7 +429,8 @@ body:not(.bocka) .vara .prick{display:none}
 .smal #flikar div{max-width:calc(100% - 7.2rem);margin-right:3.6rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .smal #flikar #kugge{right:.6rem;background:#ddd6cd}
 .smal.mork #flikar #kugge{background:#2d2724}
-.smal #kBrev{margin:0 0 1rem}
+.smal #kBrev{margin:0 0 1rem;height:auto}
+.smal #kMus{width:100%;height:16rem;margin:0 0 1rem}
 .smal #kBild{height:75vw;margin-bottom:1rem}
 .smal #flikar #ssKnapp{display:none}
 .smal #flikar #las{left:.6rem;padding:0;width:3rem;justify-content:center;background:#ddd6cd}
@@ -488,6 +493,7 @@ body:not(.bocka) .vara .prick{display:none}
     <div class="lista kort erbj" id="kIca"><h2><span class="ehuvud"><img class="elogga" src="logga-ica.svg" alt="ICA" data-hel="ICA Supermarket Globen"><span>Supermarket Globen</span></span><span class="antal" id="nIca"></span></h2><div class="esub" id="sIca"></div><div class="rulla" id="ica"></div><div class="not" id="notIca"></div></div>
   </div>
   <div id="signe" class="sida">
+    <div class="kort" id="kMus" role="img" aria-label="Mus med halsduk"></div>
     <div class="kort" id="kBrev"><div class="rulla" id="brev"></div><div class="not" id="notBrev"></div></div>
     <div class="kort" id="kBild"><div id="bild"></div><div id="bildtext"></div></div>
   </div>
@@ -1623,6 +1629,16 @@ function exSigne() {
   return { ex: true, fel: {}, bilder: [], delad: null, meddelande: { datum: d(0), text: 'God morgon! Ikväll lagar jag din favoritsoppa, så kom hem hungrig.' },
     tidigare: [{ datum: d(-1), text: 'Lycka till med presentationen idag. Du kommer att vara jättebra.' }, { datum: d(-2), text: 'Tack för igår, det var den bästa kvällen på länge.' }] };
 }
+/* ---------- Musen på Till Signe ----------
+   Bilden mus.png ligger i GitHub-arkivet bredvid index.html. Saknas den visas inte rutan. */
+(function () {
+  var b = new Image();
+  b.onload = function () { $('kMus').style.backgroundImage = 'url(mus.png)'; document.body.classList.remove('utanmus'); };
+  b.onerror = function () { document.body.classList.add('utanmus'); };
+  document.body.classList.add('utanmus');
+  b.src = 'mus.png';
+})();
+
 /* ---------- Veckans erbjudanden ---------- */
 // Loggorna ligger i GitHub-arkivet bredvid index.html. Saknas en fil visas hela butiksnamnet i stället.
 Array.prototype.forEach.call(document.querySelectorAll('.elogga'), function (img) {
