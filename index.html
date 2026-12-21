@@ -18,16 +18,34 @@ body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"H
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;-webkit-appearance:none}
 button:focus,input:focus,select:focus{outline:2px solid #1f6fd1;outline-offset:2px}
+/* Ringen visas bara när man styr med tangentbord */
+.peka button:focus{outline:0}
 svg{display:block}
 
 #app{display:flex;flex-direction:column;height:100%;padding:1.5rem 1.125rem 1.125rem}
 #topp{display:flex;flex:none;height:19rem;margin-bottom:1rem}
-#tid{flex:none;width:17.5rem;padding:.2rem 1rem 0 .5rem;display:flex;flex-direction:column}
-#klocka{font-size:5.9rem;font-weight:200;line-height:1;letter-spacing:-.04em;margin-left:-.35rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-#veckodag{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;margin-top:.9rem}
-#datum{font-size:1.15rem;color:#55504c}
-#fot{margin-top:auto;display:flex;align-items:center;font-size:.9rem;color:#55504c}
-#kugge{width:2.75rem;height:2.75rem;border-radius:50%;background:#f6f2ec;margin-right:.75rem;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 .15rem .5rem rgba(88,66,52,.18)}
+#tid{flex:none;width:17.5rem;margin-right:1rem;display:flex;flex-direction:column}
+#kTid,#kNat{flex:1;min-height:0;display:flex;flex-direction:column;padding:.8rem 1.1rem .75rem}
+#kTid{margin-bottom:1rem}
+#klocka{font-size:3.2rem;font-weight:200;line-height:1;letter-spacing:-.04em;margin-left:-.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+#veckodag{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-top:.35rem}
+#datum{font-size:.92rem;color:#55504c}
+#fot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:#55504c;min-height:1.6rem}
+#fot #status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:.4rem}
+#kNat{cursor:pointer}
+.nhuvud{display:flex;justify-content:space-between;align-items:center;font-size:1rem;font-weight:600}
+.netik{font-size:.74rem;font-weight:600;padding:.08rem .5rem;border-radius:.6rem}
+.netik.bra{background:rgba(46,150,85,.17);color:#1d6b3c}
+.netik.okej{background:rgba(255,178,62,.32);color:#8a5200}
+.netik.dalig{background:rgba(200,60,40,.14);color:#a52f19}
+.nrad{display:flex;align-items:baseline;margin-top:.15rem;white-space:nowrap}
+.nrad b{font-size:2.3rem;font-weight:300;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;margin-right:.4rem}
+.nrad span{font-size:.85rem;color:#55504c}
+.nsub{font-size:.76rem;color:#55504c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#natKurva{flex:1;min-height:1.2rem;margin-top:.3rem;position:relative}
+#natKurva svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.matar #natFart{opacity:.4}
+#flikar #kugge{position:absolute;right:0;top:0;width:3rem;height:3rem;padding:0;border-radius:50%;background:rgba(255,255,255,.45);color:#55504c;display:flex;align-items:center;justify-content:center}
 #kugge svg{width:1.35rem;height:1.35rem}
 
 .kort{background:#efe9e1;background-image:linear-gradient(170deg,#faf7f2,#e9e2d9);border-radius:1.5rem;box-shadow:0 .5rem 1.3rem rgba(88,60,48,.2),inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
@@ -62,7 +80,6 @@ svg{display:block}
 .dag .spann i{position:absolute;top:0;bottom:0;border-radius:.2rem;background:#ffb23e}
 .dag .uv{width:3.5rem;text-align:right;font-size:.88rem;color:#5f5a56}
 
-#listor{flex:1;min-height:0;display:flex}
 .lista{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:1rem}
 #kKal{flex:1.25;margin-right:0}
 .lista h2{flex:none;font-size:1.3rem;font-weight:600;letter-spacing:-.02em;padding:1rem 1.2rem .55rem;display:flex;align-items:center;justify-content:space-between}
@@ -77,24 +94,176 @@ svg{display:block}
 .rad .sub{font-size:.88rem;color:#5f5a56;margin-top:.05rem}
 .prick{flex:none;width:.8rem;height:.8rem;border-radius:50%;border:.14rem solid #a39a92;margin:.34rem .7rem 0 0}
 .p4{border-color:#cf3f26;background:#cf3f26}.p3{border-color:#f08c00;background:#f08c00}.p2{border-color:#2f7bd6;background:#2f7bd6}
-.vara .prick{display:none}
+body:not(.bocka) .vara .prick{display:none}
 .vara .rad{font-size:1.18rem;padding:.55rem 0}
 .tomt{color:#5f5a56;font-size:1.05rem;padding:.4rem 0}
 .not{flex:none;font-size:.88rem;color:#5f5a56;padding:.5rem 1.2rem .7rem;border-top:1px solid rgba(60,50,40,.1)}
 .not.fel{color:#a52f19}
 
-#vecka{flex:none;display:flex;padding:0 .8rem .5rem}
-#vecka button{flex:1;min-width:0;margin:0 .15rem;padding:.35rem 0 .4rem;border-radius:.9rem;font-size:.85rem;color:#5f5a56;text-align:center}
-#vecka b{display:block;font-size:1.2rem;font-weight:600;color:#17181c}
-#vecka i{display:block;width:.36rem;height:.36rem;border-radius:50%;margin:.15rem auto 0;background:transparent}
-#vecka .har i{background:#e08a00}
-#vecka .idag{background:rgba(255,255,255,.65)}
-#vecka .vald{background:#17181c;color:#e6dfd6}
-#vecka .vald b{color:#fff}
+.vecka{flex:none;display:flex;padding:0 .8rem .5rem}
+.vecka button{flex:1;min-width:0;margin:0 .15rem;padding:.35rem 0 .4rem;border-radius:.9rem;font-size:.85rem;color:#5f5a56;text-align:center}
+.vecka b{display:block;font-size:1.2rem;font-weight:600;color:#17181c}
+.vecka i{display:block;width:.36rem;height:.36rem;border-radius:50%;margin:.15rem auto 0;background:transparent}
+.vecka .har i{background:#e08a00}
+.vecka .idag{background:rgba(255,255,255,.65)}
+.vecka .vald{background:#17181c;color:#e6dfd6}
+.vecka .vald b{color:#fff}
 .kalrad .klock{flex:none;width:4.1rem;white-space:nowrap;font-size:1rem;font-weight:600;padding-top:.06rem}
 .kalrad .band{flex:none;width:.28rem;border-radius:.2rem;margin-right:.7rem;background:#2f7bd6}
 
-#exempel{display:none;padding:.35rem .8rem;border-radius:1rem;background:#ffb23e;color:#17181c;font-weight:600;font-size:.9rem;min-height:2.2rem}
+#sidor{flex:1;min-height:0;display:flex;position:relative}
+.sida{flex:1;min-height:0;display:none}
+.sida.visa{display:flex}
+#flikar{flex:none;display:flex;justify-content:center;margin-top:.75rem;position:relative}
+#flikar #ssKnapp{position:absolute;right:3.6rem;top:0;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
+#flikar #ssKnapp svg{width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
+/* Skärmsläckare */
+#ss{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:#000;cursor:pointer;overflow:hidden}
+#ss.visa{display:block}
+.ssbild{position:absolute;top:0;left:0;right:0;bottom:0;background-position:center;background-repeat:no-repeat;background-size:cover;opacity:0;-webkit-transition:opacity 1.6s;transition:opacity 1.6s}
+.ssbild.hel{background-size:contain}
+.ssbild.syns{opacity:1}
+#ssText{position:absolute;left:10%;right:10%;top:45%;text-align:center;color:#d9d2ca;font-size:1.1rem}
+#ssTid{position:absolute;left:2.2rem;bottom:1.8rem;color:#fff;text-shadow:0 .1rem .8rem rgba(0,0,0,.65)}
+#ssTid b{display:block;font-size:4.2rem;font-weight:200;line-height:1;letter-spacing:-.03em}
+#ssTid span{display:block;font-size:1.25rem;margin-top:.3rem}
+#flikar #las{position:absolute;left:0;top:0;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
+#flikar #las svg{width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
+#flikar #las.upp{background:#17181c;color:#fff}
+.bocka .rad{cursor:pointer}
+.bocka .prick{width:1.5rem;height:1.5rem;margin:-.1rem .65rem 0 0;border-width:.16rem;background:transparent;display:block}
+.bocka .vara .prick{border-color:#a39a92}
+.bockad .mitt{text-decoration:line-through;color:#8c837b}
+.bockad .prick{background:#2b8a3e;border-color:#2b8a3e}
+.angra{flex:none;align-self:center;margin-left:.6rem;font-size:.9rem;font-weight:600;padding:.3rem .7rem;border-radius:1rem;background:rgba(60,50,40,.12);color:#17181c}
+.bockfel .sub{color:#a52f19}
+#flikar div{display:flex;padding:.2rem;border-radius:1.6rem;background:rgba(255,255,255,.45)}
+#flikar button{height:2.6rem;padding:0 1.15rem;border-radius:1.3rem;font-size:.98rem;font-weight:600;color:#55504c;display:flex;align-items:center;white-space:nowrap}
+#flikar .aktiv{background:#fff;color:#17181c;box-shadow:0 .1rem .35rem rgba(88,66,52,.22)}
+#flikar i{display:none;width:.55rem;height:.55rem;border-radius:50%;background:#e08a00;margin-left:.5rem}
+#flikar .varning i{display:block}
+
+/* Lämna hemmet visar bara vädret överst, Till Signe ingenting */
+.utantopp #topp{display:none}
+.sig .dagens{font-size:2.8rem}
+.sig .dagens.lang{font-size:2.05rem}
+.sig .dagens.langre{font-size:1.55rem}
+
+/* Lämna hemmet: fem kort i två rader */
+#ute{flex-wrap:wrap;align-content:flex-start;margin:0 -1rem -1rem 0}
+#ute > .kort{flex:none;margin:0 1rem 1rem 0;height:calc(50% - 1rem)}
+#kKlk{width:calc(17% - 1rem)}
+#kVad{width:calc(27% - 1rem)}
+#kSl{width:calc(29% - 1rem)}
+#kGlob{width:calc(27% - 1rem)}
+#kKlk{display:flex;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
+#kKlk b{font-size:2.75rem;font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#kKlk span{font-size:1.2rem;font-weight:600;margin-top:.6rem}
+#kKlk em{font-style:normal;font-size:.92rem;color:#55504c;margin-top:.1rem}
+.mork #kKlk em{color:#b7ada4}
+#kIhag{width:calc(38% - 1rem)}
+#kKalG{width:calc(62% - 1rem);display:flex;flex-direction:column}
+#kVad{display:flex;flex-direction:column;padding:1rem 1rem .9rem}
+#uvNu{display:flex;align-items:center;padding-right:1.6rem}
+#uvNu em{white-space:nowrap}
+#uvNu span{white-space:nowrap;font-size:.8rem}
+#uvNu .ikon{width:3.2rem;height:3.2rem;margin:0 .45rem 0 -.25rem;flex:none}
+#uvNu b{font-size:2.7rem;font-weight:300;letter-spacing:-.04em;line-height:1}
+#uvNu div{min-width:0}
+#uvNu span{display:block;font-size:.88rem;color:#5f5a56}
+#uvNu em{display:block;font-style:normal;font-size:.98rem;font-weight:600}
+#uvMatt{margin-top:.5rem}
+#uvMatt div{display:flex;justify-content:space-between;font-size:.88rem;padding-top:.15rem}
+#uvMatt span{color:#5f5a56}
+#uvMatt b{font-weight:600}
+#uvBlock{flex:1;min-height:0;display:flex;align-items:center;margin-top:.6rem;padding:.35rem .1rem;border-radius:.9rem;background:rgba(255,255,255,.5)}
+#uvBlock .tim{font-size:.75rem}
+#uvBlock .ikon{width:1.4rem;height:1.4rem}
+#uvBlock .t{font-size:.98rem}
+#uvBlock .stapel{width:1.2rem;height:1.6rem}
+#uvBlock .regn,#uvBlock .u{font-size:.7rem;white-space:nowrap}
+#uvNu .fel{font-size:1rem;font-weight:600}
+.mork #uvNu span,.mork #uvMatt span{color:#b7ada4}
+.mork #uvBlock{background:rgba(255,255,255,.07)}
+
+/* Till Signe */
+#kBrev{flex:1.1;margin-right:1rem;display:flex;flex-direction:column}
+#brev{padding-top:1.5rem}
+.brevdag{font-size:1rem;font-weight:600;color:#5f5a56;margin-bottom:.7rem}
+.dagens{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:2.35rem;line-height:1.28;letter-spacing:-.01em;white-space:pre-line;word-wrap:break-word;overflow-wrap:break-word}
+.dagens.lang{font-size:1.75rem;line-height:1.35}
+.dagens.langre{font-size:1.35rem;line-height:1.45}
+.dagens.inget{color:#8c837b;font-size:1.6rem}
+.brevrad{display:flex;padding:.55rem 0;border-bottom:1px solid rgba(60,50,40,.1)}
+.brevrad:last-child{border-bottom:0}
+.brevrad .klock{flex:none;width:4.6rem;font-size:.9rem;font-weight:600;color:#5f5a56;padding-top:.2rem}
+.brevrad .mitt{flex:1;min-width:0;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.4;white-space:pre-line;word-wrap:break-word;overflow-wrap:break-word}
+#brev .grupp{padding-top:1.6rem}
+#kBild{flex:1;position:relative;background:#e3dbd1}
+#bild{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:center;-webkit-transition:opacity .5s;transition:opacity .5s}
+#bild.dold{opacity:0}
+#bildtext{position:absolute;left:1.5rem;right:1.5rem;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);text-align:center;font-size:1.05rem;color:#5f5a56}
+
+/* Lämna hemmet */
+#inkop #kMat{flex:.8}
+#inkop .erbj{flex:1}
+#inkop #kIca{margin-right:0}
+#inkop #mat{padding-top:.3rem}
+.esub{flex:none;font-size:.88rem;color:#5f5a56;padding:0 1.2rem .45rem;margin-top:-.25rem}
+.esub.gammal{color:#a52f19}
+.erad{align-items:center}
+.erad .namn{font-weight:600}
+.epris{flex:none;text-align:right;margin-left:.6rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
+.epris small{display:block;font-weight:400;font-size:.78rem;color:#5f5a56}
+.chips{margin-top:.15rem}
+.chip{display:inline-block;font-size:.74rem;font-weight:600;padding:.08rem .45rem;border-radius:.6rem;margin:.15rem .3rem 0 0}
+.chip.pa{background:rgba(46,150,85,.17);color:#1d6b3c}
+.chip.medl{background:rgba(40,105,190,.13);color:#1f5a9e}
+.chip.klipp{background:rgba(255,178,62,.32);color:#8a5200}
+.eplus{flex:none;width:2.3rem;height:2.3rem;margin-left:.6rem;border-radius:50%;background:rgba(60,50,40,.09);display:flex;align-items:center;justify-content:center;color:#17181c}
+.eplus svg{width:1.05rem;height:1.05rem}
+.eplus.har{background:rgba(46,150,85,.17);color:#1d6b3c}
+.eplus.vantar{background:#ffb23e}
+#inkop #mat .rad{-webkit-column-break-inside:avoid;page-break-inside:avoid;break-inside:avoid;font-size:1.25rem;padding:.65rem 0}
+.slrad{display:flex;padding:.5rem 0;border-bottom:1px solid rgba(60,50,40,.1)}
+.slrad:first-child{padding-top:.2rem}
+.slrad:last-child{border-bottom:0}
+.marke{flex:none;width:2.3rem;height:2.3rem;border-radius:.7rem;margin-right:.8rem;color:#fff;display:flex;align-items:center;justify-content:center}
+.marke svg{width:1.4rem;height:1.4rem}
+.gron{background:#2b8a3e}.rod{background:#cc2f26}.buss{background:#1f66b8}
+.slrad .mitt{flex:1;min-width:0}
+.slrad .namn{font-size:1.12rem;font-weight:600}
+.slrad .ok{font-size:1rem;color:#2c6b37}
+.slrad .vet{font-size:1rem;color:#5f5a56}
+.stor{display:block;width:100%;text-align:left;margin-top:.25rem;padding:.35rem .75rem .4rem;border-radius:.7rem;background:#ffdf9f;color:#17181c;font-size:1.02rem;word-wrap:break-word;overflow-wrap:break-word}
+.stor b{display:block;font-weight:600}
+.stor span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:.93rem}
+.stor.oppet span{display:block}
+#lage{flex:none;border-radius:1rem;padding:.75rem .9rem;background:rgba(255,255,255,.55)}
+#lage b{display:block;font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+#lage span{display:block;font-size:1.08rem;margin-top:.2rem}
+#lage.folk{background:#ffb23e;color:#17181c}
+#lage.lugnt{background:#d5e8d3;color:#173d1c}
+#linje{flex:none;margin:1rem .2rem .2rem;position:relative;height:3.1rem}
+#linje .bas{position:absolute;left:0;right:0;top:.35rem;height:.9rem;border-radius:.45rem;background:rgba(60,50,40,.12);overflow:hidden}
+#linje .bas i{position:absolute;top:0;bottom:0;background:#f08c00}
+#linje .nu{position:absolute;top:0;width:.2rem;height:1.6rem;margin-left:-.1rem;border-radius:.1rem;background:#17181c}
+#linje em{position:absolute;top:1.65rem;font-style:normal;font-size:.85rem;color:#5f5a56;width:3rem;margin-left:-1.5rem;text-align:center}
+.arad .klock{flex:none;width:4.1rem;font-weight:600;font-size:1rem;padding-top:.06rem}
+.ute .lista h2{font-size:1.15rem}
+.ute .lista h2 > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ute .plus{width:2rem;height:2rem;margin-left:.35rem}
+.ute .antal{min-width:1.5rem;padding:.05rem .4rem;font-size:.88rem}
+.ute .lista h2,.ute .not{padding-left:1rem;padding-right:1rem}
+.ute .rulla{padding-left:1rem;padding-right:1rem}
+.ute .slrad .namn{font-size:1.02rem}
+.ute .slrad .ok,.ute .slrad .vet{font-size:.95rem}
+.ute .marke{width:2rem;height:2rem;margin-right:.65rem}
+.ute .arad .klock{width:3.4rem}
+#kIhag .rad{font-size:1.15rem;padding:.6rem 0}
+/* Vädret på Lämna hemmet: bara idag */
+
+#exempel{display:none;flex:none;padding:.15rem .6rem;border-radius:.8rem;background:#ffb23e;color:#17181c;font-weight:600;font-size:.76rem;min-height:1.6rem}
 
 /* Inställningar */
 #panel{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(40,32,28,.55);z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1.5rem}
@@ -104,51 +273,170 @@ svg{display:block}
 #ruta h3{font-size:1.1rem;margin-top:1.3rem}
 #ruta p{font-size:.95rem;color:#55504c;margin-top:.2rem}
 #ruta label{display:block;font-size:.95rem;font-weight:600;margin:.8rem 0 .25rem}
+#ruta textarea{width:100%;padding:.6rem .8rem;border-radius:.7rem;border:1px solid #a89e95;background:#fff;color:#17181c;font-size:1rem;font-family:inherit;line-height:1.4;-webkit-appearance:none;resize:vertical}
 #ruta input,#ruta select{width:100%;height:2.75rem;padding:0 .8rem;border-radius:.7rem;border:1px solid #a89e95;background:#fff;color:#17181c;font-size:1rem;-webkit-appearance:none}
 .fr{display:flex}.fr input{flex:1;min-width:0}.fr button{margin-left:.6rem}
 .kn{height:2.75rem;padding:0 1.1rem;border-radius:1.4rem;background:#fff;color:#17181c;font-weight:600;font-size:1rem;box-shadow:0 .1rem .35rem rgba(88,66,52,.25)}
 .kn.huvud{background:#17181c;color:#fff}
 #knappar{display:flex;flex-wrap:wrap;margin:1.3rem -.3rem 0}#knappar button{margin:.3rem}
+/* Lägga till */
+.hoger{display:flex;align-items:center}
+.plus{width:2.3rem;height:2.3rem;margin-left:.5rem;border-radius:50%;background:rgba(60,50,40,.09);display:flex;align-items:center;justify-content:center;color:#17181c}
+.plus svg{width:1.2rem;height:1.2rem}
+#nyPanel{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(40,32,28,.55);z-index:6;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1.5rem}
+#nyPanel.oppen{display:block}
+#nyRuta{max-width:34rem;margin:0 auto;padding:1.4rem 1.6rem 1.5rem}
+#nyRuta h2{font-size:1.45rem;letter-spacing:-.02em}
+#nyRuta p{font-size:.95rem;color:#55504c;margin-top:.2rem}
+#nyRuta label{display:block;font-size:.95rem;font-weight:600;margin:1rem 0 .3rem}
+#nyText,#nyPlats,.tider input{width:100%;height:3rem;padding:0 .9rem;border-radius:.75rem;border:1px solid #a89e95;background:#fff;color:#17181c;font-size:1.1rem;-webkit-appearance:none}
+.tider{display:flex;margin:.3rem -.4rem 0}.tider div{flex:1;margin:0 .4rem}.tider label{margin-top:.2rem!important}
+#toast{display:none;position:fixed;left:50%;bottom:4.8rem;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:7;max-width:90%;align-items:center;padding:.55rem .6rem .55rem 1.1rem;border-radius:1.6rem;background:#17181c;color:#fff;font-size:1rem;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.3)}
+#toast.visa{display:flex}
+#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast button{flex:none;margin-left:.9rem;height:2.4rem;padding:0 1rem;border-radius:1.2rem;background:#ffb23e;color:#17181c;font-weight:600}
+.val{display:flex;flex-wrap:wrap;align-items:center;margin:0 -.25rem}
+.val button,#nyDag{height:2.6rem;margin:.25rem;padding:0 1rem;border-radius:1.3rem;background:#fff;color:#17181c;font-weight:600;font-size:.98rem;box-shadow:0 .1rem .3rem rgba(88,66,52,.22);display:flex;align-items:center}
+#nyDag{border:0;font-family:inherit;-webkit-appearance:none;min-width:9.5rem}
+.val .vald,#nyDag.vald{background:#17181c;color:#fff}
+.pp{display:block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;border:.14rem solid #a39a92}
+.pp.p4{border-color:#cf3f26;background:#cf3f26}.pp.p3{border-color:#f08c00;background:#f08c00}.pp.p2{border-color:#2f7bd6;background:#2f7bd6}
+#nyTips{margin-top:.8rem!important}
+#nyBesked{min-height:1.4rem;font-weight:600;margin-top:.6rem!important;color:#17181c!important}
+#nyBesked.fel{color:#a52f19!important}
+.knapprad{display:flex;margin:1rem -.3rem 0}.knapprad button{margin:.3rem}
 #platser button{display:block;width:100%;text-align:left;padding:.7rem .3rem;border-bottom:1px solid rgba(60,50,40,.15);font-size:1rem}
 #besked{min-height:1.4rem;font-weight:600;margin-top:.8rem!important;word-wrap:break-word}
 
 /* Mörkt */
 .mork{color:#f1ece5;background:#1f1b19;background-image:linear-gradient(160deg,#2d2724,#1f1b19 60%,#171412)}
-.mork #datum,.mork #fot,.mork #kanns,.mork .matt span,.mork .tim,.mork .dag .lo,.mork .dag .uv,.mork .grupp,.mork .rad .sub,.mork .tomt,.mork .not,.mork #vecka button,.mork #ruta p{color:#b7ada4}
+.mork #datum,.mork #fot,.mork .nrad span,.mork .nsub,.mork #kanns,.mork .matt span,.mork .tim,.mork .dag .lo,.mork .dag .uv,.mork .grupp,.mork .rad .sub,.mork .tomt,.mork .not,.mork .vecka button,.mork #ruta p{color:#b7ada4}
 .mork .kort{background:#332d29;background-image:linear-gradient(170deg,#3b3430,#2d2724);box-shadow:0 .5rem 1.3rem rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
-.mork #kugge{background:#3b3430;box-shadow:none}
-.mork #timmar,.mork #vecka .idag{background:rgba(255,255,255,.07)}
-.mork .tim .t,.mork #vecka b{color:#f1ece5}
+.mork .netik.bra{background:rgba(90,200,130,.18);color:#8fe0ad}
+.mork .netik.okej{background:rgba(255,178,62,.22);color:#ffc879}
+.mork .netik.dalig{background:rgba(255,120,90,.18);color:#ff9b84}
+.mork #flikar #kugge{background:rgba(255,255,255,.07);color:#b7ada4}
+.mork #timmar,.mork .vecka .idag{background:rgba(255,255,255,.07)}
+.mork .tim .t,.mork .vecka b{color:#f1ece5}
 .mork .stapel,.mork .dag .spann{background:rgba(255,255,255,.13)}
 .mork .regn{color:#8fc0f5}
 .mork .rad,.mork .not{border-color:rgba(255,255,255,.1)}
 .mork .grupp.sen,.mork .not.fel{color:#ff9b84}
-.mork #vecka .vald{background:#f1ece5;color:#55504c}.mork #vecka .vald b{color:#17181c}
+.mork .vecka .vald{background:#f1ece5;color:#55504c}.mork .vecka .vald b{color:#17181c}
 
+.mork #flikar div{background:rgba(255,255,255,.07)}
+.mork #flikar button{color:#b7ada4}
+.mork #kBild{background:#2d2724}
+.mork .brevdag,.mork .brevrad .klock,.mork #bildtext{color:#b7ada4}
+.mork .dagens.inget{color:#8c837b}
+.mork .brevrad{border-color:rgba(255,255,255,.1)}
+.mork .plus,.mork .eplus{background:rgba(255,255,255,.1);color:#f1ece5}
+.mork .esub,.mork .epris small{color:#b7ada4}
+.mork .esub.gammal{color:#ff9b84}
+.mork .chip.pa,.mork .eplus.har{background:rgba(90,200,130,.18);color:#8fe0ad}
+.mork .chip.medl{background:rgba(110,165,240,.18);color:#a9cbf5}
+.mork .chip.klipp{background:rgba(255,178,62,.22);color:#ffc879}
+.mork .eplus.vantar{background:#ffb23e;color:#17181c}
+.mork #nyRuta p{color:#b7ada4}
+.mork #nyBesked{color:#f1ece5!important}
+.mork #nyBesked.fel{color:#ff9b84!important}
+.mork #flikar #ssKnapp{background:rgba(255,255,255,.07);color:#b7ada4}
+.mork #flikar #las{background:rgba(255,255,255,.07);color:#b7ada4}
+.mork #flikar #las.upp{background:#f1ece5;color:#17181c}
+.mork .angra{background:rgba(255,255,255,.12);color:#f1ece5}
+.mork #flikar .aktiv{background:#4a413b;color:#f1ece5;box-shadow:none}
+.mork #lage{background:rgba(255,255,255,.07)}
+.mork #lage.folk{background:#ffb23e;color:#17181c}
+.mork #lage.lugnt{background:#2c4630;color:#d3ebd2}
+.mork .slrad{border-color:rgba(255,255,255,.1)}
+.mork .slrad .ok{color:#9bd3a5}
+.mork .slrad .vet{color:#b7ada4}
+.mork .stor{background:#f3c873}
+.mork #linje .bas{background:rgba(255,255,255,.13)}
+.mork #linje .nu{background:#fff}
+.mork #linje em{color:#b7ada4}
 .mork .kn.huvud{background:#ffb23e;color:#17181c}
+
+/* Himmel i väderkorten: vit text på genomskinliga paneler */
+.hk{position:relative;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);background:#3b6fa8;background-image:none;box-shadow:0 .5rem 1.3rem rgba(40,40,70,.28)}
+.himmel{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;z-index:0;-webkit-transition:background-color 1s;transition:background-color 1s}
+.hp{position:absolute;display:block;font-style:normal;pointer-events:none}
+.hk > *:not(.himmel){position:relative;z-index:1}
+.hnamn{text-shadow:none;background:rgba(0,0,0,.22)!important;display:inline-block;align-self:flex-start;margin-top:.35rem;padding:.15rem .6rem;border-radius:1rem;background:rgba(255,255,255,.22);font-size:.85rem;font-weight:600;color:#fff}
+.hk #kanns,.hk .matt span,.hk .tim,.hk .dag .lo,.hk .dag .uv,.hk #uvNu span,.hk #uvMatt span{color:rgba(255,255,255,.8)}
+.hk .tim .t,.hk .dag .n,.hk .dag .hi,.hk #beskr{color:#fff}
+.hk #timmar,.hk #uvBlock{background:rgba(8,20,45,.16);border:1px solid rgba(255,255,255,.2)}
+.hk .stapel,.hk .dag .spann{background:rgba(255,255,255,.2)}
+.hk .stapel i{background:#9fd3ff}
+.hk .regn{color:#d3ebff}
+.hk .dag .spann i{background:#ffd47a}
+.hk .matt b,.hk #uvMatt b{color:#fff}
+.hk .tim .ikon svg,.hk .dag .ikon svg,.hk #nuikon svg,.hk #uvNu .ikon svg{-webkit-filter:drop-shadow(0 1px 2px rgba(0,0,0,.2));filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+.pausa .hp{-webkit-animation-play-state:paused!important;animation-play-state:paused!important}
 
 /* Stående */
 .staende #topp{flex-direction:column;height:auto}
-.staende #tid{width:auto;padding:0 .5rem;position:relative;margin-bottom:1rem}
-.staende #tid #fot{position:absolute;right:.5rem;top:.2rem;margin:0;flex-direction:row-reverse}
-.staende #kugge{margin:0 0 0 .75rem}
-.staende #veckodag{margin-top:.3rem}
+.staende #tid{width:auto;height:8.75rem;flex-direction:row;margin:0 0 1rem}
+.staende #kTid{margin:0 1rem 0 0}
+.staende #klocka{font-size:2.8rem}
 .staende #vader{flex:none;height:19rem}
 .staende #listor{flex-wrap:wrap}
+.staende #flikar #las,.staende #flikar #ssKnapp{padding:0;width:3rem;justify-content:center}
+.staende #flikar #ssKnapp svg{margin:0}
+.staende #ssKnapp span{display:none}
+.staende #flikar #las svg{margin:0}
+.staende #las span{display:none}
+.staende #signe{flex-direction:column}
+.staende #kBrev{margin:0 0 1rem}
+.staende #kBild{flex:1.2}
+.staende #listor #kUpp{width:100%;margin-right:0}
+.staende #kSl,.staende #kGlob{width:calc(50% - 1rem);height:calc(33.3% - 1rem)}
+.staende #kKlk{width:calc(30% - 1rem);height:calc(33.3% - 1rem)}
+.staende #kVad{width:calc(70% - 1rem);height:calc(33.3% - 1rem)}
+.staende #kIhag{width:calc(40% - 1rem);height:calc(33.3% - 1rem)}
+.staende #kKalG{width:calc(60% - 1rem);height:calc(33.3% - 1rem)}
+.staende #uvBlock .tim:nth-child(n+5){display:none}
 .staende .lista{flex:none;width:calc(50% - .5rem);height:calc(48% - .5rem)}
-.staende #kMat{margin-right:0}
-.staende #kKal{flex:none;width:100%;height:52%;margin-top:1rem}
+.staende #kKal{flex:none;width:100%;height:calc(52% - .5rem);margin-top:1rem}
 .staende #listor{align-content:flex-start}
+.staende #inkop{flex-wrap:wrap;align-content:flex-start}
+.staende #inkop #kMat{flex:none;width:100%;height:calc(36% - 1rem);margin:0 0 1rem}
+.staende #inkop .erbj{flex:none;width:calc(50% - .5rem);height:64%}
+.staende #inkop #kIca{margin-left:1rem}
+.staende #inkop #kHem{margin-right:0}
 /* Telefon */
 .smal{overflow:auto}
 .smal #app{height:auto}
-.smal #tid #fot{position:static;flex-direction:row;margin-top:.8rem}
-.smal #kugge{margin:0 .75rem 0 0}
-.smal #vader{height:auto;display:block}
+.smal #tid{height:auto;flex-direction:column}
+.smal #kTid,.smal #kNat{flex:none;height:9.5rem}
+.smal #kTid{margin:0 0 1rem}
+.smal #vader,.smal.ute #vader{height:auto;display:block}
 .smal #nu{width:auto;padding:0 0 1rem}
 .smal .tim:nth-child(n+7){display:none}
-.smal #listor{display:block}
-.smal .lista,.smal #kKal{width:100%;height:auto;margin:0 0 1rem}
+.smal #sidor,.smal .sida.visa{display:block}
+.smal #app{padding-bottom:5rem}
+.smal #flikar{position:fixed;left:0;right:0;bottom:.8rem;z-index:3}
+.smal #flikar div{background:#ddd6cd}
+.smal #flikar{justify-content:flex-end;padding:0 .6rem}
+.smal #flikar button{padding:0 .5rem;font-size:.82rem;flex:none}
+.smal #flikar div{max-width:calc(100% - 7.2rem);margin-right:3.6rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.smal #flikar #kugge{right:.6rem;background:#ddd6cd}
+.smal.mork #flikar #kugge{background:#2d2724}
+.smal #kBrev{margin:0 0 1rem}
+.smal #kBild{height:75vw;margin-bottom:1rem}
+.smal #flikar #ssKnapp{display:none}
+.smal #flikar #las{left:.6rem;padding:0;width:3rem;justify-content:center;background:#ddd6cd}
+.smal #flikar #las svg{margin:0}
+.smal #las span{display:none}
+.smal.mork #flikar div{background:#2d2724}
+.smal #inkop .erbj .rulla{max-height:30rem}
+.smal #inkop .erbj,.smal #inkop #kMat,.smal #inkop #kIca{width:100%;height:auto;margin:0 0 1rem}
+.smal #ute{margin:0}
+.smal #kVad,.smal #kKlk{height:auto}
+.smal #kKlk{display:none}
+.smal #kVad{min-height:15rem}
+.smal #uvBlock{min-height:8rem}
+.smal .lista,.smal #kKal,.smal #ute > .kort,.smal #ute #kMat{width:100%;height:auto;margin:0 0 1rem}
 .smal .dag{padding:.2rem 0}
 </style>
 </head>
@@ -156,29 +444,72 @@ svg{display:block}
 <div id="app">
   <div id="topp">
     <div id="tid">
-      <div id="klocka"></div>
-      <div id="veckodag"></div>
-      <div id="datum"></div>
-      <div id="fot">
-        <button id="kugge" aria-label="Inställningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
-        <button id="exempel">Visar exempel</button><span id="status"></span>
+      <div class="kort" id="kTid">
+        <div id="klocka"></div>
+        <div id="veckodag"></div>
+        <div id="datum"></div>
+        <div id="fot"><span id="status"></span><button id="exempel">Visar exempel</button></div>
+      </div>
+      <div class="kort" id="kNat" role="button" tabindex="0" aria-label="Internethastighet. Tryck för att mäta nu.">
+        <div class="nhuvud"><span>Internet</span><span class="netik" id="natEtikett"></span></div>
+        <div class="nrad"><b id="natFart"></b><span id="natEnhet">Mbit/s ned</span></div>
+        <div class="nsub" id="natSub"></div>
+        <div id="natKurva"></div>
       </div>
     </div>
-    <div id="vader" class="kort">
+    <div id="vader" class="kort hk"><div class="himmel" id="himmel"></div>
       <div id="nu">
         <div id="nurad"><div class="ikon" id="nuikon"></div><div id="temp"></div></div>
-        <div id="beskr"></div><div id="kanns"></div>
+        <div id="beskr"></div><div id="kanns"></div><div class="hnamn" id="hNamn"></div>
         <div class="matt" id="matt"></div>
       </div>
       <div id="prognos"><div id="timmar"></div><div id="dagar"></div></div>
     </div>
   </div>
-  <div id="listor">
-    <div class="lista kort" id="kUpp"><h2><span>Personligt idag</span><span class="antal" id="nUpp"></span></h2><div class="rulla" id="upp"></div><div class="not" id="notUpp"></div></div>
-    <div class="lista kort vara" id="kMat"><h2><span>Matinköp</span><span class="antal" id="nMat"></span></h2><div class="rulla" id="mat"></div><div class="not" id="notMat"></div></div>
-    <div class="lista kort" id="kKal"><h2><span id="kalrub">Kalender</span></h2><div id="vecka"></div><div class="rulla" id="kal"></div><div class="not" id="notKal"></div></div>
+  <div id="sidor">
+  <div id="listor" class="sida visa">
+    <div class="lista kort" id="kUpp"><h2><span>Dagens uppgifter</span><span class="hoger"><span class="antal" id="nUpp"></span><button class="plus" id="pUpp" aria-label="Lägg till i Dagens uppgifter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div class="rulla" id="upp"></div><div class="not" id="notUpp"></div></div>
+    <div class="lista kort" id="kKal"><h2><span id="kalrub">Kalender</span><span class="hoger"><button class="plus" id="pKal" aria-label="Lägg till i kalendern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div id="vecka" class="vecka"></div><div class="rulla" id="kal"></div><div class="not" id="notKal"></div></div>
   </div>
+  <div id="ute" class="sida">
+    <div class="kort" id="kKlk"><b id="kKlocka"></b><span id="kDag"></span><em id="kDatum"></em></div>
+    <div class="kort hk" id="kVad"><div class="himmel" id="himmelU"></div><div id="uvNu"></div><div id="uvMatt"></div><div class="hnamn" id="hNamnU"></div><div id="uvBlock"></div></div>
+    <div class="lista kort" id="kSl"><h2><span>SL just nu</span></h2><div class="rulla" id="sl"></div><div class="not" id="notSl"></div></div>
+    <div class="lista kort" id="kGlob"><h2><span>Trängsel Globen</span></h2><div class="rulla" id="globrulla"><div id="lage"></div><div id="linje" aria-hidden="true"></div><div id="idagar"></div></div><div class="not" id="notGlob"></div></div>
+    <div class="lista kort" id="kIhag"><h2><span>Kom ihåg!</span><span class="hoger"><span class="antal" id="nIhag"></span><button class="plus" id="pIhag" aria-label="Lägg till i Kom ihåg!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div class="rulla" id="ihag"></div><div class="not" id="notIhag"></div></div>
+    <div class="lista kort" id="kKalG"><h2><span id="kalrubG">Gemensam kalender</span><span class="hoger"><button class="plus" id="pKalG" aria-label="Lägg till i den gemensamma kalendern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div id="veckaG" class="vecka"></div><div class="rulla" id="kalG"></div><div class="not" id="notKalG"></div></div>
+  </div>
+  <div id="inkop" class="sida">
+    <div class="lista kort vara" id="kMat"><h2><span>Bonota</span><span class="hoger"><span class="antal" id="nMat"></span><button class="plus" id="pMat" aria-label="Lägg till i Bonota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div class="rulla" id="mat"></div><div class="not" id="notMat"></div></div>
+    <div class="lista kort erbj" id="kHem"><h2><span>Hemköp Gullmarsplan</span><span class="antal" id="nHem"></span></h2><div class="esub" id="sHem"></div><div class="rulla" id="hem"></div><div class="not" id="notHem"></div></div>
+    <div class="lista kort erbj" id="kIca"><h2><span>ICA Globen</span><span class="antal" id="nIca"></span></h2><div class="esub" id="sIca"></div><div class="rulla" id="ica"></div><div class="not" id="notIca"></div></div>
+  </div>
+  <div id="signe" class="sida">
+    <div class="kort" id="kBrev"><div class="rulla" id="brev"></div><div class="not" id="notBrev"></div></div>
+    <div class="kort" id="kBild"><div id="bild"></div><div id="bildtext"></div></div>
+  </div>
+  </div>
+  <div id="flikar"><button id="las" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bocka av uppgifter</span></button><button id="ssKnapp" aria-label="Starta skärmsläckaren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span>Skärmsläckare</span></button><button id="kugge" aria-label="Inställningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><div role="tablist"><button role="tab" id="fUte">Lämna hemmet<i></i></button><button role="tab" id="fOver">Eriks översikt</button><button role="tab" id="fInk">Inköp</button><button role="tab" id="fSig">Till Signe<i></i></button></div></div>
 </div>
+
+<div id="nyPanel" class="panel"><div id="nyRuta" class="kort" role="dialog" aria-labelledby="nyRubrik">
+  <h2 id="nyRubrik"></h2>
+  <p id="nyMal"></p>
+  <label for="nyText">Vad?</label>
+  <input id="nyText" type="text" maxlength="500" autocomplete="off">
+  <div id="nyDatumDel"><label>Datum</label><div class="val" id="nyDatum"><button data-d="" id="nyInget">Inget</button><button data-d="0">Idag</button><button data-d="1">Imorgon</button><input id="nyDag" type="date" aria-label="Annat datum"></div></div>
+  <div id="nyTidDel"><label>Tid</label><div class="val"><button id="nyMedTid">Tid</button><button id="nyHeldag">Heldag</button></div>
+    <div class="tider" id="nyTider"><div><label for="nyStart">Börjar</label><input id="nyStart" type="time"></div><div><label for="nySlut">Slutar</label><input id="nySlut" type="time"></div></div></div>
+  <div id="nyPlatsDel"><label for="nyPlats">Plats</label><input id="nyPlats" type="text" maxlength="300" autocomplete="off" placeholder="Frivilligt"></div>
+  <div id="nyPrioDel"><label>Prioritet</label><div class="val" id="nyPrio"><button data-p="4"><i class="pp p4"></i>P1</button><button data-p="3"><i class="pp p3"></i>P2</button><button data-p="2"><i class="pp p2"></i>P3</button><button data-p="1"><i class="pp"></i>P4</button></div></div>
+  <p id="nyTips"></p>
+  <p id="nyBesked" aria-live="polite"></p>
+  <div class="knapprad"><button class="kn huvud" id="nySpara">Lägg till</button><button class="kn" id="nyStang">Stäng</button></div>
+</div></div>
+
+<div id="ss" role="button" tabindex="-1" aria-label="Stäng skärmsläckaren"><div class="ssbild" id="ss1"></div><div class="ssbild" id="ss2"></div><div id="ssText"></div><div id="ssTid"><b id="ssKlocka"></b><span id="ssDatum"></span></div></div>
+
+<div id="toast" aria-live="polite"><span id="toastText"></span><button id="toastAngra">Ångra</button></div>
 
 <div id="panel"><div id="ruta" class="kort">
   <h2>Inställningar</h2>
@@ -193,12 +524,20 @@ svg{display:block}
   <input id="iUrl" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
   <label for="iNyckel">Nyckel till skärmen</label>
   <input id="iNyckel" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label for="iFodd">Födelsedagar</label>
+  <textarea id="iFodd" rows="3" autocapitalize="off" spellcheck="false"></textarea>
+  <p>En per rad, till exempel <i>7 oktober</i> eller <i>7 oktober Signe</i>. Med namn står det Grattis och namnet i väderkortet.</p>
+  <label for="iAnim">Animerad bakgrund i vädret</label>
+  <select id="iAnim"><option value="pa">På</option><option value="av">Av</option></select>
+  <label for="iScen">Förhandsvisa bakgrund</label>
+  <select id="iScen"><option value="">Automatiskt efter väder och högtid</option><option value="sol">Sol</option><option value="halvklart">Halvklart</option><option value="moln">Moln</option><option value="regn">Regn</option><option value="sno">Snö</option><option value="aska">Åska</option><option value="dimma">Dimma</option><option value="natt">Klar natt</option><option value="hjarta">Alla hjärtans dag</option><option value="pask">Påsk</option><option value="valborg">Valborg</option><option value="nationaldag">Nationaldagen</option><option value="midsommar">Midsommar</option><option value="helgon">Alla helgons dag</option><option value="lucia">Lucia</option><option value="jul">Julafton</option><option value="nyar">Nyårsafton</option><option value="fodelsedag">Födelsedag</option></select>
+  <p>Förhandsvisningen gäller tills sidan laddas om.</p>
   <label for="iTema">Utseende</label>
   <select id="iTema"><option value="auto">Ljust på dagen, mörkt efter solnedgång</option><option value="ljus">Alltid ljust</option><option value="mork">Alltid mörkt</option></select>
   <p id="besked"></p>
   <div id="knappar"><button class="kn huvud" id="bSpara">Spara</button><button class="kn" id="bLank">Skapa länk till iPaden</button><button class="kn" id="bStang">Stäng</button></div>
   <div id="lankruta" style="display:none"><label for="iLank">Öppna den här länken i Safari på iPaden</label><input id="iLank" type="text" readonly><p>Länken innehåller nyckeln. Dela den bara med dina egna enheter.</p></div>
-  <p style="margin-top:1.2rem">Väderdata från Open-Meteo.com (CC BY 4.0).</p>
+  <p style="margin-top:1.2rem">Väderdata från Open-Meteo.com (CC BY 4.0). Trafikdata från Trafiklab.se.</p>
 </div></div>
 
 <script>
@@ -234,7 +573,7 @@ function dagnamn(s) {
 function ren(s) { return String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/(\*\*|__|`)/g, '').replace(/^\* /, ''); }
 
 /* ---------- Sparade inställningar ---------- */
-var inst = { url: '', nyckel: '', tema: 'auto', ort: 'Stockholm', lat: 59.3294, lon: 18.0687 };
+var inst = { url: '', nyckel: '', tema: 'auto', anim: true, fodelsedagar: '7 oktober\n25 april', ort: 'Stockholm', lat: 59.3294, lon: 18.0687 };
 function las() { try { var s = JSON.parse(localStorage.getItem('hemskarm') || '{}'); for (var k in inst) if (s[k] !== undefined) inst[k] = s[k]; } catch (e) {} }
 function spara() { try { localStorage.setItem('hemskarm', JSON.stringify(inst)); return true; } catch (e) { return false; } }
 function okUrl(u) { return /^https:\/\/script\.google\.com\/[\w\-.\/]+\/exec$/.test(u); }
@@ -267,13 +606,13 @@ var VFALT = '&current=temperature_2m,apparent_temperature,weather_code,is_day' +
   '&hourly=temperature_2m,precipitation_probability,precipitation,uv_index,weather_code,is_day' +
   '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7';
 var omforsok = 0, vader = null, vaderTid = null, vaderEx = false;
-var data = null, dataTid = null, dataFel = '', valdDag = null;
+var data = null, dataTid = null, dataFel = '';
 
 function kopplad() { return !!(inst.url && inst.nyckel); }
 function hamtaVader() {
   var la = inst.lat, lo = inst.lon;
   function ta(d) { if (la !== inst.lat || lo !== inst.lon) return; vader = d; vaderTid = new Date(); vaderEx = false; ritaVader(); tema(); status(); }
-  function miss() { if (!vader && !kopplad()) { vader = exVader(); vaderEx = true; ritaVader(); tema(); } else if (!vader) { $('beskr').textContent = 'Vädret kunde inte hämtas'; $('kanns').textContent = 'Nytt försök om några minuter.'; } status(); clearTimeout(omforsok); omforsok = setTimeout(hamtaVader, 180000); }
+  function miss() { if (!vader && !kopplad()) { vader = exVader(); vaderEx = true; ritaVader(); tema(); } else if (!vader) { $('beskr').textContent = 'Vädret kunde inte hämtas'; tom($('uvNu')); $('uvNu').appendChild(el('div', 'fel', 'Vädret kunde inte hämtas')); $('kanns').textContent = 'Nytt försök om några minuter.'; } status(); clearTimeout(omforsok); omforsok = setTimeout(hamtaVader, 180000); }
   anrop('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + la + '&longitude=' + lo + VFALT, null, function (f, d) {
     if (!f && d && d.hourly) return ta(d);
     if (!kopplad()) return miss();
@@ -285,7 +624,7 @@ function hamtaData(klar) {
   anrop('POST', inst.url, { nyckel: inst.nyckel }, function (f, d) {
     if (!f && d.ok) {
       // Om en del misslyckas behålls den förra versionen av just den delen
-      ['uppgifter', 'inkop', 'handelser'].forEach(function (k) { if (!d[k] && data && !data.ex) d[k] = data[k]; });
+      ['uppgifter', 'inkop', 'komihag', 'handelser'].forEach(function (k) { if (!d[k] && data && !data.ex) d[k] = data[k]; });
       data = d; dataTid = new Date(); dataFel = '';
     } else {
       if (data && data.ex) data = null;
@@ -293,6 +632,491 @@ function hamtaData(klar) {
     }
     ritaListor(); status(); if (klar) klar(dataFel || null);
   });
+}
+
+/* ---------- Globen ---------- */
+var glob = null, globFel = '', globTid = null, globOm = 0;
+var PLATS = { '3Arena': 'rymmer ca 30 000', 'Avicii Arena': 'rymmer ca 14 000', 'Hovet': 'rymmer ca 8 000', 'Annexet': 'rymmer ca 4 000' };
+function hamtaGlob() {
+  clearTimeout(globOm);
+  if (!kopplad()) { glob = exGlob(); globFel = ''; ritaGlob(); return; }
+  if (glob && glob.ex) glob = null;
+  ritaGlob();
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'arenor' }, function (f, d) {
+    if (!f && d.ok && d.arenor) { glob = d.arenor; globFel = ''; globTid = new Date(); }
+    else {
+      globFel = !f && d.ok ? 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.' : (d && d.orsak === 'nyckel') ? 'Nyckeln stämmer inte. Kontrollera den i inställningarna.' : (d && d.text) || 'Evenemangen kunde inte hämtas. Nytt försök om tio minuter.';
+      globOm = setTimeout(hamtaGlob, 600000);
+    }
+    ritaGlob();
+  });
+}
+// Uppskattad trängsel: de flesta kommer 90 minuter före start och går den första dryga timmen efter slut.
+function trangsel(e) {
+  if (!e.tid) return [];
+  var m = 60000, liten = e.arena === 'Annexet', langd = e.sort === 'sport' ? (e.arena === '3Arena' ? 115 : 150) : 160, slut = e.start + langd * m;
+  return [[e.start - (liten ? 60 : 90) * m, e.start], [slut - 10 * m, slut + (liten ? 30 : 50) * m]];
+}
+function slaIhop(l) {
+  var ut = []; l.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (x) { var s = ut[ut.length - 1]; if (s && x[0] <= s[1] + 900000) s[1] = Math.max(s[1], x[1]); else ut.push([x[0], x[1]]); });
+  return ut;
+}
+function kvart(ms) { return kl(new Date(Math.round(ms / 900000) * 900000)); }
+function aRad(e) {
+  var rad = el('div', 'rad arad'), m = el('div', 'mitt');
+  rad.appendChild(el('div', 'klock', e.tid ? kl(new Date(e.start)) : 'Tid ej satt'));
+  m.appendChild(el('div', '', e.titel)); m.appendChild(el('div', 'sub', e.arena + (PLATS[e.arena] ? ', ' + PLATS[e.arena] : '')));
+  rad.appendChild(m); return rad;
+}
+function ritaGlob() {
+  var la = $('lage'), li = $('linje'), idl = $('idagar'), nu = new Date(), idag = ds(nu), i, rull = $('globrulla').scrollTop; tom(la); tom(li); tom(idl); la.className = ''; li.style.display = 'none';
+  var gammal = glob && !glob.ex && nu - glob.hamtad > 1728e5; // äldre än två dygn räknas inte
+  if (!glob || gammal) {
+    la.appendChild(el('b', '', globFel ? 'Vet inte' : 'Hämtar evenemang…')); if (globFel) la.appendChild(el('span', '', 'Det går inte att säga om det är evenemang idag.'));
+    not('notGlob', globFel, true); globVarnar = false; prick(); return;
+  }
+  var alla = glob.evenemang, dag = alla.filter(function (e) { return ds(new Date(e.start)) === idag; }), tr = [];
+  dag.forEach(function (e) { tr = tr.concat(trangsel(e)); }); tr = slaIhop(tr);
+  var kvar = tr.filter(function (x) { return x[1] > +nu; }), nuT = kvar.filter(function (x) { return x[0] <= +nu; })[0], utanTid = dag.some(function (e) { return !e.tid; });
+  function lage(rub, text, klass) { la.className = klass; la.appendChild(el('b', '', rub)); if (text) la.appendChild(el('span', '', text)); }
+  var tider = kvar.map(function (x) { return kvart(x[0]) + '–' + kvart(x[1]); }).join(' och ');
+  if (nuT) lage('Mycket folk just nu', 'Räkna med trängsel till ' + kvart(nuT[1]) + (kvar.length > 1 ? ' och igen ' + kvart(kvar[1][0]) + '–' + kvart(kvar[1][1]) : '') + '.', 'folk');
+  else if (kvar.length) lage('Undvik ' + tider, dag.length === 1 ? dag[0].titel + ' på ' + dag[0].arena + '.' : dag.length + ' evenemang idag.', 'folk');
+  else if (utanTid) lage('Evenemang idag', 'Starttiden är inte publicerad.', 'folk');
+  else if (dag.length) lage('Lugnt igen', 'Dagens evenemang är över.', 'lugnt');
+  else if (glob.fullstandig) lage('Lugnt vid Globen', 'Inga evenemang på 3Arena, Avicii Arena, Hovet eller Annexet idag.', 'lugnt');
+  else lage('Inget känt evenemang idag', 'Alla sidor kunde inte läsas, så något kan saknas.', '');
+  if (tr.length) {
+    li.style.display = ''; var d0 = plus(nu, 0), forst = new Date(tr[0][0]).getHours(), a = Math.min(12, forst), t0 = new Date(+d0).setHours(a), t1 = +plus(nu, 1), p = function (x) { return Math.max(0, Math.min(100, (x - t0) / (t1 - t0) * 100)); }, bas = el('div', 'bas');
+    tr.forEach(function (x) { var b = el('i'); b.style.left = p(x[0]) + '%'; b.style.width = p(x[1]) - p(x[0]) + '%'; bas.appendChild(b); }); li.appendChild(bas);
+    for (i = a; i <= 24; i += 3) { var h = el('em', '', tva(i % 24)); h.style.left = p(+new Date(+d0).setHours(i)) + '%'; if (i === a) { h.style.marginLeft = 0; h.style.textAlign = 'left'; } if (i === 24) { h.style.marginLeft = '-3rem'; h.style.textAlign = 'right'; } li.appendChild(h); }
+    if (+nu >= t0) { var n = el('div', 'nu'); n.style.left = p(+nu) + '%'; li.appendChild(n); }
+  }
+  dag.forEach(function (e) { idl.appendChild(aRad(e)); });
+  $('globrulla').scrollTop = rull;
+  not('notGlob', globFel ? globFel + (glob.hamtad ? ' Visar det som hämtades ' + kort(ds(new Date(glob.hamtad))) + '.' : '') : !glob.fullstandig ? 'Gick inte att läsa: ' + glob.olasta.join(', ') : tr.length ? 'Tiderna är uppskattade.' : '', !!globFel);
+  globVarnar = !!(kvar.length || utanTid); prick();
+}
+
+/* ---------- SL ---------- */
+var sl = null, slFel = '', slOppna = {}, slGang = 0;
+var SLRADER = [['gron', 'Gröna linjen norrut'], ['rod', 'Röda linjen norrut'], ['buss', 'Buss Gullmarsplan–Masten']];
+var TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg>';
+var BUSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17V6.500A2.500 2.500 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500V17zM5 11.500h14M7.500 17v2.500M16.500 17v2.500"/></svg>';
+function hamtaSL() {
+  slGang = +new Date();
+  if (!kopplad()) { sl = exSL(); slFel = ''; ritaSL(); return; }
+  if (sl && sl.ex) sl = null;
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'sl' }, function (f, d) {
+    if (!f && d.ok && d.sl) { sl = d.sl; slFel = ''; }
+    else slFel = !f && d.ok ? 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.' : (d && d.orsak === 'nyckel') ? 'Nyckeln stämmer inte. Kontrollera den i inställningarna.' : (d && d.text) || 'Trafikläget kunde inte hämtas.';
+    ritaSL();
+  });
+}
+function slAktuell() { return sl && (sl.ex || new Date() - sl.hamtad < 1200000); } // äldre än 20 minuter räknas inte
+function slStort() { return !!slAktuell() && sl.linjer.some(function (l) { return l.meddelanden.length; }); }
+function ritaSL() {
+  var r = $('sl'), rull = r.scrollTop, akt = slAktuell(), dolda = 0; tom(r);
+  SLRADER.forEach(function (x) {
+    var l = akt ? sl.linjer.filter(function (a) { return a.id === x[0]; })[0] : null, rad = el('div', 'slrad'), mk = el('div', 'marke ' + x[0]), m = el('div', 'mitt');
+    mk.innerHTML = x[0] === 'buss' ? BUSS : TAG; rad.appendChild(mk); m.appendChild(el('div', 'namn', x[1]));
+    if (!l) m.appendChild(el('div', 'vet', slFel || sl ? 'Vet inte just nu' : 'Hämtar…'));
+    else {
+      dolda += l.dolda;
+      if (!l.meddelanden.length) m.appendChild(el('div', 'ok', 'Inga rapporterade störningar'));
+      l.meddelanden.forEach(function (e) {
+        var k = x[0] + e.rubrik + e.text, b = el('button', 'stor' + (slOppna[k] ? ' oppet' : '')), lin = e.linjer.length < (x[0] === 'rod' ? 2 : 3) ? (x[0] === 'buss' ? 'Buss ' : 'Linje ') + e.linjer.join(' och ') + ': ' : '';
+        b.appendChild(el('b', '', lin + e.rubrik)); if (e.text) b.appendChild(el('span', '', e.text));
+        b.setAttribute('aria-expanded', !!slOppna[k]);
+        b.onclick = function () { slOppna[k] = !slOppna[k]; b.className = 'stor' + (slOppna[k] ? ' oppet' : ''); b.setAttribute('aria-expanded', !!slOppna[k]); };
+        m.appendChild(b);
+      });
+    }
+    rad.appendChild(m); r.appendChild(rad);
+  });
+  r.scrollTop = rull;
+  not('notSl', slFel ? slFel + (akt ? ' Visar läget ' + kl(new Date(sl.hamtad)) + '.' : '') : akt ? (sl.ex ? '' : 'Läget ' + kl(new Date(sl.hamtad)) + '. ') + (dolda ? dolda + (dolda === 1 ? ' mindre viktigt dolt.' : ' mindre viktiga dolda.') : '') : '', !!slFel);
+  prick();
+}
+var globVarnar = false;
+function prick() { $('fUte').className = (flik === 'ute' ? 'aktiv ' : '') + (globVarnar || slStort() ? 'varning' : ''); }
+
+/* ---------- Till Signe ---------- */
+var signe = null, signeFel = '', signeGang = 0, bildNr = -1, bildTimer = 0, bildFel = false, bildUrl = '';
+function hamtaSigne() {
+  signeGang = +new Date();
+  if (!kopplad()) { signe = exSigne(); signeFel = ''; ritaSigne(); nyBild(); return; }
+  if (signe && signe.ex) { signe = null; bildNr = -1; bildUrl = ''; }
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'signe' }, function (f, d) {
+    if (!f && d.ok && d.signe) {
+      signe = d.signe; signeFel = '';
+      nyBild();
+    } else signeFel = !f && d.ok ? 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.' : (d && d.orsak === 'nyckel') ? 'Nyckeln stämmer inte. Kontrollera den i inställningarna.' : 'Meddelandet kunde inte hämtas. Nytt försök om en stund.';
+    ritaSigne();
+  });
+}
+function lasSett() { try { return localStorage.getItem('signeSett') || ''; } catch (e) { return ''; } }
+function ritaSigne() {
+  var b = $('brev'), rull = b.scrollTop, nu = new Date(), idag = ds(nu); tom(b);
+  var fel = signeFel || (signe && signe.fel && signe.fel.meddelande) || '', dagens = null, forr = [];
+  if (signe) {
+    var alla = (signe.meddelande ? [signe.meddelande] : []).concat(signe.tidigare || []);
+    dagens = alla.filter(function (m) { return m.datum === idag; })[0] || null;
+    forr = alla.filter(function (m) { return m.datum < idag; }).slice(0, 6);
+  }
+  b.appendChild(el('div', 'brevdag', DAG[nu.getDay()] + ' ' + nu.getDate() + ' ' + MAN[nu.getMonth()]));
+  if (!signe) b.appendChild(el('div', 'dagens inget', signeFel ? '' : 'Hämtar…'));
+  else if (dagens) b.appendChild(el('div', 'dagens' + (dagens.text.length > 380 ? ' langre' : dagens.text.length > 170 ? ' lang' : ''), dagens.text));
+  else b.appendChild(el('div', 'dagens inget', 'Inget meddelande idag.'));
+  if (forr.length) {
+    b.appendChild(el('div', 'grupp', 'Tidigare'));
+    forr.forEach(function (m) { var rad = el('div', 'brevrad'); rad.appendChild(el('div', 'klock', kort(m.datum))); rad.appendChild(el('div', 'mitt', m.text)); b.appendChild(rad); });
+  }
+  b.scrollTop = rull;
+  not('notBrev', fel, !!fel);
+  // Prick på fliken tills dagens meddelande har visats
+  if (dagens && flik === 'signe') { try { localStorage.setItem('signeSett', idag); } catch (e) {} }
+  $('fSig').className = (flik === 'signe' ? 'aktiv' : '') + (dagens && flik !== 'signe' && lasSett() !== idag && !(signe && signe.ex) ? ' varning' : '');
+  ritaBildtext();
+}
+function ritaBildtext() {
+  var t = '', f = signe && signe.fel && signe.fel.bilder;
+  if (signe && signe.ex) t = 'Här visas bilder från din Drive-mapp.';
+  else if (f) t = f;
+  else if (signe && signe.bilder && !signe.bilder.length) t = 'Mappen innehåller inga bilder än.';
+  else if (bildFel) t = signe && signe.delad === false ? 'Bilderna kan inte visas. Dela mappen med Alla som har länken.' : 'Bilden kunde inte visas.';
+  else if (!bildUrl) t = signe ? 'Laddar bild…' : '';
+  $('bildtext').textContent = t; $('bild').className = t ? 'dold' : '';
+}
+function laddaBild(id, klar) {
+  var adresser = ['https://drive.google.com/thumbnail?id=' + id + '&sz=w1600', 'https://lh3.googleusercontent.com/d/' + id + '=w1600'], i = 0;
+  (function prova() {
+    if (i >= adresser.length) return klar(null);
+    var u = adresser[i++], im = new Image();
+    im.onload = function () { if (im.width < 2) prova(); else klar(u); };
+    im.onerror = prova; im.src = u;
+  })();
+}
+// En bild per dag. Dagens val sparas, så att bilden inte byts om sidan laddas om eller nya bilder läggs till.
+function nyBild() {
+  var l = (signe && signe.bilder || []).filter(function (id) { return /^[-\w]+$/.test(id); }), idag = ds(new Date()), val = {};
+  if (!l.length) { bildUrl = ''; ritaBildtext(); return; }
+  try { val = JSON.parse(localStorage.getItem('signeBild') || '{}'); } catch (e) {}
+  var id = val.datum === idag && l.indexOf(val.id) >= 0 ? val.id : null;
+  if (!id) {
+    var dag = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 864e5);
+    id = l[(dag * 7919) % l.length];
+    if (l.length > 1 && id === val.id) id = l[(l.indexOf(id) + 1) % l.length]; // aldrig samma bild två dagar i rad
+    try { localStorage.setItem('signeBild', JSON.stringify({ datum: idag, id: id })); } catch (e) {}
+  }
+  if (bildUrl && id === bildNr) return ritaBildtext();
+  laddaBild(id, function (u) {
+    bildFel = !u;
+    if (u) { bildNr = id; bildUrl = u; $('bild').style.backgroundImage = 'url("' + u + '")'; }
+    ritaBildtext();
+  });
+}
+
+/* ---------- Flikar ---------- */
+var flik = 'over', vila = 0;
+var glid = 0, SIDOR = { over: 'listor', ute: 'ute', inkop: 'inkop', signe: 'signe' }, ORDNING = { ute: 0, over: 1, inkop: 2, signe: 3 };
+// Sidan glider in från det håll knappen ligger åt, och den gamla glider ut åt andra hållet
+function flytta(e, x, mjukt) {
+  var t = mjukt ? ' .4s cubic-bezier(.22,.8,.25,1)' : '';
+  e.style.webkitTransition = t ? '-webkit-transform' + t : ''; e.style.transition = t ? 'transform' + t : '';
+  e.style.webkitTransform = e.style.transform = x === null ? '' : 'translate3d(' + x + '%,0,0)';
+}
+function glidKlar() {
+  clearTimeout(glid); glid = 0;
+  ['listor', 'ute', 'inkop', 'signe'].forEach(function (id) { var e = $(id); flytta(e, null); e.style.position = e.style.top = e.style.left = e.style.right = e.style.bottom = ''; e.className = 'sida' + (SIDOR[flik] === id ? ' visa' : ''); });
+}
+function kanGlida() {
+  var b = document.body.classList;
+  return !b.contains('smal') && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function byt(f) {
+  var fore = flik; flik = f;
+  if (glid) glidKlar();
+  if (fore !== f && kanGlida()) {
+    var ny = $(SIDOR[f]), gam = $(SIDOR[fore]), dir = ORDNING[f] > ORDNING[fore] ? 1 : -1;
+    [ny, gam].forEach(function (e) { e.className = 'sida visa'; e.style.position = 'absolute'; e.style.top = e.style.left = e.style.right = e.style.bottom = '0'; });
+    flytta(ny, dir * 108, false); flytta(gam, 0, false);
+    void ny.offsetWidth; // ritar startläget innan rörelsen börjar
+    flytta(ny, 0, true); flytta(gam, -dir * 108, true);
+    glid = setTimeout(glidKlar, 450);
+  } else glidKlar();
+  $('fOver').className = f === 'over' ? 'aktiv' : '';
+  $('fOver').setAttribute('aria-selected', f === 'over'); $('fUte').setAttribute('aria-selected', f === 'ute'); $('fSig').setAttribute('aria-selected', f === 'signe'); $('fInk').setAttribute('aria-selected', f === 'inkop'); $('fInk').className = f === 'inkop' ? 'aktiv' : '';
+  document.body.classList[f === 'ute' ? 'add' : 'remove']('ute');
+  document.body.classList[f === 'signe' ? 'add' : 'remove']('sig');
+  document.body.classList[f === 'over' ? 'remove' : 'add']('utantopp'); // klocka och väder finns bara på Eriks översikt
+  ritaVader(); ritaGlob(); ritaSL(); ritaSigne(); rort();
+  if (f === 'signe' && kopplad() && new Date() - signeGang > 300000) hamtaSigne();
+  if (f === 'ute' && kopplad() && new Date() - slGang > 60000) hamtaSL();
+}
+function rort() { clearTimeout(vila); if (flik !== 'over') vila = setTimeout(function () { if (ny) return rort(); byt('over'); }, 180000); } // tillbaka till Översikt efter 3 minuter
+$('fOver').onclick = function () { byt('over'); };
+$('fUte').onclick = function () { byt('ute'); };
+$('fInk').onclick = function () { byt('inkop'); };
+$('fSig').onclick = function () { byt('signe'); };
+function peka() { document.body.classList.add('peka'); rort(); if (upplast) { clearTimeout(lasTimer); lasTimer = setTimeout(function () { lasUpp(false); }, 120000); } }
+document.addEventListener('touchstart', peka); document.addEventListener('mousedown', peka);
+document.addEventListener('keydown', function () { document.body.classList.remove('peka'); });
+
+/* ---------- Himmel: animerad bakgrund i väderkorten ---------- */
+// Bara transform och opacity animeras, med få element, för att orka på en äldre iPad.
+(function () {
+  var kf = {
+    hFall: 'from{transform:translate3d(0,-70px,0)}to{transform:translate3d(0,560px,0)}',
+    hRegn: 'from{transform:translate3d(0,-80px,0) rotate(12deg)}to{transform:translate3d(-120px,540px,0) rotate(12deg)}',
+    hSvaj: '0%,100%{transform:translate3d(-9px,0,0)}50%{transform:translate3d(9px,0,0)}',
+    hDrift: 'from{transform:translate3d(-60%,0,0)}to{transform:translate3d(170%,0,0)}',
+    hBlink: '0%,100%{opacity:.15}50%{opacity:1}',
+    hPuls: '0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.07);opacity:1}',
+    hBlixt: '0%,86%,89.5%,91%,100%{opacity:0}87%{opacity:.85}88.5%{opacity:.1}90%{opacity:.6}',
+    hStig: 'from{transform:translate3d(0,0,0);opacity:0}12%{opacity:1}to{transform:translate3d(0,-420px,0);opacity:0}',
+    hGnista: '0%{transform:translate3d(0,0,0) scale(1);opacity:0}6%{opacity:1}65%{opacity:.9}100%{transform:translate3d(0,-52px,0) scale(.3);opacity:0}',
+    hBurst: '0%,100%{opacity:0;transform:scale(.3)}6%{opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(1.6)}',
+    hFlamma: '0%,100%{transform:scaleY(1) scaleX(1);opacity:1}35%{transform:scaleY(1.14) scaleX(.92);opacity:.85}70%{transform:scaleY(.94) scaleX(1.04);opacity:.95}',
+    hVaj: '0%,100%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(5deg) scaleX(.94)}',
+    hStjarnfall: '0%{transform:translate3d(0,0,0) rotate(-28deg);opacity:0}2%{opacity:1}8%{transform:translate3d(-230px,120px,0) rotate(-28deg);opacity:0}100%{transform:translate3d(-230px,120px,0) rotate(-28deg);opacity:0}',
+    hSnurr: 'from{transform:rotate(0deg)}to{transform:rotate(360deg)}'
+  }, css = '', n;
+  for (n in kf) css += '@-webkit-keyframes ' + n + '{' + kf[n] + '}@keyframes ' + n + '{' + kf[n] + '}';
+  var st = document.createElement('style'); st.appendChild(document.createTextNode(css)); document.head.appendChild(st);
+})();
+
+// Himmelns färger: [överst, nederst]
+var HIMMEL = {
+  sol: ['#1b74c8', '#5ea6dc'], halvklart: ['#2f78b8', '#6f9fc8'], moln: ['#56708d', '#7f97ae'], regn: ['#26323f', '#4d5d6e'],
+  sno: ['#324667', '#647aa0'], aska: ['#17142c', '#3d3766'], dimma: ['#5d6871', '#8a959c'], natt: ['#0a1136', '#1f2d73'],
+  mollnNatt: ['#1c2535', '#3a465a'], regnNatt: ['#141b25', '#2e3a48'], snoNatt: ['#18223a', '#34456a'],
+  lucia: ['#140f2a', '#3d2b55'], jul: ['#0c241d', '#1f4c3c'], nyar: ['#05081c', '#1a2252'], hjarta: ['#a82a52', '#d6638a'],
+  fodelsedag: ['#4a1f7a', '#c4457f'], pask: ['#b8680c', '#d99528'], valborg: ['#231436', '#9c4326'], nationaldag: ['#0b4f94', '#3d8fd0'], midsommar: ['#2a6e4b', '#5c9e64'], helgon: ['#0d0b16', '#2b2138']
+};
+var HOGTIDNAMN = { fodelsedag: 'Födelsedag', lucia: 'Lucia', jul: 'Julafton', nyar: 'Nyårsafton', hjarta: 'Alla hjärtans dag', pask: 'Påsk', valborg: 'Valborgsmässoafton', nationaldag: 'Sveriges nationaldag', midsommar: 'Midsommarafton', helgon: 'Alla helgons dag' };
+
+function pasken(y) { // påskdagen enligt den gregorianska beräkningen
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), man = Math.floor((h + l - 7 * m + 114) / 31);
+  return new Date(y, man - 1, ((h + l - 7 * m + 114) % 31) + 1);
+}
+var MANNAMN = { januari: 0, jan: 0, februari: 1, feb: 1, mars: 2, mar: 2, april: 3, apr: 3, maj: 4, juni: 5, jun: 5, juli: 6, jul: 6, augusti: 7, aug: 7, september: 8, sep: 8, sept: 8, oktober: 9, okt: 9, november: 10, nov: 10, december: 11, dec: 11 };
+function lasFodelsedagar(text) {
+  var ut = [], fel = [];
+  String(text || '').split(/\n|;/).forEach(function (rad) {
+    rad = rad.replace(/^\s+|\s+$/g, ''); if (!rad) return;
+    var m = /^(\d{1,2})\s*\.?\s*([a-zåäöA-ZÅÄÖ]+)\.?(?:\s+(.+))?$/.exec(rad), n = /^(\d{1,2})[\/\-.](\d{1,2})(?:\s+(.+))?$/.exec(rad), dag, man, namn;
+    if (m && MANNAMN.hasOwnProperty(m[2].toLowerCase())) { dag = +m[1]; man = MANNAMN[m[2].toLowerCase()]; namn = m[3]; }
+    else if (n) { dag = +n[1]; man = +n[2] - 1; namn = n[3]; } // 7/10 betyder 7 oktober
+    if (man === undefined || man < 0 || man > 11 || dag < 1 || dag > new Date(2024, man + 1, 0).getDate()) { fel.push(rad); return; }
+    ut.push({ dag: dag, man: man, namn: namn ? namn.slice(0, 40) : '' });
+  });
+  return { lista: ut, fel: fel };
+}
+function hogtid(d) {
+  var fd = lasFodelsedagar(inst.fodelsedagar).lista.filter(function (x) { return x.dag === d.getDate() && x.man === d.getMonth(); });
+  if (fd.length) { // födelsedag går före andra högtider
+    var namn = fd.map(function (x) { return x.namn; }).filter(Boolean);
+    return { k: 'fodelsedag', namn: namn.length ? 'Grattis ' + namn.join(' och ') + '!' : 'Födelsedag' };
+  }
+  var y = d.getFullYear(), md = tva(d.getMonth() + 1) + '-' + tva(d.getDate()), p = pasken(y), dag = ds(d), x;
+  var fasta = { '02-14': 'hjarta', '04-30': 'valborg', '06-06': 'nationaldag', '12-13': 'lucia', '12-24': 'jul', '12-31': 'nyar' };
+  if (fasta[md]) return { k: fasta[md], namn: HOGTIDNAMN[fasta[md]] };
+  if (dag === ds(plus(p, -1))) return { k: 'pask', namn: 'Påskafton' };
+  if (dag === ds(p)) return { k: 'pask', namn: 'Påskdagen' };
+  if (dag === ds(plus(p, 1))) return { k: 'pask', namn: 'Annandag påsk' };
+  if (d.getMonth() === 5 && d.getDay() === 5 && d.getDate() >= 19 && d.getDate() <= 25) return { k: 'midsommar', namn: 'Midsommarafton' };
+  x = new Date(y, 9, 31); while (x.getDay() !== 6) x = plus(x, 1);
+  if (dag === ds(x)) return { k: 'helgon', namn: 'Alla helgons dag' };
+  return null;
+}
+function vaderScen(kod, dag) {
+  if (kod <= 1) return dag ? 'sol' : 'natt';
+  if (kod === 2) return dag ? 'halvklart' : 'natt';
+  if (kod === 3) return dag ? 'moln' : 'mollnNatt';
+  if (kod <= 48) return 'dimma';
+  if (kod >= 95) return 'aska';
+  if ((kod >= 71 && kod <= 77) || kod === 85 || kod === 86) return dag ? 'sno' : 'snoNatt';
+  return dag ? 'regn' : 'regnNatt';
+}
+function manfas(d) { return (((+d - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588 + 29.530588) % 29.530588 / 29.530588; }
+
+var forhandsScen = '', himmelNyckel = '';
+function ritaHimmel() {
+  if (!vader || !vader.current) return;
+  var c = vader.current, h = hogtid(new Date()), sc = forhandsScen || (h ? h.k : vaderScen(c.weather_code, c.is_day));
+  var mangd = 0, i = vader.hourly.time.indexOf(ds(new Date()) + 'T' + tva(new Date().getHours()) + ':00');
+  if (i >= 0) mangd = vader.hourly.precipitation[i + 1] || 0;
+  var namn = forhandsScen ? HOGTIDNAMN[forhandsScen] || '' : h ? h.namn : '';
+  var still = inst.anim === false || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var nyckel = sc + '|' + Math.min(4, Math.round(mangd)) + '|' + still + '|' + namn + '|' + Math.round(manfas(new Date()) * 30);
+  ['hNamn', 'hNamnU'].forEach(function (id) { $(id).textContent = namn; $(id).style.display = namn ? '' : 'none'; });
+  if (nyckel === himmelNyckel) return;
+  himmelNyckel = nyckel;
+  byggHimmel($('himmel'), sc, mangd, still, false); byggHimmel($('himmelU'), sc, mangd, still, true);
+}
+function byggHimmel(rot, sc, mangd, still, kompakt) {
+  tom(rot);
+  // Sol, måne och stjärna ligger uppe i högra hörnet: bakom panelen i stora kortet, i själva hörnet i det lilla
+  var ax = kompakt ? '97%' : '93%', ay = kompakt ? '2%' : '4%';
+  var f = HIMMEL[sc] || HIMMEL.sol, i, n;
+  rot.style.backgroundColor = f[1];
+  rot.style.backgroundImage = 'linear-gradient(180deg,' + f[0] + ' 0%,' + f[1] + ' 100%)';
+  function r(a, b) { return a + Math.random() * (b - a); }
+  function e(css, anim, forald) {
+    var x = document.createElement('i'); x.className = 'hp'; x.style.cssText = css;
+    if (anim && !still) { x.style.webkitAnimation = anim; x.style.animation = anim; }
+    (forald || rot).appendChild(x); return x;
+  }
+  function moln(antal, ljus, ovre) {
+    for (i = 0; i < antal; i++) {
+      var w = r(45, 75), top = r(-5, ovre || 55), dur = r(70, 120), d = -r(0, dur);
+      var m = e('left:0;top:' + top + '%;width:' + w + '%;height:' + (w * 0.5) + '%', 'hDrift ' + dur + 's linear ' + d + 's infinite');
+      if (still) m.style.webkitTransform = m.style.transform = 'translate3d(' + r(-20, 100) + '%,0,0)';
+      [[0, 30, 100, 70, ljus], [20, 0, 60, 80, ljus * 0.9], [45, 20, 55, 75, ljus * 0.8]].forEach(function (b) {
+        e('left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,' + b[4] + ') 0%,rgba(255,255,255,' + (b[4] * 0.45) + ') 40%,rgba(255,255,255,0) 70%)', '', m);
+      });
+    }
+  }
+  function regn(antal, alfa) {
+    for (i = 0; i < antal; i++) e('left:' + r(0, 118) + '%;top:0;width:1.5px;height:' + r(16, 30) + 'px;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,' + (alfa || 0.55) + '))', 'hRegn ' + r(0.65, 1) + 's linear ' + (-r(0, 1)) + 's infinite');
+  }
+  function sno(antal, max) {
+    for (i = 0; i < antal; i++) {
+      var s = r(2.5, max || 8), y = e('left:' + r(0, 100) + '%;top:0', 'hFall ' + r(9, 16) * (6 / (s + 3)) + 's linear ' + (-r(0, 16)) + 's infinite');
+      if (still) y.style.top = r(0, 90) + '%';
+      e('left:0;top:0;width:' + s + 'px;height:' + s + 'px;border-radius:50%;background:rgba(255,255,255,' + r(0.55, 0.95) + ')', 'hSvaj ' + r(2.5, 5) + 's ease-in-out ' + (-r(0, 5)) + 's infinite', y);
+    }
+  }
+  function stjarnor(antal, fall) {
+    for (i = 0; i < antal; i++) { var s = r(1, 2.6); e('left:' + r(0, 100) + '%;top:' + r(0, 85) + '%;width:' + s + 'px;height:' + s + 'px;border-radius:50%;background:#fff', 'hBlink ' + r(2.5, 6) + 's ease-in-out ' + (-r(0, 6)) + 's infinite'); }
+    if (fall) e('right:10%;top:12%;width:90px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0', 'hStjarnfall 14s linear 3s infinite');
+  }
+  function glod(x, y, storlek, farg, puls) { // mjukt sken utan filter
+    return e('left:' + x + ';top:' + y + ';width:' + storlek + 'px;height:' + storlek + 'px;margin:-' + storlek / 2 + 'px 0 0 -' + storlek / 2 + 'px;border-radius:50%;background:radial-gradient(circle,' + farg + ' 0%,rgba(255,255,255,0) 68%)', puls ? 'hPuls ' + puls + 's ease-in-out infinite' : '');
+  }
+  function sol() {
+    glod(ax, ay, kompakt ? 200 : 380, 'rgba(255,255,235,' + (kompakt ? .45 : .55) + ')', 9);
+    glod(ax, ay, kompakt ? 64 : 110, 'rgba(255,255,250,.9)');
+    if (kompakt) return;
+    e('left:56%;top:38%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(255,255,255,0) 70%)', 'hPuls 7s ease-in-out infinite');
+    e('left:40%;top:60%;width:70px;height:70px;border-radius:50%;border:1.5px solid rgba(255,255,255,.14)', 'hPuls 11s ease-in-out infinite');
+  }
+  function mane() { // halvmåne med mjuk, lätt kurvad gräns mellan ljus och mörk sida
+    var s = kompakt ? 38 : 58, dpr = window.devicePixelRatio || 1, px = Math.round(s * dpr), R = px / 2;
+    glod(kompakt ? '91%' : '86%', kompakt ? '7%' : '17%', kompakt ? 120 : 170, 'rgba(255,245,220,.22)');
+    var c = document.createElement('canvas'); c.width = px; c.height = px; c.className = 'hp';
+    c.style.cssText = 'right:' + (kompakt ? 4 : 8) + '%;top:' + (kompakt ? 3 : 7) + '%;width:' + s + 'px;height:' + s + 'px';
+    rot.appendChild(c);
+    var g = c.getContext && c.getContext('2d'); if (!g) return;
+    var fro = 7; function slump() { fro = (fro * 9301 + 49297) % 233280; return fro / 233280; } // samma måne varje gång
+    g.translate(R, R); g.rotate(-0.42);
+    g.beginPath(); g.arc(0, 0, R - 0.5, 0, Math.PI * 2); g.clip();
+    // upplyst del: högra halvan plus en svag båge in mot mörka sidan; ritas i lager för mjuk övergång
+    for (var j = 0; j < 7; j++) {
+      var k = 0.42 - j * 0.05;
+      g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, false);
+      g.save(); g.scale(Math.abs(k), 1); g.arc(0, 0, R, Math.PI / 2, Math.PI * 1.5, k < 0); g.restore();
+      g.closePath(); g.fillStyle = 'rgba(236,233,226,' + (j ? .3 : .55) + ')'; g.fill();
+    }
+    g.globalCompositeOperation = 'source-atop'; // allt nedan hamnar bara på den upplysta delen
+    var lg = g.createLinearGradient(-R * 0.3, 0, R, 0);
+    lg.addColorStop(0, 'rgba(70,68,64,.3)'); lg.addColorStop(0.3, 'rgba(255,255,255,0)'); lg.addColorStop(0.8, 'rgba(255,255,250,.35)'); lg.addColorStop(1, 'rgba(150,148,142,.2)');
+    g.fillStyle = lg; g.fillRect(-R, -R, px, px);
+    [[0.15, -0.45, 0.28], [0.5, -0.05, 0.2], [0.3, 0.3, 0.24], [0.62, 0.42, 0.13], [0.05, 0.05, 0.16]].forEach(function (m) { // hav
+      var rg = g.createRadialGradient(m[0] * R, m[1] * R, 0, m[0] * R, m[1] * R, m[2] * R);
+      rg.addColorStop(0, 'rgba(120,118,112,.35)'); rg.addColorStop(1, 'rgba(110,108,104,0)');
+      g.fillStyle = rg; g.fillRect(-R, -R, px, px);
+    });
+    for (var n = 0; n < (kompakt ? 10 : 18); n++) { // kratrar, tätast nära skuggan
+      var y = (slump() * 2 - 1) * R * 0.92, x = (Math.pow(slump(), 1.6) * 0.9 - 0.2) * R, rr = (0.02 + slump() * 0.04) * R;
+      g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fillStyle = 'rgba(90,88,84,.22)'; g.fill();
+      g.beginPath(); g.arc(x + rr * 0.3, y, rr * 0.8, 0, Math.PI * 2); g.fillStyle = 'rgba(250,248,240,.18)'; g.fill();
+    }
+    g.globalCompositeOperation = 'destination-over'; // mörka sidan bakom, nästan som himlen
+    g.fillStyle = 'rgba(14,18,44,.55)'; g.fillRect(-R, -R, px, px);
+  }
+  function ljus(x, h, farg) { // stearinljus med låga och sken
+    h = Math.round(h * (kompakt ? 0.55 : 0.7));
+    var b = e('left:' + x + '%;bottom:0;width:10px;height:' + h + 'px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,' + (farg || '#efe6d6') + ',#fffaf0 45%,' + (farg || '#d9cdb8') + ')');
+    glod(x + 0.6 + '%', 'auto', kompakt ? 46 : 70, 'rgba(255,190,90,' + (kompakt ? .4 : .5) + ')', r(1.6, 2.6)).style.bottom = (h - 26) + 'px';
+    e('left:' + x + '%;bottom:' + (h + 1) + 'px;width:10px;height:17px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 70%,#fff6cf 0%,#ffcf57 45%,#ff8a26 100%);-webkit-transform-origin:50% 100%;transform-origin:50% 100%', 'hFlamma ' + r(0.7, 1.3) + 's ease-in-out ' + (-r(0, 1)) + 's infinite');
+    return b;
+  }
+  function fallande(antal, farger, form, sek) {
+    for (i = 0; i < antal; i++) {
+      var y = e('left:' + r(0, 100) + '%;top:0', 'hFall ' + r(sek[0], sek[1]) + 's linear ' + (-r(0, sek[1])) + 's infinite');
+      if (still) y.style.top = r(0, 90) + '%';
+      var inre = e('left:0;top:0', 'hSvaj ' + r(2, 4) + 's ease-in-out ' + (-r(0, 4)) + 's infinite', y);
+      e(form(farger[i % farger.length]), 'hSnurr ' + r(3, 7) + 's linear infinite', inre);
+    }
+  }
+  function stigande(antal, form, sek) {
+    for (i = 0; i < antal; i++) e(form(i) + ';left:' + r(3, 95) + '%;bottom:-20px', 'hStig ' + r(sek[0], sek[1]) + 's ease-out ' + (-r(0, sek[1])) + 's infinite');
+  }
+  var mm = Math.min(6, mangd || 0.5);
+  switch (sc) {
+    case 'sol': sol(); break;
+    case 'halvklart': sol(); moln(2, 0.4, 35); break;
+    case 'moln': moln(4, 0.45); break;
+    case 'mollnNatt': moln(4, 0.18); stjarnor(8); break;
+    case 'regn': case 'regnNatt': moln(2, sc === 'regn' ? 0.25 : 0.12, 20); regn(Math.round(22 + mm * 9)); break;
+    case 'sno': case 'snoNatt': sno(Math.round(26 + mm * 6)); break;
+    case 'aska': moln(2, 0.1, 15); regn(40, 0.45); e('left:0;top:0;right:0;bottom:0;background:#dfe2ff;opacity:0', 'hBlixt 9s linear 2s infinite'); break;
+    case 'dimma': for (n = 0; n < 5; n++) { var b = e('left:0;top:' + (n * 20 - 5) + '%;width:90%;height:34%', 'hDrift ' + r(60, 100) + 's linear ' + (-r(0, 90)) + 's infinite'); e('left:0;top:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.34),rgba(255,255,255,0) 70%)', '', b); } break;
+    case 'natt': stjarnor(45, true); mane(); break;
+    case 'lucia': stjarnor(25); sno(14, 5); for (n = 0; n < 7; n++) ljus((kompakt ? 20 : 52) + n * (kompakt ? 10 : 3.4), 34 + (n % 2) * 10 + (n === 3 ? 16 : 0)); break;
+    case 'jul':
+      sno(30, 6);
+      glod(kompakt ? '92%' : '87%', kompakt ? '7%' : '17%', kompakt ? 110 : 160, 'rgba(255,220,120,.45)', 4);
+      var st = e('right:' + (kompakt ? 3 : 6) + '%;top:' + (kompakt ? 2 : 5) + '%;color:#ffd35c;font-size:' + (kompakt ? 34 : 54) + 'px;line-height:1;text-shadow:0 0 18px rgba(255,210,90,.9)', 'hPuls 4s ease-in-out infinite'); st.textContent = '\u2605';
+      var lf = ['#ff5a5a', '#ffd35c', '#6fd36b', '#6fb7ff', '#ff9de0'];
+      for (n = 0; n < 16; n++) { var x = n / 15, top = kompakt ? 1 + Math.sin(x * Math.PI) * 2 : 4 + Math.sin(x * Math.PI) * 9; e('left:' + (2 + x * (kompakt ? 94 : 70)) + '%;top:' + top + '%;width:7px;height:9px;border-radius:50%;background:' + lf[n % 5] + ';box-shadow:0 0 8px 2px ' + lf[n % 5], 'hBlink ' + r(1.5, 3) + 's ease-in-out ' + (-r(0, 3)) + 's infinite'); }
+      break;
+    case 'nyar':
+      stjarnor(30);
+      var fy = ['#ff6b6b', '#ffd35c', '#6bd3ff', '#c28bff', '#7be08f', '#ff9de0'];
+      for (n = 0; n < 6; n++) {
+        var g = e('left:' + r(kompakt ? 30 : 45, 92) + '%;top:' + r(15, 60) + '%;width:0;height:0'), fd = r(3.5, 5), fs = -r(0, fd);
+        glod('0', '0', 120, fy[n].replace(/^#(..)(..)(..)$/, function (a, x1, x2, x3) { return 'rgba(' + parseInt(x1, 16) + ',' + parseInt(x2, 16) + ',' + parseInt(x3, 16) + ',.45)'; }), 0);
+        g.appendChild(rot.lastChild); g.lastChild.style.webkitAnimation = g.lastChild.style.animation = still ? '' : 'hBurst ' + fd + 's ease-out ' + fs + 's infinite';
+        for (var j = 0; j < 14; j++) { var arm = e('left:0;top:0;width:0;height:0;-webkit-transform:rotate(' + (j * 360 / 14) + 'deg);transform:rotate(' + (j * 360 / 14) + 'deg)', '', g); e('left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:' + fy[n] + ';box-shadow:0 0 6px 1px ' + fy[n] + (still ? ';-webkit-transform:translateY(-34px);transform:translateY(-34px)' : ''), 'hGnista ' + fd + 's ease-out ' + fs + 's infinite', arm); }
+      }
+      break;
+    case 'hjarta': glod('20%', '15%', 300, 'rgba(255,255,255,.25)', 8); stigande(16, function () { return 'color:rgba(255,255,255,' + r(0.5, 0.9) + ');font-size:' + r(12, 26) + 'px;line-height:1;text-shadow:0 0 10px rgba(255,120,160,.8)'; }, [7, 12]);
+      [].forEach.call(rot.childNodes, function (x) { if (!x.firstChild && x.style.fontSize) x.textContent = '\u2665\uFE0E'; }); break;
+    case 'pask': sol(); fallande(20, ['#e85d9e', '#58b368', '#4f9de0', '#f3d23c', '#ff7b54', '#b07cf0'], function (c) { return 'left:0;top:0;width:8px;height:24px;border-radius:50%;background:linear-gradient(90deg,' + c + ',rgba(255,255,255,.6) 50%,' + c + ')'; }, [7, 12]); break;
+    case 'valborg':
+      stjarnor(18);
+      glod('50%', '100%', 360, 'rgba(255,140,40,.6)', 1.8);
+      glod('50%', '100%', 160, 'rgba(255,220,120,.85)', 1.1);
+      stigande(30, function () { var s = r(2, 4); return 'width:' + s + 'px;height:' + s + 'px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px 2px rgba(255,150,40,.8);margin-left:' + r(-60, 60) + 'px'; }, [3, 6]);
+      [].forEach.call(rot.childNodes, function (x) { if (x.style.bottom === '-20px') x.style.left = r(35, 65) + '%'; }); break;
+    case 'nationaldag':
+      e('left:30%;top:0;width:13%;height:100%;background:linear-gradient(90deg,rgba(254,204,2,0) 0%,rgba(254,204,2,.38) 30%,rgba(254,204,2,.38) 70%,rgba(254,204,2,0) 100%)');
+      e('left:0;top:40%;width:100%;height:20%;background:linear-gradient(180deg,rgba(254,204,2,0) 0%,rgba(254,204,2,.38) 30%,rgba(254,204,2,.38) 70%,rgba(254,204,2,0) 100%)');
+      sol(); moln(2, 0.4, 25);
+      fallande(22, ['#fecc02', '#ffe680', '#ffffff', '#5aa9ff'], function (c) { return 'left:0;top:0;width:7px;height:5px;background:' + c; }, [6, 10]); break;
+    case 'midsommar': sol(); fallande(24, ['#ffffff', '#f6d33c', '#f29cc0', '#7f9cf0', '#ffffff'], function (c) { return 'left:0;top:0;width:9px;height:9px;border-radius:0 60% 0 60%;background:' + c; }, [6, 11]); break;
+    case 'fodelsedag':
+      glod('20%', '10%', 320, 'rgba(255,220,255,.3)', 7);
+      fallande(20, ['#ffd35c', '#6fe0ff', '#ff7bb0', '#9dff8a', '#ffffff', '#c9a2ff'], function (c) { return 'left:0;top:0;width:6px;height:9px;border-radius:1px;background:' + c; }, [5, 9]);
+      var bf = ['#ff5d7a', '#ffc53d', '#4fc3ff', '#9a7bff', '#5fe08a', '#ff8a3d'];
+      for (n = 0; n < (kompakt ? 6 : 9); n++) {
+        var bs = r(26, 38), bx = e('left:' + r(4, 92) + '%;bottom:-70px', 'hStig ' + r(9, 15) + 's linear ' + (-r(0, 15)) + 's infinite');
+        if (still) { bx.style.bottom = r(5, 60) + '%'; }
+        var by = e('left:0;top:0', 'hSvaj ' + r(3, 5) + 's ease-in-out ' + (-r(0, 5)) + 's infinite', bx);
+        e('left:' + (-bs / 2) + 'px;top:' + (-bs * 1.2) + 'px;width:' + bs + 'px;height:' + (bs * 1.2) + 'px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 22%),' + bf[n % bf.length] + ';box-shadow:inset -4px -6px 10px rgba(0,0,0,.18)', '', by);
+        e('left:-3px;top:-2px;width:6px;height:5px;border-radius:2px 2px 4px 4px;background:' + bf[n % bf.length], '', by);
+        e('left:0;top:3px;width:1px;height:' + (bs * 1.3) + 'px;background:rgba(255,255,255,.55)', '', by);
+      }
+      break;
+    case 'helgon':
+      stjarnor(20);
+      fallande(10, ['#c46a2a', '#9a4b1f', '#d9932f'], function (c) { return 'left:0;top:0;width:12px;height:8px;border-radius:0 80% 0 80%;background:' + c; }, [10, 16]);
+      for (n = 0; n < 6; n++) ljus((kompakt ? 18 : 52) + n * (kompakt ? 12 : 4), 18 + (n % 3) * 6, n % 2 ? '#b8322e' : '#e7ddcd'); break;
+  }
 }
 
 /* ---------- Ikoner ---------- */
@@ -330,6 +1154,7 @@ function ritaTid() {
   $('klocka').textContent = kl(d);
   $('veckodag').textContent = DAG[d.getDay()];
   $('datum').textContent = d.getDate() + ' ' + MAN[d.getMonth()] + ', vecka ' + vecka(d);
+  $('kKlocka').textContent = kl(d); $('kDag').textContent = DAG[d.getDay()]; $('kDatum').textContent = d.getDate() + ' ' + MAN[d.getMonth()] + ', v. ' + vecka(d);
 }
 function vecka(d) { var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
 
@@ -350,17 +1175,21 @@ function ritaVader() {
   var uvNu = Math.round(h.uv_index[i0] || 0), di = dy.time.indexOf(ds(nu)), uvMax = Math.round(dy.uv_index_max[di] || 0);
   var ma = $('matt'); tom(ma);
   [['Närmaste 12 timmarna', ''], ['Nederbördsrisk', Math.round(risk) + ' %'], ['Mängd', mm(sum)], ['UV nu', uvNu + ', ' + uvOrd(uvNu)], ['UV högst idag', uvMax + ', ' + uvOrd(uvMax)]].forEach(function (r) { var d = el('div'); d.appendChild(el('span', '', r[0])); d.appendChild(el('b', '', r[1])); ma.appendChild(d); });
-  for (i = i0; i < i0 + 9; i++) {
-    var k = el('div', 'tim'), p = Math.round(h.precipitation_probability[i + 1] || 0), ic = el('div', 'ikon'), st = el('div', 'stapel'), fy = el('i');
-    k.appendChild(el('div', '', i === i0 ? 'Nu' : h.time[i].slice(11, 13)));
+  var steg = 1, sist = i0 + 9, j, pr, pm, uv;
+  for (i = i0; i < sist; i += steg) {
+    for (j = pr = pm = uv = 0; j < steg; j++) { pr = Math.max(pr, h.precipitation_probability[i + j + 1] || 0); pm += h.precipitation[i + j + 1] || 0; uv = Math.max(uv, h.uv_index[i + j] || 0); }
+    var k = el('div', 'tim'), p = Math.round(pr), ic = el('div', 'ikon'), st = el('div', 'stapel'), fy = el('i');
+    k.appendChild(el('div', '', i === i0 ? (steg > 1 ? 'Nu–' + tva((+h.time[i].slice(11, 13) + steg) % 24) : 'Nu') : steg > 1 ? h.time[i].slice(11, 13) + '–' + tva((+h.time[i].slice(11, 13) + steg) % 24) : h.time[i].slice(11, 13)));
     ic.innerHTML = ikon(h.weather_code[i], h.is_day[i]); k.appendChild(ic);
     k.appendChild(el('div', 't', grad(i === i0 ? c.temperature_2m : h.temperature_2m[i])));
     fy.style.height = p + '%'; st.appendChild(fy); k.appendChild(st);
     k.appendChild(el('div', 'regn', p + ' %'));
-    k.appendChild(el('div', 'regn', mm(h.precipitation[i + 1])));
-    k.appendChild(el('div', 'u', 'UV ' + Math.round(h.uv_index[i] || 0)));
+    k.appendChild(el('div', 'regn', mm(pm)));
+    k.appendChild(el('div', 'u', 'UV ' + Math.round(uv)));
     t.appendChild(k);
   }
+  ritaVaderUte(h, c, i0, nu, risk, sum, uvMax);
+  ritaHimmel();
   var dd = $('dagar'), lo = 99, hi = -99; tom(dd);
   for (i = di + 1; i <= di + 4; i++) { lo = Math.min(lo, dy.temperature_2m_min[i]); hi = Math.max(hi, dy.temperature_2m_max[i]); }
   for (i = di + 1; i <= di + 4; i++) {
@@ -376,13 +1205,287 @@ function ritaVader() {
   }
 }
 
+// Lämna hemmet: kompakt väder, fyra timmar per kolumn resten av dagen, minst tre kolumner
+function ritaVaderUte(h, c, i0, nu, risk, sum, uvMax) {
+  var n = $('uvNu'), m = $('uvMatt'), b = $('uvBlock'), rest = 24 - nu.getHours(), i, j; tom(n); tom(m); tom(b);
+  var ik = el('div', 'ikon'); ik.innerHTML = ikon(c.weather_code, c.is_day); n.appendChild(ik);
+  var t = el('div'); t.appendChild(el('b', '', grad(c.temperature_2m))); n.appendChild(t);
+  var d = el('div'); d.style.marginLeft = '.6rem'; d.appendChild(el('em', '', ord(c.weather_code, c.is_day))); d.appendChild(el('span', '', 'Känns som ' + grad(c.apparent_temperature))); n.appendChild(d);
+  [['Nederbörd 12 h', Math.round(risk) + ' %, ' + mm(sum)], ['UV högst idag', uvMax + ', ' + uvOrd(uvMax)]].forEach(function (x) { var r = el('div'); r.appendChild(el('span', '', x[0])); r.appendChild(el('b', '', x[1])); m.appendChild(r); });
+  for (i = i0; i < i0 + Math.max(12, rest); i += 4) {
+    var pr = 0, pm = 0, uv = 0, k = el('div', 'tim'), q = el('div', 'ikon'), st = el('div', 'stapel'), fy = el('i'), a = +h.time[i].slice(11, 13);
+    for (j = 0; j < 4; j++) { pr = Math.max(pr, h.precipitation_probability[i + j + 1] || 0); pm += h.precipitation[i + j + 1] || 0; uv = Math.max(uv, h.uv_index[i + j] || 0); }
+    k.appendChild(el('div', '', (i === i0 ? 'Nu' : tva(a)) + '–' + tva((a + 4) % 24)));
+    q.innerHTML = ikon(h.weather_code[i], h.is_day[i]); k.appendChild(q);
+    k.appendChild(el('div', 't', grad(i === i0 ? c.temperature_2m : h.temperature_2m[i])));
+    fy.style.height = Math.round(pr) + '%'; st.appendChild(fy); k.appendChild(st);
+    k.appendChild(el('div', 'regn', Math.round(pr) + ' %')); k.appendChild(el('div', 'regn', mm(pm))); k.appendChild(el('div', 'u', 'UV ' + Math.round(uv)));
+    b.appendChild(k);
+  }
+}
+
 function not(id, text, fel) { var n = $(id); n.textContent = text || ''; n.className = 'not' + (fel ? ' fel' : ''); n.style.display = text ? '' : 'none'; }
 function delfel(k) { return dataFel || (data && data.fel && data.fel[k]) || ''; }
 function antal(id, n) { $(id).textContent = n === null ? '' : n; $(id).style.display = n ? '' : 'none'; }
 
-function ritaListor() { ritaUpp(); ritaMat(); ritaKal(); }
+/* ---------- Lägga till ---------- */
+var NY = {
+  upp: { rubrik: 'Ny uppgift', mal: 'Läggs i Inkorg i Todoist.', datum: '0', prio: true },
+  ihag: { rubrik: 'Kom ihåg', mal: 'Läggs i Fixa och laga hemma, med etiketten lämnahemmet.', datum: '', prio: true },
+  mat: { rubrik: 'Lägg till vara', mal: 'Läggs i Matinköp.', datum: null, prio: false },
+  kal: { rubrik: 'Ny händelse', mal: 'Läggs i Gemensam kalender - Erik & Signe.', datum: '0', prio: false }
+};
+var ny = null;
+function nyRef() { return 'r' + (+new Date()).toString(36) + Math.random().toString(36).slice(2, 10); }
+function nyValtDatum() { var v = ny.datum; return v === '' ? null : /^\d+$/.test(v) ? ds(plus(new Date(), +v)) : v; }
+function nyRita() {
+  var c = NY[ny.typ], d = nyValtDatum(), idag = ds(new Date());
+  var kal = ny.typ === 'kal';
+  $('nyDatumDel').style.display = c.datum === null ? 'none' : ''; $('nyPrioDel').style.display = c.prio ? '' : 'none';
+  $('nyTidDel').style.display = $('nyPlatsDel').style.display = kal ? '' : 'none'; $('nyInget').style.display = kal ? 'none' : '';
+  $('nyMedTid').className = kal && !ny.heldag ? 'vald' : ''; $('nyHeldag').className = kal && ny.heldag ? 'vald' : '';
+  $('nyTider').style.display = kal && !ny.heldag ? '' : 'none';
+  [].forEach.call($('nyDatum').getElementsByTagName('button'), function (b) { b.className = b.getAttribute('data-d') === ny.datum ? 'vald' : ''; });
+  $('nyDag').className = /-/.test(ny.datum) ? 'vald' : '';
+  [].forEach.call($('nyPrio').getElementsByTagName('button'), function (b) { b.className = +b.getAttribute('data-p') === ny.prio ? 'vald' : ''; });
+  $('nyTips').textContent = ny.typ === 'upp' && (!d || d > idag) ? 'Uppgiften hamnar i Inkorg, men visas under Dagens uppgifter först när datumet är inne.' : ny.typ === 'ihag' && d && d > idag ? 'Visas under Kom ihåg! från och med ' + kort(d) + '.' : '';
+}
+function nyBesked(t, fel) { $('nyBesked').textContent = t || ''; $('nyBesked').className = fel ? 'fel' : ''; }
+function oppnaNy(typ) {
+  ny = { typ: typ, datum: NY[typ].datum, prio: 1, ref: nyRef(), sig: '', skickar: false, heldag: false };
+  if (typ === 'kal') {
+    var h = new Date().getHours() + 1; if (h > 22) h = 18;
+    $('nyStart').value = tva(h) + ':00'; $('nySlut').value = tva(h + 1) + ':00';
+    $('nyPlats').value = '';
+    if (KALKORT[kalKalla].vald) ny.datum = KALKORT[kalKalla].vald;
+  }
+  $('nyRubrik').textContent = NY[typ].rubrik; $('nyMal').textContent = NY[typ].mal;
+  $('nyText').value = ''; $('nyDag').value = /-/.test(ny.datum) ? ny.datum : ''; nyBesked(''); nyRita();
+  $('nyPanel').className = 'oppen'; rort();
+  setTimeout(function () { $('nyText').focus(); }, 50);
+}
+function stangNy() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); $('nyPanel').className = ''; ny = null; storlek(); }
+$('pUpp').onclick = function () { oppnaNy('upp'); };
+$('pIhag').onclick = function () { oppnaNy('ihag'); };
+$('pMat').onclick = function () { oppnaNy('mat'); };
+var kalKalla = 'vanlig';
+$('pKal').onclick = function () { kalKalla = 'vanlig'; oppnaNy('kal'); };
+$('pKalG').onclick = function () { kalKalla = 'gem'; oppnaNy('kal'); };
+$('nyMedTid').onclick = function () { ny.heldag = false; nyRita(); };
+$('nyHeldag').onclick = function () { ny.heldag = true; nyRita(); };
+function minuter(t) { var m = /^(\d\d):(\d\d)/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }
+var forraStart = null;
+$('nyStart').onfocus = function () { forraStart = minuter($('nyStart').value); };
+$('nyStart').onchange = function () { // sluttiden flyttas med så att längden behålls
+  var a = minuter($('nyStart').value), s = minuter($('nySlut').value); if (a === null) return;
+  var langd = forraStart !== null && s !== null && s > forraStart ? s - forraStart : 60, n = Math.min(a + langd, 23 * 60 + 59);
+  $('nySlut').value = tva(Math.floor(n / 60)) + ':' + tva(n % 60); forraStart = a;
+};
+$('nyStang').onclick = stangNy;
+$('nyPanel').onclick = function (e) { if (e.target === $('nyPanel')) stangNy(); };
+[].forEach.call($('nyDatum').getElementsByTagName('button'), function (b) { b.onclick = function () { ny.datum = b.getAttribute('data-d'); $('nyDag').value = ''; nyRita(); }; });
+$('nyDag').onchange = function () { if (/^\d{4}-\d\d-\d\d$/.test($('nyDag').value)) { ny.datum = $('nyDag').value; nyRita(); } };
+[].forEach.call($('nyPrio').getElementsByTagName('button'), function (b) { b.onclick = function () { ny.prio = +b.getAttribute('data-p'); nyRita(); }; });
+$('nyText').oninput = function () { if (ny && !ny.skickar) nyBesked(''); };
+$('nyText').onkeydown = function (e) { if (e.keyCode === 13) { e.preventDefault(); $('nySpara').onclick(); } };
+$('nySpara').onclick = function () {
+  if (!ny || ny.skickar) return;
+  var text = $('nyText').value.replace(/\s+/g, ' ').replace(/^ | $/g, ''), typ = ny.typ, d = nyValtDatum(), prio = ny.prio;
+  if (!text) { nyBesked(typ === 'kal' ? 'Skriv vad som ska hända.' : 'Skriv vad som ska läggas till.', true); $('nyText').focus(); return; }
+  if (typ === 'kal') return sparaHandelse(text, d);
+  function klart() {
+    hamtaData();
+    if (typ === 'mat') { nyBesked('Lade till ' + text + '.'); $('nyText').value = ''; ny.ref = nyRef(); ny.skickar = false; $('nyText').focus(); }
+    else { nyBesked('Tillagt.'); setTimeout(function () { if (ny && ny.skickar) stangNy(); }, 700); }
+  }
+  ny.skickar = true; nyBesked('Lägger till…');
+  if (!kopplad()) { // exempelläge: läggs bara till på skärmen
+    var u = { id: ny.ref, text: text, prio: typ === 'mat' ? 1 : prio, datum: typ === 'mat' ? null : d, projekt: typ === 'upp' ? 'Inkorg' : '', ordning: 99 };
+    data[typ === 'upp' ? 'uppgifter' : typ === 'ihag' ? 'komihag' : 'inkop'].push(u); ritaListor();
+    if (typ === 'mat') { nyBesked('Lade till ' + text + '.'); $('nyText').value = ''; ny.ref = nyRef(); ny.skickar = false; } else { nyBesked('Tillagt.'); setTimeout(stangNy, 700); }
+    return;
+  }
+  var sig = [typ, text, d, prio].join('|'); if (sig !== ny.sig) { ny.sig = sig; ny.ref = nyRef(); } // ändrad inmatning räknas som en ny uppgift
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'ny', typ: typ, text: text, datum: d, prio: prio, ref: ny.ref }, function (f, svar) {
+    if (!ny) return hamtaData();
+    if (!f && svar.ok && (svar.ny === 'klar' || svar.ny === 'redan')) return klart();
+    ny.skickar = false;
+    // Samma ref skickas vid nytt försök, så uppgiften kan inte läggas till två gånger
+    if (f) nyBesked('Osäkert om det lades till. Tryck Lägg till igen, det blir inte dubbelt.', true);
+    else nyBesked(!svar.ok && svar.text ? svar.text : svar.orsak === 'nyckel' ? 'Nyckeln stämmer inte.' : 'Google-skriptet är en äldre version och kan inte lägga till.', true);
+  });
+};
+
+function sparaHandelse(titel, d) {
+  var plats = $('nyPlats').value.replace(/\s+/g, ' ').replace(/^ | $/g, ''), a = $('nyStart').value.slice(0, 5), b = $('nySlut').value.slice(0, 5), hel = ny.heldag;
+  if (!hel && (minuter(a) === null || minuter(b) === null)) { nyBesked('Välj start- och sluttid.', true); return; }
+  if (!hel && minuter(b) <= minuter(a)) { nyBesked('Sluttiden måste vara efter starttiden.', true); return; }
+  var sig = [titel, d, hel, a, b, plats].join('|'); if (sig !== ny.sig) { ny.sig = sig; ny.ref = nyRef(); }
+  var h = { titel: titel, plats: plats, heldag: hel, farg: '', gemensam: true };
+  if (hel) { h.start = d; h.slut = ds(plus(fran(d), 1)); } else { h.start = +fran(d + 'T' + a); h.slut = +fran(d + 'T' + b); }
+  function klart(id) {
+    var tid = hel ? 'heldag' : a;
+    if (data && data.handelser) { h.id = id; data.handelser.push(h); ritaKal(); } // syns direkt, hämtas sedan på riktigt
+    stangNy(); visaToast('Lade till ' + titel + ', ' + (d === ds(new Date()) ? 'idag' : kort(d)) + ' ' + tid + '.', id);
+    if (kopplad()) setTimeout(hamtaData, 1500);
+  }
+  ny.skickar = true; nyBesked('Lägger till…');
+  if (!kopplad()) return klart('ex' + ny.ref);
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'nyHandelse', titel: titel, datum: d, heldag: hel, start: a, slut: b, plats: plats, ref: ny.ref }, function (f, svar) {
+    if (!ny) return hamtaData();
+    if (!f && svar.ok && svar.svar && svar.svar.id) return klart(svar.svar.id);
+    ny.skickar = false;
+    if (f) nyBesked('Osäkert om det lades till. Tryck Lägg till igen, det blir inte dubbelt.', true);
+    else nyBesked(!svar.ok && svar.text ? svar.text : svar.orsak === 'nyckel' ? 'Nyckeln stämmer inte.' : 'Google-skriptet är en äldre version och kan inte lägga till i kalendern.', true);
+  });
+}
+/* Ångra: syns i tio sekunder och tar bara bort händelsen som just lades till */
+var toastTimer = 0, toastId = null, toastFn = null;
+function visaToast(text, id, fn, ms) {
+  clearTimeout(toastTimer); toastId = id; toastFn = fn || null;
+  $('toastText').textContent = text; $('toastAngra').style.display = id ? '' : 'none'; $('toastAngra').disabled = false;
+  $('toast').className = 'visa';
+  toastTimer = setTimeout(function () { $('toast').className = ''; toastId = null; toastFn = null; }, ms || (id ? 10000 : 5000));
+}
+$('toastAngra').onclick = function () {
+  if (toastFn) { var fn = toastFn; toastFn = null; toastId = null; clearTimeout(toastTimer); fn(); return; }
+  var id = toastId; if (!id) return;
+  toastId = null; clearTimeout(toastTimer); $('toastAngra').style.display = 'none'; $('toastText').textContent = 'Tar bort…';
+  function bort() { if (data && data.handelser) { data.handelser = data.handelser.filter(function (x) { return x.id !== id; }); ritaKal(); } visaToast('Händelsen togs bort.', null); if (kopplad()) setTimeout(hamtaData, 1500); }
+  if (!kopplad()) return bort();
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'angra', id: id }, function (f, svar) {
+    if (!f && svar.ok) return bort();
+    visaToast(f ? 'Osäkert om händelsen togs bort. Kontrollera i Google Kalender.' : (svar.text || 'Det gick inte att ångra.'), null);
+    hamtaData();
+  });
+};
+
+/* ---------- Skärmsläckare ---------- */
+var ss = { lista: null, hamtad: 0, fel: '', delad: null, ordning: [], lager: 0, timer: 0, klocka: 0, oppen: false, missar: 0 };
+function ssRitaTid() { var d = new Date(); $('ssKlocka').textContent = kl(d); $('ssDatum').textContent = DAG[d.getDay()] + ' ' + d.getDate() + ' ' + MAN[d.getMonth()]; }
+function ssText(t) { $('ssText').textContent = t || ''; }
+function ssStarta() {
+  ss.oppen = true; ss.missar = 0; document.body.classList.add('pausa'); $('ss').className = 'visa'; ssRitaTid(); ssText('');
+  clearInterval(ss.klocka); ss.klocka = setInterval(ssRitaTid, 5000);
+  if (!kopplad()) { ss.lista = []; ssText('Här visas bilder från din skärmsläckarmapp i Drive.'); return; }
+  if (ss.lista && new Date() - ss.hamtad < 1800000) return ssNasta();
+  ssText('Hämtar bilder…');
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'skarmslackare' }, function (f, d) {
+    if (!ss.oppen) return;
+    if (!f && d.ok && d.ss) { ss.lista = (d.ss.bilder || []).filter(function (id) { return /^[-\w]+$/.test(id); }); ss.delad = d.ss.delad; ss.hamtad = +new Date(); ss.ordning = []; ssText(ss.lista.length ? '' : 'Mappen innehåller inga bilder än.'); if (ss.lista.length) ssNasta(); }
+    else ssText(!f && d.ok ? 'Google-skriptet är en äldre version och saknar skärmsläckaren.' : (d && d.text) || 'Bilderna kunde inte hämtas.');
+  });
+}
+function ssNasta() {
+  clearTimeout(ss.timer); if (!ss.oppen || !ss.lista || !ss.lista.length) return;
+  if (!ss.ordning.length) { // blandad ordning, ingen bild igen förrän alla har visats
+    ss.ordning = ss.lista.slice();
+    for (var i = ss.ordning.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = ss.ordning[i]; ss.ordning[i] = ss.ordning[j]; ss.ordning[j] = t; }
+    if (ss.ordning.length > 1 && ss.ordning[0] === ss.forra) ss.ordning.push(ss.ordning.shift()); // aldrig samma bild två gånger i rad
+  }
+  var id = ss.ordning.shift(), w = Math.min(2400, Math.round(Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1)));
+  var adresser = ['https://drive.google.com/thumbnail?id=' + id + '&sz=w' + w, 'https://lh3.googleusercontent.com/d/' + id + '=w' + w], n = 0;
+  (function prova() {
+    if (!ss.oppen) return;
+    if (n >= adresser.length) {
+      if (++ss.missar >= Math.min(5, ss.lista.length)) { ssText(ss.delad === false ? 'Bilderna kan inte visas. Dela mappen med Alla som har länken.' : 'Bilderna kunde inte visas.'); return; }
+      return ssNasta();
+    }
+    var u = adresser[n++], im = new Image();
+    im.onload = function () {
+      if (!ss.oppen) return; if (im.width < 2) return prova();
+      ss.missar = 0; ss.forra = id; ssText('');
+      // Bilder med ungefär skärmens form fyller skärmen, andra visas hela
+      var skarm = window.innerWidth / window.innerHeight, bild = im.width / im.height, hel = Math.abs(Math.log(bild / skarm)) > 0.35;
+      var ny = $(ss.lager ? 'ss1' : 'ss2'), gam = $(ss.lager ? 'ss2' : 'ss1'); ss.lager = 1 - ss.lager;
+      ny.style.backgroundImage = 'url("' + u + '")'; ny.className = 'ssbild syns' + (hel ? ' hel' : ''); gam.className = 'ssbild' + (gam.className.indexOf('hel') >= 0 ? ' hel' : '');
+      ss.timer = setTimeout(ssNasta, 20000);
+    };
+    im.onerror = prova; im.src = u;
+  })();
+}
+function ssStang() {
+  ss.oppen = false; clearTimeout(ss.timer); document.body.classList.remove('pausa'); clearInterval(ss.klocka);
+  $('ss').className = ''; $('ss1').className = $('ss2').className = 'ssbild';
+}
+$('ssKnapp').onclick = ssStarta;
+$('ss').onclick = ssStang;
+document.addEventListener('keydown', function (e) { if (ss.oppen && e.keyCode === 27) ssStang(); });
+
+/* ---------- Bocka av ---------- */
+var upplast = false, bock = {}, klara = {}, lasTimer = 0;
+var LAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var OPPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.700-1.500"/></svg>';
+function nyckelFor(u) { return u.id + '|' + (u.datum || ''); }
+function levande(l) { // döljer det som just bockats av tills Todoist har hunnit uppdatera listorna
+  var nu = +new Date(); return l ? l.filter(function (u) { var k = klara[nyckelFor(u)]; return !k || nu - k > 600000; }) : l;
+}
+function lasUpp(pa) {
+  upplast = pa; clearTimeout(lasTimer);
+  if (!pa) for (var k in bock) if (bock[k].status === 'fel') delete bock[k]; // felmeddelanden försvinner när man låser
+  var b = $('las'); b.className = pa ? 'upp' : ''; b.setAttribute('aria-pressed', pa);
+  b.innerHTML = (pa ? OPPEN : LAS) + '<span>' + (pa ? 'Lås avbockning' : 'Bocka av uppgifter') + '</span>';
+  b.setAttribute('aria-label', pa ? 'Lås avbockning' : 'Bocka av uppgifter');
+  document.body.classList[pa ? 'add' : 'remove']('bocka');
+  if (pa) lasTimer = setTimeout(function () { lasUpp(false); }, 120000); // låses av sig själv efter två minuter utan tryck
+  ritaBock();
+}
+function ritaBock() { ['upp', 'mat', 'ihag'].forEach(function (id) { var e = $(id), s = e.scrollTop; ({ upp: ritaUpp, mat: ritaMat, ihag: ritaIhag })[id](); e.scrollTop = s; }); }
+$('las').onclick = function () { lasUpp(!upplast); };
+function bockbar(rad, u) {
+  var k = nyckelFor(u), b = bock[k], m = rad.lastChild;
+  if (b) {
+    rad.className += b.status === 'fel' ? ' bockfel' : ' bockad';
+    if (b.status === 'vantar') { var a = el('button', 'angra', 'Ångra'); a.onclick = function (e) { e.stopPropagation(); clearTimeout(b.timer); delete bock[k]; ritaBock(); }; rad.appendChild(a); }
+    if (b.status === 'skickar') m.appendChild(el('div', 'sub', 'Sparar…'));
+    if (b.status === 'fel') m.appendChild(el('div', 'sub', b.text));
+  }
+  if (!upplast && !b) return rad;
+  rad.setAttribute('role', 'button'); rad.setAttribute('tabindex', '0');
+  rad.setAttribute('aria-label', (b && b.status !== 'fel' ? 'Avbockad: ' : 'Bocka av: ') + ren(u.text));
+  var tryck = function () {
+    if (!upplast || (b && b.status !== 'fel')) return;
+    rort(); clearTimeout(lasTimer); lasTimer = setTimeout(function () { lasUpp(false); }, 120000);
+    var ny = bock[k] = { status: 'vantar' };
+    ny.timer = setTimeout(function () { skickaKlar(u, k); }, 5000); // fem sekunder att ångra sig
+    ritaBock();
+  };
+  rad.onclick = tryck; rad.onkeydown = function (e) { if (e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); tryck(); } };
+  return rad;
+}
+function skickaKlar(u, k) {
+  var b = bock[k]; if (!b) return;
+  b.status = 'skickar'; ritaBock();
+  function klart() { delete bock[k]; klara[k] = +new Date(); ritaBock(); }
+  if (!kopplad()) return klart();
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'klar', id: u.id, datum: u.datum || null }, function (f, d) {
+    if (!f && d.ok && (d.klar === 'klar' || d.klar === 'redan')) return klart();
+    b.status = 'fel';
+    // Ett svar som aldrig kom kan ändå ha sparats. Listan hämtas om i stället för att skicka igen.
+    if (f) { b.text = 'Osäkert om det sparades. Listan hämtas på nytt.'; hamtaData(); }
+    else b.text = (!d.ok && d.text) ? d.text + ' Tryck för att försöka igen.' : d.orsak === 'nyckel' ? 'Nyckeln stämmer inte.' : 'Google-skriptet är en äldre version och kan inte bocka av.';
+    ritaBock();
+  });
+}
+
+function ritaListor() { ritaUpp(); ritaMat(); ritaIhag(); ritaKal(); }
+function ritaIhag() { // uppgifter med framtida datum väntar tills dagen är inne
+  var r = $('ihag'), l = data && data.komihag, idag = ds(new Date()), f = delfel('komihag'); tom(r);
+  if (data && !l && !f) f = 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.';
+  not('notIhag', f, f);
+  if (!l) { antal('nIhag', null); if (!f) r.appendChild(el('div', 'tomt', 'Hämtar uppgifter…')); return; }
+  l = levande(l).filter(function (u) { var d = fran(u.datum); return !d || ds(d) <= idag; });
+  antal('nIhag', l.length);
+  if (!l.length) r.appendChild(el('div', 'tomt', 'Inget att komma ihåg just nu.'));
+  l.sort(function (a, b) { return b.prio - a.prio || a.ordning - b.ordning; }).forEach(function (u) {
+    var rad = el('div', 'rad'), m = el('div', 'mitt'), d = fran(u.datum);
+    rad.appendChild(el('div', 'prick p' + (+u.prio || 1))); m.appendChild(el('div', '', ren(u.text)));
+    if (d && ds(d) < idag) m.appendChild(el('div', 'sub', 'Skulle gjorts ' + kort(ds(d)))); else if (d && u.datum.length > 10) m.appendChild(el('div', 'sub', kl(d)));
+    rad.appendChild(m); r.appendChild(bockbar(rad, u));
+  });
+}
 function ritaUpp() {
-  var r = $('upp'), l = data && data.uppgifter, idag = ds(new Date()); tom(r);
+  var r = $('upp'), l = levande(data && data.uppgifter), idag = ds(new Date()); tom(r);
   antal('nUpp', l ? l.length : null);
   var f = delfel('uppgifter');
   not('notUpp', f || (data && data.doldaInkorg ? data.doldaInkorg + (data.doldaInkorg === 1 ? ' uppgift' : ' uppgifter') + ' i Inkorg visas inte här' : ''), f);
@@ -405,44 +1508,51 @@ function ritaUpp() {
       if (u.deadline) s.push(u.deadline === idag ? 'deadline idag' : 'deadline ' + kort(u.deadline));
       if (u.projekt) s.push(u.projekt);
       if (s.length) { var sub = s.join(', '); m.appendChild(el('div', 'sub', sub.charAt(0).toUpperCase() + sub.slice(1))); }
-      rad.appendChild(m); r.appendChild(rad);
+      rad.appendChild(m); r.appendChild(bockbar(rad, u));
     });
   });
 }
 function kort(s) { var d = fran(s); return d ? DAGK[d.getDay()].toLowerCase() + ' ' + d.getDate() + '/' + (d.getMonth() + 1) : s; }
 function ritaMat() {
-  var r = $('mat'), l = data && data.inkop; tom(r);
+  if (erbj) setTimeout(ritaErbj, 0); // markeringen "På din lista" följer Bonota
+  var r = $('mat'), l = levande(data && data.inkop); tom(r);
   antal('nMat', l ? l.length : null);
   var f = delfel('inkop'); not('notMat', f, f);
   if (!l) { if (!f) r.appendChild(el('div', 'tomt', 'Hämtar listan…')); return; }
   if (!l.length) { r.appendChild(el('div', 'tomt', 'Listan är tom.')); return; }
-  l.slice().sort(function (a, b) { return a.ordning - b.ordning; }).forEach(function (u) { var rad = el('div', 'rad'); rad.appendChild(el('div', 'mitt', ren(u.text))); r.appendChild(rad); });
+  l.slice().sort(function (a, b) { return a.ordning - b.ordning; }).forEach(function (u) { var rad = el('div', 'rad'); rad.appendChild(el('div', 'prick')); rad.appendChild(el('div', 'mitt', ren(u.text))); r.appendChild(bockbar(rad, u)); });
 }
-function handelserFor(s) { // alla händelser som rör ett visst datum
+function handelserFor(s, bara) { // alla händelser som rör ett visst datum
   var d0 = fran(s), d1 = plus(d0, 1), ut = [];
   ((data && data.handelser) || []).forEach(function (h) {
+    if (bara && !h.gemensam) return;
     if (h.heldag) { if (h.start <= s && s < (h.slut > h.start ? h.slut : ds(plus(fran(h.start), 1)))) ut.push({ h: h, o: -1, t: 'Heldag' }); }
     else if (h.start < +d1 && (h.slut > +d0 || h.start >= +d0)) ut.push({ h: h, o: Math.max(h.start, +d0), t: h.start < +d0 ? 'Pågår' : kl(new Date(h.start)) });
   });
   return ut.sort(function (a, b) { return a.o - b.o; });
 }
-function ritaKal() {
-  var v = $('vecka'), r = $('kal'), nu = new Date(), idag = ds(nu), i; tom(v); tom(r);
-  var f = delfel('handelser'); not('notKal', f, f);
-  if (valdDag && valdDag < idag) valdDag = null;
+var KALKORT = { vanlig: { v: 'vecka', l: 'kal', n: 'notKal', bara: false, vald: null }, gem: { v: 'veckaG', l: 'kalG', n: 'notKalG', bara: true, vald: null } };
+function ritaKal() { ritaKalKort(KALKORT.vanlig); ritaKalKort(KALKORT.gem); }
+function ritaKalKort(K) {
+  var v = $(K.v), r = $(K.l), nu = new Date(), idag = ds(nu), i, rull = r.scrollTop; tom(v); tom(r);
+  var f = delfel('handelser');
+  if (K.bara && !f && data && data.handelser && !data.gemensam) f = 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.';
+  not(K.n, f, f);
+  if (K.vald && K.vald < idag) K.vald = null;
+  var valdDag = K.vald;
   for (i = 0; i < 7; i++) (function (d) {
-    var s = ds(d), har = handelserFor(s).length, b = el('button', (har ? 'har ' : '') + (s === valdDag ? 'vald' : s === idag ? 'idag' : ''), DAGK[d.getDay()]);
+    var s = ds(d), har = handelserFor(s, K.bara).length, b = el('button', (har ? 'har ' : '') + (s === valdDag ? 'vald' : s === idag ? 'idag' : ''), DAGK[d.getDay()]);
     b.setAttribute('aria-label', dagnamn(s) + ', ' + har + ' händelser');
     b.setAttribute('aria-pressed', s === valdDag ? 'true' : 'false');
     b.appendChild(el('b', '', d.getDate())); b.appendChild(el('i'));
-    b.onclick = function () { valdDag = valdDag === s ? null : s; ritaKal(); $('kal').scrollTop = 0; };
+    b.onclick = function () { K.vald = K.vald === s ? null : s; ritaKalKort(K); r.scrollTop = 0; };
     v.appendChild(b);
   })(plus(nu, i));
   if (!data || !data.handelser) { if (!f) r.appendChild(el('div', 'tomt', 'Hämtar kalendern…')); return; }
   var dagar = []; if (valdDag) dagar = [valdDag]; else for (i = 0; i < 14; i++) dagar.push(ds(plus(nu, i)));
   var antalRader = 0;
   dagar.forEach(function (s) {
-    var l = handelserFor(s).filter(function (x) { return x.h.heldag || x.h.slut > +nu || s !== idag; });
+    var l = handelserFor(s, K.bara).filter(function (x) { return x.h.heldag || x.h.slut > +nu || s !== idag; });
     if (!l.length) { if (s === idag || valdDag) { r.appendChild(el('div', 'grupp', dagnamn(s))); r.appendChild(el('div', 'tomt', s === idag ? 'Inget mer idag.' : 'Inget inplanerat.')); } return; }
     r.appendChild(el('div', 'grupp', dagnamn(s)));
     l.forEach(function (x) {
@@ -457,6 +1567,7 @@ function ritaKal() {
       rad.appendChild(m); r.appendChild(rad); antalRader++;
     });
   });
+  if (!K.vald) r.scrollTop = rull;
 }
 function status() {
   var ex = !kopplad();
@@ -486,16 +1597,214 @@ function storlek() {
 /* ---------- Exempeldata ---------- */
 function exData() {
   var n = new Date(), p = function (k) { return ds(plus(n, k)); }, kt = function (k, h, m) { var d = plus(n, k); d.setHours(h, m || 0); return +d; };
-  var u = function (text, prio, datum, projekt, deadline) { return { text: text, prio: prio, datum: datum, projekt: projekt, deadline: deadline || null, ordning: 0 }; };
-  return { ex: true, fel: {}, doldaInkorg: 0,
+  var nr = 0, u = function (text, prio, datum, projekt, deadline) { return { id: 'ex' + (++nr), text: text, prio: prio, datum: datum, projekt: projekt, deadline: deadline || null, ordning: 0 }; };
+  return { ex: true, fel: {}, doldaInkorg: 0, gemensam: 'Gemensam kalender - Erik & Signe',
     uppgifter: [u('Boka däckbyte', 3, p(-2), 'Hem'), u('Ringa tandläkaren', 4, p(0) + 'T09:30:00', 'Hem - personligt'), u('Slå in julklappar', 1, p(0), 'Hem'), u('Rengöra kamerasensorn', 2, p(0), 'Fritid och intressen'), u('Tvätta', 1, p(0), 'Hem'), u('Förnya hemförsäkringen', 1, null, 'Hem', p(5))],
-    inkop: ['Havremjölk', 'Ägg', 'Gul lök, 1 kg', 'Krossade tomater', 'Parmesan', 'Färsk timjan', 'Kaffe'].map(function (t, i) { return { text: t, prio: 1, ordning: i }; }),
+    komihag: [u('🗑️ Gå ut med soporna', 3, p(0), ''), u('👕 Ta med kläder till återvinningen', 2, null, ''), u('🔑 Nycklar till grannen', 1, null, '')],
+    inkop: ['Havremjölk', 'Ägg', 'Gul lök, 1 kg', 'Krossade tomater', 'Parmesan', 'Färsk timjan', 'Kaffe'].map(function (t, i) { return { id: 'vara' + i, text: t, prio: 1, ordning: i }; }),
     handelser: [
-      { titel: 'Middag hos Anna', plats: 'Söder', heldag: false, start: kt(0, 18, 30), slut: kt(0, 22), farg: '#2f7bd6' },
+      { titel: 'Middag hos Anna', plats: 'Söder', heldag: false, start: kt(0, 18, 30), slut: kt(0, 22), farg: '#8a63c9', gemensam: true },
       { titel: 'Träning', plats: '', heldag: false, start: kt(1, 17, 30), slut: kt(1, 18, 30), farg: '#2e9e5b' },
       { titel: 'Rörmokare kommer', plats: '', heldag: false, start: kt(2, 8), slut: kt(2, 10), farg: '#d9634c' },
-      { titel: 'Resa till familjen', plats: '', heldag: true, start: p(3), slut: p(6), farg: '#8a63c9' },
+      { titel: 'Resa till familjen', plats: '', heldag: true, start: p(3), slut: p(6), farg: '#8a63c9', gemensam: true },
       { titel: 'Rollspelskväll', plats: 'Hemma', heldag: false, start: kt(6, 18), slut: kt(6, 23), farg: '#2f7bd6' }] };
+}
+function exSL() {
+  return { ex: true, linjer: [
+    { id: 'gron', dolda: 1, meddelanden: [{ rubrik: 'Förseningar norrut', text: 'Ett signalfel vid Skanstull gör att tågen mot Alvik, Åkeshov och Hässelby strand går glesare än vanligt. Räkna med längre restid och mer folk på tågen. Felet väntas vara avhjälpt till klockan 18.', linjer: ['17', '18', '19'] }] },
+    { id: 'rod', dolda: 0, meddelanden: [] },
+    { id: 'buss', dolda: 0, meddelanden: [{ rubrik: 'Hållplatsen Masten är flyttad', text: 'Bussarna stannar 100 meter längre fram på grund av ett vägarbete.', linjer: ['873', '875'] }] }] };
+}
+function exSigne() {
+  var n = new Date(), d = function (k) { return ds(plus(n, k)); };
+  return { ex: true, fel: {}, bilder: [], delad: null, meddelande: { datum: d(0), text: 'God morgon! Ikväll lagar jag din favoritsoppa, så kom hem hungrig.' },
+    tidigare: [{ datum: d(-1), text: 'Lycka till med presentationen idag. Du kommer att vara jättebra.' }, { datum: d(-2), text: 'Tack för igår, det var den bästa kvällen på länge.' }] };
+}
+/* ---------- Veckans erbjudanden ---------- */
+var erbj = null, erbjFel = '', erbjOm = 0, vantande = {};
+function hamtaErbj() {
+  clearTimeout(erbjOm);
+  if (!kopplad()) { erbj = exErbj(); erbjFel = ''; ritaErbj(); return; }
+  if (erbj && erbj.ex) erbj = null;
+  ritaErbj();
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'erbjudanden' }, function (f, d) {
+    if (!f && d.ok && d.erbjudanden) { erbj = d.erbjudanden; erbjFel = ''; }
+    else {
+      erbjFel = !f && d.ok ? 'Google-skriptet är en äldre version. Lägg in den nya Kod.gs och publicera en ny version.' : (d && d.orsak === 'nyckel') ? 'Nyckeln stämmer inte.' : (d && d.text) || 'Erbjudandena kunde inte hämtas. Nytt försök om en kvart.';
+      erbjOm = setTimeout(hamtaErbj, 900000);
+    }
+    ritaErbj();
+  });
+}
+// Ord som säger för lite om varan för att räknas som en träff
+var ERBJ_STOPP = ' färsk färska fryst frysta gul gula röd röda grön gröna svensk svenska eko ekologisk ekologiska stor stora liten små hel hela ny nya fin fina mild extra med och för utan till eller laktosfri laktosfria vegansk st kg paket pack ';
+function stam(w) { return w.length > 5 ? w.replace(/(arna|orna|erna|ar|er|or|na|en|et)$/, '') : w; }
+function ordI(t) { return String(t).toLowerCase().replace(/[^a-zåäöéèüæø]+/g, ' ').split(' ').filter(function (w) { return w.length >= 3 && ERBJ_STOPP.indexOf(' ' + w + ' ') < 0; }); }
+// Finns varan på Bonota? Ett ord från listan ska finnas i erbjudandets namn: "mjölk" hittar "Mellanmjölk", "köttbullar" hittar "Köttbullar".
+function paListan(namn) {
+  var l = (data && levande(data.inkop)) || [], n = String(namn).toLowerCase(), nOrd = ordI(namn), i, j;
+  for (i = 0; i < l.length; i++) {
+    var ord = ordI(ren(l[i].text));
+    for (j = 0; j < ord.length; j++) {
+      var st = stam(ord[j]);
+      if (st.length <= 3 ? nOrd.indexOf(st) >= 0 : n.indexOf(st) >= 0) return true;
+    }
+  }
+  return false;
+}
+function veckaNr(d) { var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()); t.setDate(t.getDate() + 3 - (t.getDay() + 6) % 7); var f = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - f) / 864e5 - 3 + (f.getDay() + 6) % 7) / 7); }
+function ritaErbj() {
+  [['hemkop', 'hem', 'Hem'], ['ica', 'ica', 'Ica']].forEach(function (k) {
+    var b = erbj && erbj[k[0]], r = $(k[1]), sub = $('s' + k[2]), s = r.scrollTop, idag = ds(new Date());
+    tom(r); sub.className = 'esub';
+    if (!b) { antal('n' + k[2], null); sub.textContent = ''; not('not' + k[2], erbjFel, true); if (!erbjFel) r.appendChild(el('div', 'tomt', 'Hämtar erbjudanden…')); return; }
+    if (b.fel) { antal('n' + k[2], null); sub.textContent = ''; not('not' + k[2], 'Kunde inte läsas: ' + b.fel, true); return; }
+    var till = b.till && fran(b.till);
+    antal('n' + k[2], b.lista.length);
+    if (till && b.till < idag) { sub.textContent = 'Veckans erbjudanden är inte publicerade än. Visar förra veckans.'; sub.className = 'esub gammal'; }
+    else sub.textContent = till ? 'Vecka ' + veckaNr(till) + ', gäller till och med ' + kort(b.till) : '';
+    not('not' + k[2], erbjFel ? erbjFel : erbj.hamtad ? 'Uppdaterad ' + kl(new Date(erbj.hamtad)) : '', !!erbjFel);
+    if (!b.lista.length) { r.appendChild(el('div', 'tomt', 'Inga erbjudanden just nu.')); return; }
+    // Ordning: det som står på Bonota först, sedan klipp, sedan butikens egen ordning
+    var l = b.lista.map(function (x, i) { var p = paListan(x.namn); return { x: x, i: i, p: p, v: (p ? 0 : 4) + (x.klipp === 'Superklipp' ? 0 : x.klipp ? 1 : 2) }; });
+    l.sort(function (a, c) { return a.v - c.v || a.i - c.i; });
+    l.forEach(function (o) {
+      var x = o.x, rad = el('div', 'rad erad'), m = el('div', 'mitt'), pr = el('div', 'epris', x.pris), ch = el('div', 'chips'), knapp = el('button', 'eplus' + (o.p ? ' har' : ''));
+      m.appendChild(el('div', 'namn', x.namn));
+      var info = [x.info, x.grans].filter(function (t) { return t; }).join(' · '); if (info) m.appendChild(el('div', 'sub', info));
+      if (o.p) ch.appendChild(el('span', 'chip pa', 'På din lista'));
+      if (x.klipp) ch.appendChild(el('span', 'chip klipp', x.klipp));
+      if (x.medlem) ch.appendChild(el('span', 'chip medl', x.medlem));
+      if (ch.firstChild) m.appendChild(ch);
+      if (x.jfr) pr.appendChild(el('small', '', 'jmf ' + x.jfr));
+      var nyck = k[0] + '|' + x.namn + '|' + x.pris;
+      if (vantande[nyck]) knapp.className = 'eplus vantar';
+      knapp.innerHTML = o.p ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+      knapp.setAttribute('aria-label', o.p ? x.namn + ' står redan på Bonota' : 'Lägg till ' + x.namn + ' på Bonota');
+      knapp.onclick = function () { laggErbj(k[0], b, x, nyck, o.p); };
+      rad.appendChild(m); rad.appendChild(pr); rad.appendChild(knapp); r.appendChild(rad);
+    });
+    r.scrollTop = s;
+  });
+}
+// Läggs till på Bonota efter fem sekunder, så att det hinner ångras
+function laggErbj(butik, b, x, nyck, redan) {
+  if (vantande[nyck]) return;
+  if (redan) { visaToast(x.namn + ' står redan på Bonota.', null); return; }
+  var ref = nyRef(), besk = 'Erbjudande ' + b.namn + ': ' + x.pris + (b.till ? ', till och med ' + kort(b.till) : '');
+  vantande[nyck] = setTimeout(function () { delete vantande[nyck]; skickaErbj(x.namn, besk, ref, 0); ritaErbj(); }, 5000);
+  ritaErbj();
+  visaToast('Läggs till på Bonota: ' + x.namn, 'erbj', function () { clearTimeout(vantande[nyck]); delete vantande[nyck]; ritaErbj(); visaToast('Ångrat. ' + x.namn + ' lades inte till.', null); }, 5000);
+}
+function skickaErbj(text, besk, ref, forsok) {
+  function lagd() { if (data && data.inkop) data.inkop.push({ id: ref, text: text, prio: 1, ordning: 999 }); ritaMat(); ritaErbj(); visaToast('Lade till ' + text + ' på Bonota.', null); }
+  if (!kopplad()) return lagd();
+  anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'ny', typ: 'mat', text: text, beskrivning: besk, ref: ref }, function (f, svar) {
+    if (!f && svar.ok && (svar.ny === 'klar' || svar.ny === 'redan')) { lagd(); setTimeout(hamtaData, 1500); return; }
+    if (f && forsok < 2) return setTimeout(function () { skickaErbj(text, besk, ref, forsok + 1); }, 3000); // samma ref, blir inte dubbelt
+    visaToast(f ? 'Osäkert om ' + text + ' lades till. Titta i Bonota.' : (svar.text || 'Det gick inte att lägga till ' + text + '.'), null);
+  });
+}
+function exErbj() {
+  var n = new Date(), sondag = ds(plus(n, (7 - n.getDay()) % 7)), e = function (namn, info, pris, jfr, grans, medlem, klipp) { return { namn: namn, info: info, pris: pris, jfr: jfr, grans: grans, medlem: medlem || '', klipp: klipp || '' }; };
+  return { ex: true, hamtad: +n,
+    hemkop: { namn: 'Hemköp Gullmarsplan', till: sondag, lista: [e('Crème fraîche', 'Garant, 2 dl', '8 kr/st', '40,00/l', ''), e('Kaffe', 'Gevalia, 450 g', '39,95 kr/st', '88,78/kg', 'Max 2 köp', 'Klubbpris'), e('Gurka', 'Spanien, klass 1', '10 kr/st', '', ''), e('Färsk laxfilé', 'Falkenberg, ca 1,4 kg', '129 kr/kg', '', ''), e('Smör', 'Arla, 500 g', '45 kr/st', '90,00/kg', 'Max 3 köp', 'Klubbpris'), e('Lussekatter', 'Dafgårds, 60–70 g', '6 kr/st', '', ''), e('Chips', "Doritos/Lay's, 160–185 g", '2 för 49 kr', '', '')] },
+    ica: { namn: 'ICA Globen', till: sondag, lista: [e('Bregott', 'Arla, 500 g', '2 för 70 kr', '70:00/kg', 'Max 2 köp/hushåll', 'Stammis'), e('Cheddar', 'Kvibille, ca 500–1400 g', '109 kr/kg', '', '', 'Stammis'), e('Blandfärs', '500 g', '45 kr/st', '90:00/kg', '', '', 'Superklipp'), e('Köttbullar', 'Scan, 1 kg', '65 kr/st', '65:00/kg', 'Max 2 köp/hushåll', 'Stammis'), e('Apelsiner i nät', '1 kg', '15 kr/st', '15:00/kg', '', 'Stammis'), e('Sill i glas', 'Klädesholmen, 250 g', '2 för 35 kr', '', '', '', 'Superklipp'), e('Kaffe', 'Gevalia, 450 g', '2 för 125 kr', '138:89/kg', 'Max 1 köp/hushåll')] } };
+}
+/* ---------- Internethastighet ----------
+   iPaden hämtar testfilen fart.bin från samma GitHub-sida och tar tid på det.
+   Hämtningen avbryts efter fyra sekunder, så en mätning använder högst 20 MB. */
+var nat = { hist: [], matar: false, fel: '', ex: !/^https?:$/.test(location.protocol) }; // som lokal fil visas exempel
+try { nat.hist = JSON.parse(localStorage.getItem('natHist') || '[]'); } catch (x) { nat.hist = []; }
+function natSpara() {
+  var g = +new Date() - 864e5; nat.hist = nat.hist.filter(function (h) { return h.t > g; }).slice(-120);
+  try { localStorage.setItem('natHist', JSON.stringify(nat.hist)); } catch (x) {}
+}
+function natAnrop(metod, url, typ, ms, klar) { // klar(fel, status, laddat, tider)
+  var x = new XMLHttpRequest(), t0 = +new Date(), forsta = null, sista = null, slut = false;
+  function fardig(fel) { if (slut) return; slut = true; clearTimeout(tim); klar(fel, x.status, sista ? sista[1] : 0, { t0: t0, forsta: forsta, sista: sista, tslut: +new Date() }); }
+  x.open(metod, url, true);
+  if (typ) x.responseType = typ;
+  x.onprogress = function (e) { var t = +new Date(); if (!forsta && e.loaded > 0) forsta = [t, e.loaded]; sista = [t, e.loaded]; };
+  x.onload = function () { if (x.status === 200 && x.response && x.response.byteLength) sista = [+new Date(), x.response.byteLength]; fardig(x.status >= 400 ? 'status' : ''); };
+  x.onerror = function () { fardig('natet'); };
+  x.onabort = function () { fardig(''); };
+  var tim = setTimeout(function () { if (forsta) x.abort(); else { slut = true; x.abort(); klar('natet', 0, 0, null); } }, ms);
+  x.send();
+}
+function natMat(manuellt) {
+  if (nat.matar) return;
+  if (!/^https?:$/.test(location.protocol)) { nat.ex = true; ritaNat(); return; } // lokal fil: exempel
+  if (!manuellt && (document.hidden || ss.oppen)) return;
+  nat.matar = true; nat.fel = ''; ritaNat();
+  var bas = location.pathname.replace(/[^\/]*$/, ''), pingar = [];
+  function klar(m, p, fel) {
+    nat.matar = false; nat.fel = fel || '';
+    if (fel !== 'saknas') { nat.hist.push({ t: +new Date(), m: m === null ? null : Math.round(m * 10) / 10, p: p }); natSpara(); }
+    ritaNat();
+  }
+  (function ping(i) { // svarstid: den kortaste av tre små anrop
+    if (i === 3) return ladda();
+    var t = +new Date();
+    natAnrop('HEAD', bas + 'index.html?ping=' + t + i, '', 5000, function (fel) {
+      if (fel === 'natet') return klar(null, null, 'nere');
+      pingar.push(+new Date() - t); ping(i + 1);
+    });
+  })(0);
+  function ladda() {
+    natAnrop('GET', bas + 'fart.bin?t=' + (+new Date()), 'arraybuffer', 4000, function (fel, status, laddat, t) {
+      var p = Math.min.apply(null, pingar);
+      if (fel === 'status' && status === 404) return klar(null, p, 'saknas');
+      if (fel || !t || !t.sista) return klar(null, p, 'nere');
+      var a = t.forsta, b = t.sista, mbit;
+      // Räknar från första mottagna biten, så att svarstiden inte drar ned värdet
+      if (b[0] - a[0] > 300 && b[1] - a[1] > 2e5) mbit = (b[1] - a[1]) * 8 / ((b[0] - a[0]) / 1000) / 1e6;
+      else mbit = laddat * 8 / (Math.max(1, t.tslut - t.t0) / 1000) / 1e6;
+      klar(mbit, p, '');
+    });
+  }
+}
+function natEx() {
+  var n = +new Date(), l = [], i;
+  for (i = 47; i >= 0; i--) { var h = new Date(n - i * 18e5).getHours(); l.push({ t: n - i * 18e5, m: i === 20 ? null : Math.round((h >= 18 && h <= 21 ? 70 : 135) + 12 * Math.sin(i)), p: 11 + (i % 4) }); }
+  return l;
+}
+function ritaNat() {
+  var hist = nat.ex ? natEx() : nat.hist, s = hist[hist.length - 1], et = $('natEtikett'), sub = [], kort = $('kNat');
+  kort.className = 'kort' + (nat.matar ? ' matar' : '');
+  if (nat.fel === 'saknas') { $('natFart').textContent = '–'; et.className = 'netik'; et.textContent = ''; $('natSub').textContent = 'Testfilen fart.bin saknas på GitHub.'; ritaKurva(hist); return; }
+  if (!s) { $('natFart').textContent = '–'; et.className = 'netik'; et.textContent = ''; $('natSub').textContent = nat.matar ? 'Mäter…' : 'Tryck för att mäta.'; ritaKurva(hist); return; }
+  if (s.m === null) { $('natFart').textContent = '0'; et.className = 'netik dalig'; et.textContent = 'Nere'; }
+  else { $('natFart').textContent = s.m < 10 ? String(Math.round(s.m * 10) / 10).replace('.', ',') : Math.round(s.m); et.className = 'netik ' + (s.m > 50 ? 'bra' : s.m >= 10 ? 'okej' : 'dalig'); et.textContent = s.m > 50 ? 'Bra' : s.m >= 10 ? 'Okej' : 'Långsamt'; }
+  if (nat.matar) sub.push('Mäter…');
+  else {
+    if (s.m === null) sub.push('Ingen anslutning');
+    else if (s.p !== null && s.p !== undefined) sub.push('Ping ' + s.p + ' ms');
+    sub.push((nat.ex ? 'exempel, ' : 'mätt ') + kl(new Date(s.t)));
+  }
+  $('natSub').textContent = sub.join(', ');
+  kort.setAttribute('aria-label', 'Internethastighet: ' + (s.m === null ? 'ingen anslutning' : $('natFart').textContent + ' megabit per sekund') + '. Tryck för att mäta nu.');
+  ritaKurva(hist);
+}
+function ritaKurva(hist) { // senaste dygnet, ett avbrott i linjen där en mätning misslyckades
+  var k = $('natKurva'), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), n = +new Date(), max = 60, i, d = '', ny = true;
+  tom(k); svg.setAttribute('viewBox', '0 0 200 30'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+  hist.forEach(function (h) { if (h.m > max) max = h.m; });
+  var bas = document.createElementNS(NS, 'path'); bas.setAttribute('d', 'M0 29.5H200'); bas.setAttribute('stroke', 'currentColor'); bas.setAttribute('stroke-opacity', '.15'); bas.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(bas);
+  for (i = 0; i < hist.length; i++) {
+    var h = hist[i], x = Math.max(0, 200 - (n - h.t) / 864e5 * 200);
+    if (h.m === null) { ny = true; var c = document.createElementNS(NS, 'path'); c.setAttribute('d', 'M' + x.toFixed(1) + ' 25V30'); c.setAttribute('stroke', '#d2452a'); c.setAttribute('stroke-width', '2'); c.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(c); continue; }
+    d += (ny ? 'M' : 'L') + x.toFixed(1) + ' ' + (28 - h.m / max * 26).toFixed(1); ny = false;
+  }
+  if (d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-opacity', '.55'); p.setAttribute('stroke-width', '1.6'); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(p); }
+  k.appendChild(svg);
+}
+$('kNat').onclick = function () { natMat(true); };
+$('kNat').onkeydown = function (e) { if (e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); natMat(true); } };
+function exGlob() {
+  var n = new Date(), k = function (d, h, m) { var x = plus(n, d); x.setHours(h, m || 0); return +x; };
+  var e = function (t, a, s, o) { return { titel: t, arena: a, start: s, tid: true, sort: o }; };
+  return { ex: true, fullstandig: true, olasta: [], evenemang: [e('Hammarby – Elfsborg', '3Arena', k(0, 19), 'sport'), e('AIK – Björklöven', 'Hovet', k(1, 18), 'sport'), e('Konsert', 'Avicii Arena', k(1, 19, 30), 'annat'), e('Djurgården – Växjö', 'Hovet', k(4, 15, 15), 'sport'), e('Klubbkväll', 'Annexet', k(6, 20), 'annat')] };
 }
 function exVader() {
   var n = new Date(), h = { time: [], temperature_2m: [], precipitation_probability: [], precipitation: [], uv_index: [], weather_code: [], is_day: [] }, i, t;
@@ -513,20 +1822,25 @@ function exVader() {
 /* ---------- Inställningar ---------- */
 function besked(t) { $('besked').textContent = t || ''; }
 function platsText() { $('platsnu').textContent = 'Visar vädret för ' + inst.ort + '.'; }
-function oppna() { $('iUrl').value = inst.url; $('iNyckel').value = inst.nyckel; $('iTema').value = inst.tema; platsText(); besked(''); tom($('platser')); $('lankruta').style.display = 'none'; $('panel').className = 'oppen'; }
+function oppna() { $('iUrl').value = inst.url; $('iNyckel').value = inst.nyckel; $('iTema').value = inst.tema; $('iAnim').value = inst.anim === false ? 'av' : 'pa'; $('iScen').value = forhandsScen; $('iFodd').value = inst.fodelsedagar || ''; platsText(); besked(''); tom($('platser')); $('lankruta').style.display = 'none'; $('panel').className = 'oppen'; }
 function stang() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); $('panel').className = ''; storlek(); }
 function sparaForm() {
   var u = $('iUrl').value.trim(), n = $('iNyckel').value.trim();
   if ((u || n) && !okUrl(u)) { besked('Adressen ska börja med https://script.google.com/ och sluta med /exec.'); return false; }
   if (u && !n) { besked('Fyll i nyckeln också.'); return false; }
-  if (u !== inst.url || n !== inst.nyckel) { data = null; dataTid = null; }
-  inst.url = u; inst.nyckel = n; inst.tema = $('iTema').value;
+  if (u !== inst.url || n !== inst.nyckel) { data = null; dataTid = null; glob = null; sl = null; signe = null; }
+  var fd = lasFodelsedagar($('iFodd').value);
+  if (fd.fel.length) { besked('Förstår inte: ' + fd.fel.join(', ') + '. Skriv till exempel 7 oktober.'); return false; }
+  inst.fodelsedagar = $('iFodd').value.replace(/^\s+|\s+$/g, '');
+  inst.url = u; inst.nyckel = n; inst.tema = $('iTema').value; inst.anim = $('iAnim').value !== 'av'; forhandsScen = $('iScen').value; himmelNyckel = ''; ritaHimmel();
   if (!spara()) { besked('Webbläsaren tillåter inte att något sparas. Stäng av privat surfning.'); return false; }
   return true;
 }
 $('kugge').onclick = $('exempel').onclick = oppna;
+$('iScen').onchange = function () { forhandsScen = $('iScen').value; himmelNyckel = ''; ritaHimmel(); };
+$('iAnim').onchange = function () { inst.anim = $('iAnim').value !== 'av'; himmelNyckel = ''; ritaHimmel(); };
 $('bStang').onclick = stang;
-$('bSpara').onclick = function () { if (!sparaForm()) return; tema(); if (!kopplad()) { hamtaData(); besked('Sparat.'); return; } besked('Sparat. Testar kontakten…'); ritaListor(); hamtaData(function (f) { var k, d = []; for (k in (data && data.fel) || {}) if (data.fel[k] && d.indexOf(data.fel[k]) < 0) d.push(data.fel[k]); besked(f ? f : d.length ? 'Kontakten fungerar, men: ' + d.join(' ') : 'Sparat. Kontakten fungerar.'); }); };
+$('bSpara').onclick = function () { if (!sparaForm()) return; tema(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); if (!kopplad()) { hamtaData(); besked('Sparat.'); return; } besked('Sparat. Testar kontakten…'); ritaListor(); hamtaData(function (f) { var k, d = []; for (k in (data && data.fel) || {}) if (data.fel[k] && d.indexOf(data.fel[k]) < 0) d.push(data.fel[k]); besked(f ? f : d.length ? 'Kontakten fungerar, men: ' + d.join(' ') : 'Sparat. Kontakten fungerar.'); }); };
 $('bLank').onclick = function () {
   if (!sparaForm()) return;
   if (!kopplad()) { besked('Fyll i adress och nyckel först.'); return; }
@@ -551,18 +1865,23 @@ $('bSok').onclick = function () {
 las(); franLank(); storlek(); tema(); ritaTid(); ritaListor(); status();
 window.addEventListener('resize', storlek);
 window.addEventListener('orientationchange', function () { setTimeout(storlek, 300); });
-window.addEventListener('hashchange', function () { franLank(); data = null; ritaListor(); hamtaVader(); hamtaData(); tema(); });
-hamtaVader(); hamtaData();
+window.addEventListener('hashchange', function () { franLank(); data = null; glob = null; sl = null; signe = null; erbj = null; ritaListor(); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); tema(); });
+byt('over'); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); ritaNat(); setTimeout(natMat, 8000);
 var sista = '';
 setInterval(function () {
   var n = new Date(), m = kl(n); if (m === sista) return; sista = m;
   ritaTid(); tema(); status();
   if (n.getMinutes() === 0) ritaVader();
+  if (m === '00:00') ritaHimmel();
+  if (n.getMinutes() === 7) hamtaGlob(); else ritaGlob();
+  if (n.getMinutes() === 23 && n.getHours() % 2 === 0 || m === '00:10') hamtaErbj();
+  if (n.getMinutes() % 30 === 12) natMat(); else ritaNat(); // mätning var 30:e minut
+  if (n.getMinutes() % 15 === 4 || m === '00:01') hamtaSigne(); else if (m === '00:00') { ritaSigne(); nyBild(); }
   if (n.getMinutes() % 15 === 2) hamtaVader();
-  if (kopplad()) { if (n.getMinutes() % 5 === 0) hamtaData(); else ritaKal0(); } else if (m === '00:00') hamtaData();
+  if (kopplad()) { if (n.getMinutes() % 5 === 0) { hamtaData(); hamtaSL(); } else { ritaKal0(); ritaSL(); } } else if (m === '00:00') hamtaData();
 }, 1000);
-function ritaKal0() { var s = $('kal').scrollTop; ritaKal(); $('kal').scrollTop = s; if (kl(new Date()) === '00:00') ritaUpp(); }
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { ritaTid(); hamtaVader(); hamtaData(); } });
+function ritaKal0() { var s = $('kal').scrollTop; ritaKal(); $('kal').scrollTop = s; if (kl(new Date()) === '00:00') { ritaUpp(); ritaIhag(); } }
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { ritaTid(); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); var h = nat.hist[nat.hist.length - 1]; if (!h || new Date() - h.t > 18e5) setTimeout(natMat, 3000); } });
 })();
 </script>
 </body>
