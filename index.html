@@ -1630,13 +1630,13 @@ function exSigne() {
     tidigare: [{ datum: d(-1), text: 'Lycka till med presentationen idag. Du kommer att vara jättebra.' }, { datum: d(-2), text: 'Tack för igår, det var den bästa kvällen på länge.' }] };
 }
 /* ---------- Musen på Till Signe ----------
-   Bilden mus.png ligger i GitHub-arkivet bredvid index.html. Saknas den visas inte rutan. */
+   Bilden mus.svg ligger i GitHub-arkivet bredvid index.html. Saknas den visas inte rutan. */
 (function () {
   var b = new Image();
-  b.onload = function () { $('kMus').style.backgroundImage = 'url(mus.png)'; document.body.classList.remove('utanmus'); };
+  b.onload = function () { $('kMus').style.backgroundImage = 'url(mus.svg)'; document.body.classList.remove('utanmus'); };
   b.onerror = function () { document.body.classList.add('utanmus'); };
   document.body.classList.add('utanmus');
-  b.src = 'mus.png';
+  b.src = 'mus.svg';
 })();
 
 /* ---------- Veckans erbjudanden ---------- */
