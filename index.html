@@ -208,6 +208,9 @@ body:not(.bocka) .vara .prick{display:none}
 #inkop #kMat{flex:.8}
 #inkop .erbj{flex:1}
 #inkop #kIca{margin-right:0}
+.ehuvud{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.elogga{flex:none;height:1.45rem;width:auto;margin-right:.6rem}
+.elogga.ikon{height:1.9rem;width:1.9rem;border-radius:.45rem}
 #inkop #mat{padding-top:.3rem}
 .esub{flex:none;font-size:.88rem;color:#5f5a56;padding:0 1.2rem .45rem;margin-top:-.25rem}
 .esub.gammal{color:#a52f19}
@@ -481,8 +484,8 @@ body:not(.bocka) .vara .prick{display:none}
   </div>
   <div id="inkop" class="sida">
     <div class="lista kort vara" id="kMat"><h2><span>Bonota</span><span class="hoger"><span class="antal" id="nMat"></span><button class="plus" id="pMat" aria-label="Lägg till i Bonota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div class="rulla" id="mat"></div><div class="not" id="notMat"></div></div>
-    <div class="lista kort erbj" id="kHem"><h2><span>Hemköp Gullmarsplan</span><span class="antal" id="nHem"></span></h2><div class="esub" id="sHem"></div><div class="rulla" id="hem"></div><div class="not" id="notHem"></div></div>
-    <div class="lista kort erbj" id="kIca"><h2><span>ICA Globen</span><span class="antal" id="nIca"></span></h2><div class="esub" id="sIca"></div><div class="rulla" id="ica"></div><div class="not" id="notIca"></div></div>
+    <div class="lista kort erbj" id="kHem"><h2><span class="ehuvud"><img class="elogga" src="logga-hemkop.svg" alt="Hemköp" data-hel="Hemköp Gullmarsplan"><span>Gullmarsplan</span></span><span class="antal" id="nHem"></span></h2><div class="esub" id="sHem"></div><div class="rulla" id="hem"></div><div class="not" id="notHem"></div></div>
+    <div class="lista kort erbj" id="kIca"><h2><span class="ehuvud"><img class="elogga" src="logga-ica.svg" alt="ICA" data-hel="ICA Supermarket Globen"><span>Supermarket Globen</span></span><span class="antal" id="nIca"></span></h2><div class="esub" id="sIca"></div><div class="rulla" id="ica"></div><div class="not" id="notIca"></div></div>
   </div>
   <div id="signe" class="sida">
     <div class="kort" id="kBrev"><div class="rulla" id="brev"></div><div class="not" id="notBrev"></div></div>
@@ -1621,6 +1624,12 @@ function exSigne() {
     tidigare: [{ datum: d(-1), text: 'Lycka till med presentationen idag. Du kommer att vara jättebra.' }, { datum: d(-2), text: 'Tack för igår, det var den bästa kvällen på länge.' }] };
 }
 /* ---------- Veckans erbjudanden ---------- */
+// Loggorna ligger i GitHub-arkivet bredvid index.html. Saknas en fil visas hela butiksnamnet i stället.
+Array.prototype.forEach.call(document.querySelectorAll('.elogga'), function (img) {
+  function utan() { img.style.display = 'none'; img.nextSibling.textContent = img.getAttribute('data-hel'); }
+  img.onerror = utan;
+  if (img.complete && !img.naturalWidth) utan();
+});
 var erbj = null, erbjFel = '', erbjOm = 0, vantande = {};
 function hamtaErbj() {
   clearTimeout(erbjOm);
