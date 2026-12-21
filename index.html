@@ -114,9 +114,10 @@ body:not(.bocka) .vara .prick{display:none}
 #sidor{flex:1;min-height:0;display:flex;position:relative}
 .sida{flex:1;min-height:0;display:none}
 .sida.visa{display:flex}
-#flikar{flex:none;display:flex;justify-content:center;margin-top:.75rem;position:relative}
-#flikar #ssKnapp{position:absolute;right:3.6rem;top:0;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
-#flikar #ssKnapp svg{width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
+#flikar{flex:none;display:flex;justify-content:flex-start;margin-top:.75rem;position:relative;padding-right:7.35rem}
+#flikar #ssKnapp{position:absolute;right:3.6rem;top:0;width:3rem;height:3rem;padding:0;justify-content:center;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
+#flikar #ssKnapp svg{width:1.3rem;height:1.3rem;margin:0;flex:none}
+#flikar #ssKnapp span{display:none}
 /* Skärmsläckare */
 #ss{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:#000;cursor:pointer;overflow:hidden}
 #ss.visa{display:block}
@@ -127,7 +128,7 @@ body:not(.bocka) .vara .prick{display:none}
 #ssTid{position:absolute;left:2.2rem;bottom:1.8rem;color:#fff;text-shadow:0 .1rem .8rem rgba(0,0,0,.65)}
 #ssTid b{display:block;font-size:4.2rem;font-weight:200;line-height:1;letter-spacing:-.03em}
 #ssTid span{display:block;font-size:1.25rem;margin-top:.3rem}
-#flikar #las{position:absolute;left:0;top:0;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
+#flikar #las{position:static;flex:none;margin-right:.75rem;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
 #flikar #las svg{width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
 #flikar #las.upp{background:#17181c;color:#fff}
 .bocka .rad{cursor:pointer}
@@ -137,8 +138,8 @@ body:not(.bocka) .vara .prick{display:none}
 .bockad .prick{background:#2b8a3e;border-color:#2b8a3e}
 .angra{flex:none;align-self:center;margin-left:.6rem;font-size:.9rem;font-weight:600;padding:.3rem .7rem;border-radius:1rem;background:rgba(60,50,40,.12);color:#17181c}
 .bockfel .sub{color:#a52f19}
-#flikar div{display:flex;padding:.2rem;border-radius:1.6rem;background:rgba(255,255,255,.45)}
-#flikar button{height:2.6rem;padding:0 1.15rem;border-radius:1.3rem;font-size:.98rem;font-weight:600;color:#55504c;display:flex;align-items:center;white-space:nowrap}
+#flikar div{display:flex;padding:.2rem;border-radius:1.6rem;background:rgba(255,255,255,.45);margin:0 auto;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#flikar button{height:2.6rem;padding:0 .95rem;border-radius:1.3rem;font-size:.98rem;font-weight:600;color:#55504c;display:flex;align-items:center;white-space:nowrap}
 #flikar .aktiv{background:#fff;color:#17181c;box-shadow:0 .1rem .35rem rgba(88,66,52,.22)}
 #flikar i{display:none;width:.55rem;height:.55rem;border-radius:50%;background:#e08a00;margin-left:.5rem}
 #flikar .varning i{display:block}
@@ -187,6 +188,28 @@ body:not(.bocka) .vara .prick{display:none}
 .mork #uvBlock{background:rgba(255,255,255,.07)}
 
 /* Till Signe */
+#kRLista{flex:none;width:31%}
+#kRecept{flex:1;min-width:0;display:flex;flex-direction:column}
+#kRecept .rulla{padding:1.2rem 1.5rem 1.4rem}
+.rrad{padding:.6rem .7rem;margin:0 -.7rem;border-radius:.7rem;cursor:pointer;border-bottom:1px solid rgba(60,50,40,.08)}
+.rrad.vald{background:rgba(255,178,62,.22);border-bottom-color:transparent}
+.rrad .namn{font-weight:600;font-size:1.08rem}
+.rrad .sub{font-size:.85rem;color:#5f5a56;margin-top:.1rem}
+.rtitel{font-size:1.65rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.rmeta{color:#5f5a56;font-size:.92rem;margin-top:.25rem}
+.rtext{font-size:1rem;margin-top:.6rem;color:#3c3733}
+.rdelar{display:flex;margin-top:1.1rem}
+.ring{flex:1;min-width:0;margin-right:1.8rem}
+.rsteg{flex:1.3;min-width:0}
+.rdelar h3{font-size:1.05rem;font-weight:600;margin:0 0 .45rem;display:flex;align-items:center;justify-content:space-between}
+.ring ul{list-style:none;margin:0;padding:0}
+.ring li{padding:.32rem 0;border-bottom:1px solid rgba(60,50,40,.08);font-size:1.02rem}
+.ring li.skafferi{color:#5f5a56}
+.rsteg ol{margin:0;padding-left:1.3rem}
+.rsteg li{font-size:1.05rem;line-height:1.5;margin-bottom:.55rem}
+.rbonota{font-size:.82rem;font-weight:600;padding:.3rem .7rem;border-radius:1rem;background:rgba(60,50,40,.09)}
+.rbonota.vantar{background:#ffb23e;color:#17181c}
+.rkalla{font-size:.82rem;color:#5f5a56;margin-top:1rem}
 #kMus{flex:none;width:19%;margin-right:1rem;background-repeat:no-repeat;background-position:center bottom;background-size:contain;background-origin:content-box;padding:1.2rem .8rem 1.1rem}
 .utanmus #kMus{display:none}
 #kBrev{flex:1.1;margin-right:1rem;display:flex;flex-direction:column}
@@ -326,6 +349,12 @@ body:not(.bocka) .vara .prick{display:none}
 .mork .stapel,.mork .dag .spann{background:rgba(255,255,255,.13)}
 .mork .regn{color:#8fc0f5}
 .mork .rad,.mork .not{border-color:rgba(255,255,255,.1)}
+.mork .rrad,.mork .ring li{border-color:rgba(255,255,255,.08)}
+.mork .rrad.vald{background:rgba(255,178,62,.16)}
+.mork .rrad .sub,.mork .rmeta,.mork .rkalla,.mork .ring li.skafferi{color:#b7ada4}
+.mork .rtext{color:#ddd5cc}
+.mork .rbonota{background:rgba(255,255,255,.1);color:#f1ece5}
+.mork .rbonota.vantar{background:#ffb23e;color:#17181c}
 .mork .grupp.sen,.mork .not.fel{color:#ff9b84}
 .mork .vecka .vald{background:#f1ece5;color:#55504c}.mork .vecka .vald b{color:#17181c}
 
@@ -391,7 +420,12 @@ body:not(.bocka) .vara .prick{display:none}
 .staende #ssKnapp span{display:none}
 .staende #flikar #las svg{margin:0}
 .staende #las span{display:none}
+.staende #flikar button{padding:0 .75rem;font-size:.92rem}
 .staende #signe{flex-wrap:wrap;align-content:stretch}
+.staende #matlag{flex-direction:column}
+.staende #kRLista{width:auto;height:30%;margin:0 0 1rem}
+.staende .rdelar{display:block}
+.staende .ring{margin:0 0 1.2rem}
 .staende #kMus{width:26%;height:calc(40% - 1rem);margin:0 1rem 1rem 0}
 .staende #kBrev{flex:1;height:calc(40% - 1rem);margin:0 0 1rem}
 .staende #kBild{flex:none;width:100%;height:60%}
@@ -431,9 +465,10 @@ body:not(.bocka) .vara .prick{display:none}
 .smal.mork #flikar #kugge{background:#2d2724}
 .smal #kBrev{margin:0 0 1rem;height:auto}
 .smal #kMus{width:100%;height:16rem;margin:0 0 1rem}
+.smal #kRLista{height:auto;max-height:22rem}
 .smal #kBild{height:75vw;margin-bottom:1rem}
 .smal #flikar #ssKnapp{display:none}
-.smal #flikar #las{left:.6rem;padding:0;width:3rem;justify-content:center;background:#ddd6cd}
+.smal #flikar #las{position:absolute;top:0;left:.6rem;padding:0;width:3rem;justify-content:center;background:#ddd6cd}
 .smal #flikar #las svg{margin:0}
 .smal #las span{display:none}
 .smal.mork #flikar div{background:#2d2724}
@@ -492,13 +527,17 @@ body:not(.bocka) .vara .prick{display:none}
     <div class="lista kort erbj" id="kHem"><h2><span class="ehuvud"><img class="elogga" src="logga-hemkop.svg" alt="Hemköp" data-hel="Hemköp Gullmarsplan"><span>Gullmarsplan</span></span><span class="antal" id="nHem"></span></h2><div class="esub" id="sHem"></div><div class="rulla" id="hem"></div><div class="not" id="notHem"></div></div>
     <div class="lista kort erbj" id="kIca"><h2><span class="ehuvud"><img class="elogga" src="logga-ica.svg" alt="ICA" data-hel="ICA Supermarket Globen"><span>Supermarket Globen</span></span><span class="antal" id="nIca"></span></h2><div class="esub" id="sIca"></div><div class="rulla" id="ica"></div><div class="not" id="notIca"></div></div>
   </div>
+  <div id="matlag" class="sida">
+    <div class="lista kort" id="kRLista"><h2><span>Veckans förslag</span><span class="antal" id="nRecept"></span></h2><div class="esub" id="sRecept"></div><div class="rulla" id="rLista"></div><div class="not" id="notRecept"></div></div>
+    <div class="kort" id="kRecept"><div class="rulla" id="recept"></div></div>
+  </div>
   <div id="signe" class="sida">
     <div class="kort" id="kMus" role="img" aria-label="Mus med halsduk"></div>
     <div class="kort" id="kBrev"><div class="rulla" id="brev"></div><div class="not" id="notBrev"></div></div>
     <div class="kort" id="kBild"><div id="bild"></div><div id="bildtext"></div></div>
   </div>
   </div>
-  <div id="flikar"><button id="las" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bocka av uppgifter</span></button><button id="ssKnapp" aria-label="Starta skärmsläckaren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span>Skärmsläckare</span></button><button id="kugge" aria-label="Inställningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><div role="tablist"><button role="tab" id="fUte">Lämna hemmet<i></i></button><button role="tab" id="fOver">Eriks översikt</button><button role="tab" id="fInk">Inköp</button><button role="tab" id="fSig">Till Signe<i></i></button></div></div>
+  <div id="flikar"><button id="las" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bocka av uppgifter</span></button><button id="ssKnapp" aria-label="Starta skärmsläckaren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span>Skärmsläckare</span></button><button id="kugge" aria-label="Inställningar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><div role="tablist"><button role="tab" id="fUte">Lämna hemmet<i></i></button><button role="tab" id="fOver">Eriks översikt</button><button role="tab" id="fInk">Inköp</button><button role="tab" id="fKok">Matlagning</button><button role="tab" id="fSig">Till Signe<i></i></button></div></div>
 </div>
 
 <div id="nyPanel" class="panel"><div id="nyRuta" class="kort" role="dialog" aria-labelledby="nyRubrik">
@@ -828,7 +867,7 @@ function nyBild() {
 
 /* ---------- Flikar ---------- */
 var flik = 'over', vila = 0;
-var glid = 0, SIDOR = { over: 'listor', ute: 'ute', inkop: 'inkop', signe: 'signe' }, ORDNING = { ute: 0, over: 1, inkop: 2, signe: 3 };
+var glid = 0, SIDOR = { over: 'listor', ute: 'ute', inkop: 'inkop', kok: 'matlag', signe: 'signe' }, ORDNING = { ute: 0, over: 1, inkop: 2, kok: 3, signe: 4 };
 // Sidan glider in från det håll knappen ligger åt, och den gamla glider ut åt andra hållet
 function flytta(e, x, mjukt) {
   var t = mjukt ? ' .4s cubic-bezier(.22,.8,.25,1)' : '';
@@ -837,7 +876,7 @@ function flytta(e, x, mjukt) {
 }
 function glidKlar() {
   clearTimeout(glid); glid = 0;
-  ['listor', 'ute', 'inkop', 'signe'].forEach(function (id) { var e = $(id); flytta(e, null); e.style.position = e.style.top = e.style.left = e.style.right = e.style.bottom = ''; e.className = 'sida' + (SIDOR[flik] === id ? ' visa' : ''); });
+  ['listor', 'ute', 'inkop', 'matlag', 'signe'].forEach(function (id) { var e = $(id); flytta(e, null); e.style.position = e.style.top = e.style.left = e.style.right = e.style.bottom = ''; e.className = 'sida' + (SIDOR[flik] === id ? ' visa' : ''); });
 }
 function kanGlida() {
   var b = document.body.classList;
@@ -855,19 +894,21 @@ function byt(f) {
     glid = setTimeout(glidKlar, 450);
   } else glidKlar();
   $('fOver').className = f === 'over' ? 'aktiv' : '';
-  $('fOver').setAttribute('aria-selected', f === 'over'); $('fUte').setAttribute('aria-selected', f === 'ute'); $('fSig').setAttribute('aria-selected', f === 'signe'); $('fInk').setAttribute('aria-selected', f === 'inkop'); $('fInk').className = f === 'inkop' ? 'aktiv' : '';
+  $('fOver').setAttribute('aria-selected', f === 'over'); $('fUte').setAttribute('aria-selected', f === 'ute'); $('fSig').setAttribute('aria-selected', f === 'signe'); $('fInk').setAttribute('aria-selected', f === 'inkop'); $('fInk').className = f === 'inkop' ? 'aktiv' : ''; $('fKok').setAttribute('aria-selected', f === 'kok'); $('fKok').className = f === 'kok' ? 'aktiv' : '';
   document.body.classList[f === 'ute' ? 'add' : 'remove']('ute');
   document.body.classList[f === 'signe' ? 'add' : 'remove']('sig');
   document.body.classList[f === 'over' ? 'remove' : 'add']('utantopp'); // klocka och väder finns bara på Eriks översikt
   ritaVader(); ritaGlob(); ritaSL(); ritaSigne(); rort();
   if (f === 'signe' && kopplad() && new Date() - signeGang > 300000) hamtaSigne();
+  if (f === 'kok' && new Date() - receptGang > 1800000) hamtaRecept();
   if (f === 'ute' && kopplad() && new Date() - slGang > 60000) hamtaSL();
 }
-function rort() { clearTimeout(vila); if (flik !== 'over') vila = setTimeout(function () { if (ny) return rort(); byt('over'); }, 180000); } // tillbaka till Översikt efter 3 minuter
+function rort() { clearTimeout(vila); if (flik !== 'over' && flik !== 'kok') vila = setTimeout(function () { if (ny) return rort(); byt('over'); }, 180000); } // tillbaka till Översikt efter 3 minuter
 $('fOver').onclick = function () { byt('over'); };
 $('fUte').onclick = function () { byt('ute'); };
 $('fInk').onclick = function () { byt('inkop'); };
 $('fSig').onclick = function () { byt('signe'); };
+$('fKok').onclick = function () { byt('kok'); };
 function peka() { document.body.classList.add('peka'); rort(); if (upplast) { clearTimeout(lasTimer); lasTimer = setTimeout(function () { lasUpp(false); }, 120000); } }
 document.addEventListener('touchstart', peka); document.addEventListener('mousedown', peka);
 document.addEventListener('keydown', function () { document.body.classList.remove('peka'); });
@@ -1629,6 +1670,100 @@ function exSigne() {
   return { ex: true, fel: {}, bilder: [], delad: null, meddelande: { datum: d(0), text: 'God morgon! Ikväll lagar jag din favoritsoppa, så kom hem hungrig.' },
     tidigare: [{ datum: d(-1), text: 'Lycka till med presentationen idag. Du kommer att vara jättebra.' }, { datum: d(-2), text: 'Tack för igår, det var den bästa kvällen på länge.' }] };
 }
+/* ---------- Matlagning ----------
+   Veckans förslag skapas av en schemalagd uppgift i Claude varje måndag och sparas som recept.json
+   i GitHub-arkivet bredvid index.html. Skärmen läser bara filen. */
+var recept = null, receptFel = '', receptGang = 0, valtRecept = 0, receptVantar = 0;
+function hamtaRecept() {
+  receptGang = +new Date();
+  if (!/^https?:$/.test(location.protocol)) { recept = exRecept(); receptFel = ''; ritaRecept(); return; } // lokal fil: exempel
+  var x = new XMLHttpRequest();
+  x.open('GET', 'recept.json?t=' + (+new Date()), true);
+  x.onload = function () {
+    if (x.status === 200) { try { var d = JSON.parse(x.responseText); if (!d.recept || !d.recept.length) throw 0; if (!recept || recept.skapad !== d.skapad) valtRecept = 0; recept = d; receptFel = ''; } catch (e) { receptFel = 'Filen recept.json går inte att läsa.'; } }
+    else receptFel = x.status === 404 ? 'Inga förslag ännu. De skapas måndag förmiddag.' : 'Förslagen kunde inte hämtas.';
+    ritaRecept();
+  };
+  x.onerror = function () { receptFel = 'Förslagen kunde inte hämtas.'; ritaRecept(); };
+  x.send();
+}
+function forsta(t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+function ritaRecept() {
+  var l = $('rLista'), d = $('recept'), sub = $('sRecept'), s = l.scrollTop;
+  tom(l); tom(d); sub.className = 'esub';
+  if (!recept) { antal('nRecept', null); sub.textContent = ''; not('notRecept', receptFel, !!receptFel); l.appendChild(el('div', 'tomt', receptFel ? '' : 'Hämtar förslag…')); return; }
+  var r = recept.recept, idag = ds(new Date());
+  if (valtRecept >= r.length) valtRecept = 0;
+  antal('nRecept', r.length);
+  if (recept.giltigTill && recept.giltigTill < idag) { sub.textContent = 'Förra veckans förslag. Nya kommer måndag förmiddag.'; sub.className = 'esub gammal'; }
+  else sub.textContent = (recept.vecka ? 'Vecka ' + recept.vecka : '') + (recept.giltigTill ? ', erbjudanden till och med ' + kort(recept.giltigTill) : '');
+  not('notRecept', receptFel || recept.anmarkning || '', !!receptFel);
+  r.forEach(function (x, i) {
+    var n = (x.ingredienser || []).filter(function (g) { return g.erbjudande; }).length, rad = el('div', 'rrad' + (i === valtRecept ? ' vald' : ''));
+    rad.setAttribute('role', 'button'); rad.setAttribute('tabindex', '0');
+    rad.appendChild(el('div', 'namn', x.titel));
+    rad.appendChild(el('div', 'sub', [x.tid, x.portioner ? x.portioner + ' port.' : '', n ? n + (n === 1 ? ' vara' : ' varor') + ' på erbjudande' : ''].filter(function (t) { return t; }).join(' · ')));
+    if (x.vegetarisk) { var c = el('div', 'chips'); c.appendChild(el('span', 'chip pa', 'Vegetarisk')); rad.appendChild(c); }
+    rad.onclick = rad.onkeydown = function (e) { if (e.type === 'keydown' && e.keyCode !== 13 && e.keyCode !== 32) return; valtRecept = i; ritaRecept(); $('recept').scrollTop = 0; };
+    l.appendChild(rad);
+  });
+  l.scrollTop = s;
+  var x = r[valtRecept], ing = x.ingredienser || [];
+  d.appendChild(el('div', 'rtitel', x.titel));
+  d.appendChild(el('div', 'rmeta', [x.kok, x.portioner ? x.portioner + ' portioner' : '', x.tid].filter(function (t) { return t; }).join(' · ')));
+  if (x.sammanfattning) d.appendChild(el('div', 'rtext', x.sammanfattning));
+  var delar = el('div', 'rdelar'), vi = el('div', 'ring'), vs = el('div', 'rsteg'), h = el('h3', '', 'Ingredienser'), knapp = el('button', 'rbonota' + (receptVantar ? ' vantar' : ''), 'Lägg på Bonota'), ul = el('ul');
+  knapp.onclick = function () { laggRecept(x); };
+  h.appendChild(knapp); vi.appendChild(h);
+  ing.forEach(function (g) {
+    var li = el('li', g.skafferi ? 'skafferi' : '', [g.mangd, g.vara].filter(function (t) { return t; }).join(' '));
+    if (g.erbjudande) { var c = el('div', 'chips'); c.appendChild(el('span', 'chip klipp', g.erbjudande.butik + ': ' + g.erbjudande.pris)); if (g.erbjudande.villkor) c.appendChild(el('span', 'chip medl', g.erbjudande.villkor)); li.appendChild(c); }
+    ul.appendChild(li);
+  });
+  vi.appendChild(ul);
+  vs.appendChild(el('h3', '', 'Gör så här'));
+  var ol = el('ol'); (x.steg || []).forEach(function (t) { ol.appendChild(el('li', '', t)); }); vs.appendChild(ol);
+  delar.appendChild(vi); delar.appendChild(vs); d.appendChild(delar);
+  if (x.kalla && x.kalla.namn) d.appendChild(el('div', 'rkalla', 'Efter recept från ' + x.kalla.namn + (x.kalla.url ? ' (' + x.kalla.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + ')' : '') + ', omräknat och omskrivet.'));
+}
+// Varorna läggs på Bonota efter fem sekunder, så att det hinner ångras. Skafferivaror och sådant som redan står där hoppas över.
+function laggRecept(x) {
+  if (receptVantar) return;
+  var varor = (x.ingredienser || []).filter(function (g) { return !g.skafferi && !paListan(g.basvara || g.vara); });
+  if (!varor.length) { visaToast('Allt till ' + x.titel + ' står redan på Bonota.', null); return; }
+  receptVantar = setTimeout(function () { receptVantar = 0; ritaRecept(); skickaVaror(varor, 'Recept: ' + x.titel, 0, 0); }, 5000);
+  ritaRecept();
+  visaToast('Lägger ' + varor.length + ' varor på Bonota', 'recept', function () { clearTimeout(receptVantar); receptVantar = 0; ritaRecept(); visaToast('Ångrat. Inget lades till.', null); }, 5000);
+}
+function skickaVaror(varor, besk, i, klara) {
+  if (i >= varor.length) { ritaMat(); setTimeout(hamtaData, 1500); visaToast(klara === varor.length ? 'Lade till ' + klara + ' varor på Bonota.' : 'Lade till ' + klara + ' av ' + varor.length + ' varor. Titta i Bonota.', null); return; }
+  var g = varor[i], text = forsta(g.vara) + (g.mangd ? ' (' + g.mangd + ')' : ''), ref = nyRef();
+  function nasta(ok) { if (ok && data && data.inkop) data.inkop.push({ id: ref, text: text, prio: 1, ordning: 999 }); skickaVaror(varor, besk, i + 1, klara + (ok ? 1 : 0)); }
+  if (!kopplad()) return nasta(true);
+  (function forsok(n) {
+    anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'ny', typ: 'mat', text: text, beskrivning: besk, ref: ref }, function (f, svar) {
+      if (!f && svar.ok) return nasta(true);
+      if (f && n < 2) return setTimeout(function () { forsok(n + 1); }, 3000); // samma ref, blir inte dubbelt
+      nasta(false);
+    });
+  })(0);
+}
+function exRecept() {
+  var n = new Date(), sondag = ds(plus(n, (7 - n.getDay()) % 7));
+  var g = function (mangd, vara, basvara, erb, skafferi) { return { mangd: mangd, vara: vara, basvara: basvara, erbjudande: erb || null, skafferi: !!skafferi }; };
+  return { vecka: veckaNr(n), skapad: n.toISOString(), giltigTill: sondag, recept: [
+    { titel: 'Krämig kycklinggryta med ris', kok: 'Svensk vardag', vegetarisk: false, portioner: 10, tid: '40 min', sammanfattning: 'En mild gryta som räcker till flera middagar och går bra att frysa.', kalla: { namn: 'Köket.se' },
+      ingredienser: [g('2 kg', 'kycklinglårfilé', 'kyckling'), g('6 dl', 'crème fraîche', 'crème fraîche', { butik: 'Hemköp', pris: '8 kr/st' }), g('3', 'gula lökar', 'lök'), g('5 dl', 'mellanmjölk', 'mjölk'), g('50 g', 'smör', 'smör', { butik: 'ICA', pris: '2 för 70 kr', villkor: 'Stammis' }), g('1 kg', 'jasminris', 'ris'), g('', 'salt och peppar', 'salt', null, true)],
+      steg: ['Skär kycklingen i bitar och bryn den i smör i omgångar.', 'Fräs löken mjuk i samma gryta.', 'Lägg tillbaka kycklingen, tillsätt crème fraîche och mjölk och låt sjuda i 20 minuter.', 'Smaka av med salt och peppar och servera med ris.'] },
+    { titel: 'Linsgryta med kokos och spenat', kok: 'Indiskt inspirerat', vegetarisk: true, portioner: 12, tid: '45 min', kalla: { namn: 'Arla.se' },
+      ingredienser: [g('1 kg', 'röda linser', 'linser'), g('4 burkar', 'kokosmjölk', 'kokosmjölk', { butik: 'Hemköp', pris: '2 för 25 kr' }), g('400 g', 'färsk spenat', 'spenat'), g('3', 'gula lökar', 'lök'), g('3 msk', 'currypulver', 'curry', null, true)],
+      steg: ['Fräs lök och curry.', 'Tillsätt linser, kokosmjölk och vatten och koka 20 minuter.', 'Vänd ner spenaten precis innan servering.'] },
+    { titel: 'Ugnslax med citronpotatis', kok: 'Svensk', vegetarisk: false, portioner: 10, tid: '50 min', kalla: { namn: 'ICA.se' },
+      ingredienser: [g('2 kg', 'laxfilé', 'lax', { butik: 'Hemköp', pris: '129 kr/kg' }), g('3 kg', 'potatis', 'potatis'), g('3', 'citroner', 'citron')],
+      steg: ['Skiva potatisen och rosta den med citron i ugnen.', 'Lägg laxen ovanpå de sista 15 minuterna.'] }
+  ] };
+}
+
 /* ---------- Musen på Till Signe ----------
    Bilden mus.svg ligger i GitHub-arkivet bredvid index.html. Saknas den visas inte rutan. */
 (function () {
@@ -1891,7 +2026,7 @@ las(); franLank(); storlek(); tema(); ritaTid(); ritaListor(); status();
 window.addEventListener('resize', storlek);
 window.addEventListener('orientationchange', function () { setTimeout(storlek, 300); });
 window.addEventListener('hashchange', function () { franLank(); data = null; glob = null; sl = null; signe = null; erbj = null; ritaListor(); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); tema(); });
-byt('over'); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); ritaNat(); setTimeout(natMat, 8000);
+byt('over'); hamtaVader(); hamtaData(); hamtaGlob(); hamtaSL(); hamtaSigne(); hamtaErbj(); hamtaRecept(); ritaNat(); setTimeout(natMat, 8000);
 var sista = '';
 setInterval(function () {
   var n = new Date(), m = kl(n); if (m === sista) return; sista = m;
@@ -1901,6 +2036,7 @@ setInterval(function () {
   if (n.getMinutes() === 7) hamtaGlob(); else ritaGlob();
   if (n.getMinutes() === 23 && n.getHours() % 2 === 0 || m === '00:10') hamtaErbj();
   if (n.getMinutes() % 30 === 12) natMat(); else ritaNat(); // mätning var 30:e minut
+  if (n.getMinutes() === 41) hamtaRecept();
   if (n.getMinutes() % 15 === 4 || m === '00:01') hamtaSigne(); else if (m === '00:00') { ritaSigne(); nyBild(); }
   if (n.getMinutes() % 15 === 2) hamtaVader();
   if (kopplad()) { if (n.getMinutes() % 5 === 0) { hamtaData(); hamtaSL(); } else { ritaKal0(); ritaSL(); } } else if (m === '00:00') hamtaData();
