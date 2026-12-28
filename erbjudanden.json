@@ -1,627 +1,609 @@
 {
- "hamtad": "2026-12-21T23:11:18.091Z",
+ "hamtad": "2026-12-28T07:34:22.105Z",
  "butiker": [
   {
    "namn": "Hemköp Gullmarsplan",
-   "till": "2026-12-27",
+   "till": "2027-01-03",
    "lista": [
     {
-     "namn": "Crème fraîche",
-     "info": "Garant, 2dl",
-     "pris": "8 kr/st",
-     "jfr": "40,00/l",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Kaffe",
-     "info": "Gevalia, 450g",
-     "pris": "39,95 kr/st",
-     "jfr": "88,78/kg",
-     "grans": "Max 2 köp",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Svensk blandfärs",
-     "info": "Garant, 800g",
-     "pris": "69,95 kr/st",
-     "jfr": "87,44/kg",
-     "grans": "Max 2 köp",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Smörgåspålägg",
-     "info": "Garant, 80-120g",
-     "pris": "15 kr/st",
-     "jfr": "125,00-187,50/kg",
-     "grans": "Max 3 köp",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Gravad lax, Kallrökt lax",
-     "info": "Falkenberg, 150g",
-     "pris": "35 kr/st",
-     "jfr": "233,33/kg",
-     "grans": "Max 3 köp",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Bregott",
-     "info": "Arla, 350-500g",
-     "pris": "39,95 kr/st",
-     "jfr": "79,90-114,14/kg",
-     "grans": "Max 5 köp",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Falukorv",
-     "info": "Garant, 300g",
-     "pris": "12 kr/st",
-     "jfr": "40,00/kg",
+     "namn": "Tortilla Original 8-pack",
+     "info": "Santa Maria, 200-320g",
+     "pris": "10 kr/st",
+     "jfr": "31,25-50,00/kg",
      "grans": "Max 5 köp",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Pajdeg, Smördeg",
-     "info": "Garant, 230-250g",
-     "pris": "15 kr/st",
-     "jfr": "60,00-65,22/kg",
+     "namn": "Läsk",
+     "info": "Coca-Cola, Fanta, Sprite, 1,5l",
+     "pris": "3 för 39 kr",
+     "jfr": "8,67/l +pant",
      "grans": "",
      "medlem": "Klubbpris",
      "klipp": ""
     },
     {
-     "namn": "Risgröt",
-     "info": "Felix, 500g",
-     "pris": "2 för 25 kr",
-     "jfr": "25,00/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Kebab",
-     "info": "Schysst Käk, 275g",
-     "pris": "2 för 79 kr",
-     "jfr": "143,64/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Ekologiska Haricots Verts",
-     "info": "Garant Eko, 450g",
-     "pris": "15 kr/st",
-     "jfr": "33,33/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Städspray",
-     "info": "Ajax, 0,75-1l",
-     "pris": "28 kr/st",
-     "jfr": "28,00-37,33/l",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "After Eight",
-     "info": "Nestlé, 200g",
-     "pris": "30 kr/st",
-     "jfr": "150,00/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Wienernougat",
-     "info": "Fazer, 210g",
-     "pris": "69,95 kr/st",
-     "jfr": "333,10/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Kebabsås",
-     "info": "Schysst Käk, 250ml",
-     "pris": "2 för 44 kr",
-     "jfr": "88,00/l",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Tuc kex",
-     "info": "LU, 100g",
-     "pris": "10 kr/st",
-     "jfr": "100,00/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Gräddglass",
-     "info": "Sia Glass, 0,5l",
-     "pris": "15 kr/st",
-     "jfr": "30,00/l",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Västerbottensost",
-     "info": "Västerbottens, 450g",
-     "pris": "89,95 kr/st",
-     "jfr": "199,89/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Ekologiska tomater",
-     "info": "Garant Eko, 390g",
-     "pris": "11 kr/st",
-     "jfr": "28,21/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Hushållspapper 4-pack",
-     "info": "Fixa, 4p",
-     "pris": "28,95 kr/st",
-     "jfr": "50,70/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "iKaffe",
-     "info": "Oatly, 1l",
-     "pris": "15 kr/st",
-     "jfr": "15,00/l",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Bindor, Trosskydd",
-     "info": "Always, 12-60-pack",
-     "pris": "45 kr/st",
-     "jfr": "0,75-3,75/st",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Vegofärs, Vegobullar",
-     "info": "Garant, 850-900g",
-     "pris": "49,95 kr/st",
-     "jfr": "55,50-58,76/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Färskost",
-     "info": "Philadelphia, 145-200g",
-     "pris": "18 kr/st",
-     "jfr": "90,00-124,14/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Fish & Crisp",
-     "info": "Findus, 480-490g",
-     "pris": "49,95 kr/st",
-     "jfr": "101,94-104,06/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Delikatessköttbullar",
-     "info": "Garant, 450g",
-     "pris": "30 kr/st",
-     "jfr": "66,67/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Gul, Röd lök",
-     "info": "Garant, 1kg",
-     "pris": "8 kr/st",
-     "jfr": "8,00/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Klämmis",
-     "info": "Minstingen, 90g",
-     "pris": "8 kr/st",
-     "jfr": "88,89/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Brysselkål",
-     "info": "400g",
-     "pris": "10 kr/st",
-     "jfr": "25,00/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Granatäpple",
-     "info": "289g",
-     "pris": "10 kr/st",
-     "jfr": "22,22/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Loka 12-pack",
-     "info": "Loka, 12x33cl",
-     "pris": "35 kr/st",
-     "jfr": "8,84/l +pant",
+     "namn": "Svensk fläskytterfilé",
+     "info": "Dalsjöfors, ca 900g",
+     "pris": "59,95 kr/kg",
+     "jfr": "59,95/kg",
      "grans": "",
      "medlem": "Klubbpris",
      "klipp": ""
     },
     {
      "namn": "Vispgrädde",
-     "info": "Garant, 3dl",
-     "pris": "15 kr/st",
-     "jfr": "50,00/l",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Ekologisk grönkål",
-     "info": "Garant Eko, 225g",
+     "info": "Garant, 5dl",
      "pris": "22 kr/st",
-     "jfr": "97,78/kg",
+     "jfr": "44,00/l",
      "grans": "",
      "medlem": "Klubbpris",
      "klipp": ""
     },
     {
-     "namn": "Sill",
-     "info": "Garant, 220g, 110/220g",
-     "pris": "10 kr/st",
-     "jfr": "45,45-90,91/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Naturgodis",
-     "info": "Pick & Mix",
-     "pris": "149,50 kr/kg",
-     "jfr": "149,50/kg",
-     "grans": "",
-     "medlem": "Klubbpris",
-     "klipp": ""
-    },
-    {
-     "namn": "Muffins",
-     "info": "Aunt mabels, 95g",
-     "pris": "8 kr/st",
-     "jfr": "84,21/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Ciabatta",
-     "info": "Dafgårds, 150g",
-     "pris": "8 kr/st",
-     "jfr": "53,33/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Kladdkaka",
-     "info": "Fria, 400g",
+     "namn": "Svenskt smör",
+     "info": "Garant, 500g",
      "pris": "39,95 kr/st",
-     "jfr": "99,88/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Glassås",
-     "info": "Dazzley, 300g",
-     "pris": "24,95 kr/st",
-     "jfr": "83,17/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Flingsalt",
-     "info": "Garant, 170g",
-     "pris": "17,95 kr/st",
-     "jfr": "105,59/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Smörgåsgurka, Skivade rödbetor",
-     "info": "Felix, 370/240-280g",
-     "pris": "19 kr/st",
-     "jfr": "67,86-79,17/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Ölkorv",
-     "info": "Ridderheims, 50g",
-     "pris": "2 för 25 kr",
-     "jfr": "250,00/kg",
-     "grans": "",
-     "medlem": "",
+     "jfr": "79,90/kg",
+     "grans": "Max 2 köp",
+     "medlem": "Klubbpris",
      "klipp": ""
     },
     {
      "namn": "Pizza",
-     "info": "Grandiosa, 350g",
-     "pris": "2 för 69 kr",
-     "jfr": "98,57/kg",
+     "info": "Tony's, 500g",
+     "pris": "35 kr/st",
+     "jfr": "70,00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Ferrero Rocher",
-     "info": "Ferrero, 200g",
+     "namn": "Glass",
+     "info": "Ben & Jerry's, 0,465l, 10-pack",
+     "pris": "2 för 79 kr",
+     "jfr": "84,95-246,88/l",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Tvättmedel, Sköljmedel",
+     "info": "Fixa, 750g, 750ml",
+     "pris": "20 kr/st",
+     "jfr": "0,40-0,95/tvätt",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Ekologisk citrusjuice",
+     "info": "Garant Eko, 250ml",
+     "pris": "15 kr/st",
+     "jfr": "60,00/l",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Räkor med skal",
+     "info": "Royal Greenland, 500g",
      "pris": "59,95 kr/st",
-     "jfr": "299,75/kg",
+     "jfr": "119,90/kg",
      "grans": "",
-     "medlem": "",
+     "medlem": "Klubbpris",
      "klipp": ""
     },
     {
-     "namn": "Guldask chokladpraliner",
-     "info": "Anthon Berg, 400g",
-     "pris": "129 kr/st",
-     "jfr": "322,50/kg",
+     "namn": "Cashewnötter",
+     "info": "Den Lille Nøttefabrikken, 250g",
+     "pris": "49,95 kr/st",
+     "jfr": "199,80/kg",
      "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Klassiker Deluxe",
-     "info": "Fazer, 380g",
-     "pris": "99 kr/st",
-     "jfr": "260,53/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Mjukost, Minikuber",
-     "info": "Den skrattande Kon, 125-175g",
-     "pris": "19,95 kr/st",
-     "jfr": "114,00-159,60/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Rödbetssallad",
-     "info": "Eldorado, 200g",
-     "pris": "10 kr/st",
-     "jfr": "50,00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Julefröjd, Vörtbröd",
-     "info": "Pågen, 500-600g",
-     "pris": "30 kr/st",
-     "jfr": "50,00-60,00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Majonnäs",
-     "info": "Garant, 350g",
-     "pris": "17,95 kr/st",
-     "jfr": "51,29/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Ekologisk nötfärs",
-     "info": "Garant Eko, 500g",
-     "pris": "84,95 kr/st",
-     "jfr": "169,90/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Ekologiskt ströbröd",
-     "info": "Garant Eko, 400g",
-     "pris": "16,95 kr/st",
-     "jfr": "42,38/kg",
-     "grans": "",
-     "medlem": "",
+     "medlem": "Klubbpris",
      "klipp": ""
     },
     {
      "namn": "Potatisgratäng",
-     "info": "Peka, 700-800g",
-     "pris": "25,95 kr/st",
-     "jfr": "32,44-37,07/kg",
+     "info": "Redo, 800g",
+     "pris": "20 kr/st",
+     "jfr": "25,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Handdiskmedel",
+     "info": "Yes, 450-520ml",
+     "pris": "34,95 kr/st",
+     "jfr": "67,21-77,67/l",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Vannameiräkor",
+     "info": "Miramar, 400g",
+     "pris": "69,95 kr/st",
+     "jfr": "174,88/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Prosciutto Crudo",
+     "info": "Zeta, 70g",
+     "pris": "22 kr/st",
+     "jfr": "314,29/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Läsk 4-pack",
+     "info": "Mino, 4x33cl",
+     "pris": "34,95 kr/st",
+     "jfr": "26,48/l +pant",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Roast´n Toast",
+     "info": "Pågen, 800g",
+     "pris": "25 kr/st",
+     "jfr": "31,25/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Falafel",
+     "info": "Garant, 600-800g",
+     "pris": "35 kr/st",
+     "jfr": "43,75-58,33/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Nöt & Grönt färs",
+     "info": "Garant, 500g",
+     "pris": "49,95 kr/st",
+     "jfr": "99,90/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Maskindiskmedel",
+     "info": "Yes, 70p",
+     "pris": "99 kr/st",
+     "jfr": "1,41-1,94/st",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Chokladkakor Excellence",
+     "info": "Lindt, 100g",
+     "pris": "29,95 kr/st",
+     "jfr": "299,50/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Pasta",
+     "info": "Garofalo, 500g",
+     "pris": "15 kr/st",
+     "jfr": "30,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Delikatesspotatis",
+     "info": "450g",
+     "pris": "7 kr/st",
+     "jfr": "15,56/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Avokado",
+     "info": "Garant, 250g",
+     "pris": "20 kr/st",
+     "jfr": "80,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Mango",
+     "info": "ca333g",
+     "pris": "10 kr/st",
+     "jfr": "30,03/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Soppa",
+     "info": "Kelda, 5dl",
+     "pris": "20 kr/st",
+     "jfr": "40,00/l",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Tex Mex kryddmix",
+     "info": "Santa Maria, 28g",
+     "pris": "10 kr/st",
+     "jfr": "357,14/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Babyspenat, Ruccola, Småbladsmix",
+     "info": "Garant Eko, 65g",
+     "pris": "10 kr/st",
+     "jfr": "153,85/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Tacosås",
+     "info": "Santa Maria, 230g",
+     "pris": "14 kr/st",
+     "jfr": "60,87/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Vitlöksbaguette 2-pack",
+     "info": "Garant, 2x175g",
+     "pris": "15 kr/st",
+     "jfr": "42,86/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Juice",
+     "info": "Råsaft, 700ml",
+     "pris": "32 kr/st",
+     "jfr": "45,71/l +pant",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Ekologisk gräddfil",
+     "info": "Garant Eko, 3dl",
+     "pris": "13 kr/st",
+     "jfr": "43,33/l",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Svensk oxfilé",
+     "info": "Scan, Dalsjöfors, ca 1-2,1kg",
+     "pris": "449 kr/kg",
+     "jfr": "449,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Kokt hummer",
+     "info": "Leröy, 380g",
+     "pris": "169 kr/st",
+     "jfr": "422,50-444,74/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Fuet Tradicional",
+     "info": "Garant, 170g",
+     "pris": "30 kr/st",
+     "jfr": "176,47/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Burrata",
+     "info": "Zeta, 275/100g",
+     "pris": "22 kr/st",
+     "jfr": "220,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Hummer",
+     "info": "Star of the Sea, 300g",
+     "pris": "79 kr/st",
+     "jfr": "263,33/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Torkad mango",
+     "info": "Exotic Snacks, 100g",
+     "pris": "14 kr/st",
+     "jfr": "140,00/kg",
+     "grans": "",
+     "medlem": "Klubbpris",
+     "klipp": ""
+    },
+    {
+     "namn": "Isbitar",
+     "info": "Omega, 2kg",
+     "pris": "15 kr/st",
+     "jfr": "7,50/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Juice",
-     "info": "Bravo, 1l",
-     "pris": "20 kr/st",
-     "jfr": "20,00/l",
+     "namn": "Gordal oliver",
+     "info": "Garant, 350/200g",
+     "pris": "25 kr/st",
+     "jfr": "125,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Cider",
+     "info": "Herrljunga, 1l",
+     "pris": "2 för 30 kr",
+     "jfr": "15,00/l +pant",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
      "namn": "Snacks",
-     "info": "OLW, 200-275g",
-     "pris": "2 för 39 kr",
-     "jfr": "70,91-97,50/kg",
+     "info": "Estrella, 180-275g",
+     "pris": "2 för 42 kr",
+     "jfr": "76,36-131,25/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Färsk pasta",
-     "info": "Rana, 250g",
-     "pris": "37,95 kr/st",
-     "jfr": "151,80/kg",
+     "namn": "Rostbröd",
+     "info": "Skogaholm, 1kg",
+     "pris": "26,95 kr/st",
+     "jfr": "26,95/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Utvalda kex",
-     "info": "Göteborgs, 100-150g",
-     "pris": "24 kr/st",
-     "jfr": "160,00-240,00/kg",
+     "namn": "Chips",
+     "info": "Pringles, 160-165g",
+     "pris": "2 för 48 kr",
+     "jfr": "145,45-150,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Ekologisk rapsolja",
+     "info": "Garant Eko, 1l",
+     "pris": "49,95 kr/st",
+     "jfr": "49,95/l",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Riven Gouda",
+     "info": "Eldorado, 200g",
+     "pris": "15 kr/st",
+     "jfr": "75,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Chips",
+     "info": "Svenska Lantchips, 200g",
+     "pris": "18 kr/st",
+     "jfr": "90,00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
      "namn": "Såser",
-     "info": "Eriks, 170-230ml",
+     "info": "Jureskogs, 230ml",
+     "pris": "20 kr/st",
+     "jfr": "86,96/l",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Pajdeg, Smördeg",
+     "info": "Pop bakery, 230-250g",
      "pris": "22,95 kr/st",
-     "jfr": "99,78-135,00/l",
+     "jfr": "91,80-99,78/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Refills",
-     "info": "Swiffer, 5-18-pack",
-     "pris": "49,95 kr/st",
-     "jfr": "2,78-49,95/st",
+     "namn": "Pizzasås",
+     "info": "Garant, 250g",
+     "pris": "10 kr/st",
+     "jfr": "40,00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Paj",
-     "info": "Carolines Kök, 300g",
-     "pris": "44,95 kr/st",
-     "jfr": "149,83/kg",
+     "namn": "Varmkorv",
+     "info": "Garant, 450g",
+     "pris": "29,95 kr/st",
+     "jfr": "66,56/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Clementiner",
-     "info": "ca: 115g",
-     "pris": "20 kr/kg",
-     "jfr": "20,00/kg",
+     "namn": "Fond",
+     "info": "Touch of Taste, 180ml ger 4l färdig buljong",
+     "pris": "29,95 kr/st",
+     "jfr": "7,49/l",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Tulpaner 12-pack",
+     "namn": "Toalettpapper Classic",
+     "info": "Lambi, 12-pack",
+     "pris": "64,95 kr/st",
+     "jfr": "55,80/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Ekologisk basilika",
+     "info": "Garant Eko, ca192g",
+     "pris": "10 kr/st",
+     "jfr": "55,56/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Säsongsbukett",
      "info": "",
-     "pris": "99 kr/st",
+     "pris": "149 kr/st",
      "jfr": "",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Morötter",
-     "info": "Garant, 1kg",
-     "pris": "6 kr/st",
-     "jfr": "6,00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Röda apelsiner",
-     "info": "1kg",
-     "pris": "25 kr/st",
-     "jfr": "25,00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Svenska äpplen",
-     "info": "ca: 160g",
-     "pris": "25 kr/kg",
-     "jfr": "25,00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Citroner",
+     "namn": "Gröna, röda druvor",
      "info": "500g",
-     "pris": "10 kr/st",
-     "jfr": "20,00/kg",
+     "pris": "34,95 kr/st",
+     "jfr": "69,90/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Dill, Gräslök",
-     "info": "15-20g",
+     "namn": "Avokado",
+     "info": "147g",
      "pris": "10 kr/st",
-     "jfr": "500,00-666,67/",
+     "jfr": "58,82/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Prinskorv",
-     "info": "Garant, 240g",
-     "pris": "15 kr/st",
-     "jfr": "62,50/kg",
-     "grans": "Max 3 köp",
+     "namn": "Cocktailtomater",
+     "info": "500g",
+     "pris": "25 kr/st",
+     "jfr": "50,00/kg",
+     "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Julkorv",
-     "info": "Garant, ca 400g",
-     "pris": "69,95 kr/kg",
-     "jfr": "69,95/kg",
+     "namn": "Passionsfrukt",
+     "info": "ca50g",
+     "pris": "3 kr/st",
+     "jfr": "60,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Lime",
+     "info": "75g",
+     "pris": "3 kr/st",
+     "jfr": "40,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Sirloin steak, Top blade",
+     "info": "Köttkultur, ca 265-300g",
+     "pris": "299 kr/kg",
+     "jfr": "299,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Svensk kalkonbröstfilé",
+     "info": "Ingelsta, 400g",
+     "pris": "79,95 kr/st",
+     "jfr": "199,88/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Oxfilé",
+     "info": "Premium Butcher, ca 1-2kg",
+     "pris": "379 kr/kg",
+     "jfr": "379,00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Svensk kycklinglårfilé",
+     "info": "Lönneberga, 620g",
+     "pris": "59,95 kr/st",
+     "jfr": "96,69/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Tex Mex chips",
+     "info": "Santa Maria, 185g",
+     "pris": "10 kr/st",
+     "jfr": "54,05/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Olivolja Classico",
+     "info": "Garant, 500ml",
+     "pris": "39,95 kr/st",
+     "jfr": "79,90/l",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Löjrom",
+     "info": "Ullmo, 80g",
+     "pris": "99 kr/st",
+     "jfr": "1237,50/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
@@ -630,29 +612,11 @@
   },
   {
    "namn": "ICA Globen",
-   "till": "2026-12-31",
+   "till": "2027-01-03",
    "lista": [
     {
-     "namn": "Smör",
-     "info": "Arla, 500 g",
-     "pris": "40 kr/st",
-     "jfr": "80:00/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Gravad, kallrökt, najad lax",
-     "info": "ICA, 150 g",
-     "pris": "2 för 75 kr",
-     "jfr": "250:00/kg",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
      "namn": "Sill i glas",
-     "info": "Abba, 220-245 g",
+     "info": "220-245 g",
      "pris": "Köp 3 betala för 2",
      "jfr": "",
      "grans": "Max 1 köp/hushåll",
@@ -660,119 +624,128 @@
      "klipp": ""
     },
     {
-     "namn": "Stora räkor i lake",
-     "info": "ICA, 170 g",
-     "pris": "2 för 69 kr",
-     "jfr": "202:94/kg utan spad",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Vispgrädde",
-     "info": "Arla, 5 dl",
-     "pris": "2 för 50 kr",
-     "jfr": "50:00/liter",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Småcitrus i nät",
-     "info": "ICA. Spanien/Grekland, 1 kg",
-     "pris": "20 kr/st",
-     "jfr": "20:00/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Gräddfil",
-     "info": "Arla Ko, 3 dl",
-     "pris": "2 för 22 kr",
-     "jfr": "36:67/liter",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Lammhultsylta",
-     "info": "Ello i Lammhult, 350 g",
-     "pris": "22 kr/st",
-     "jfr": "62:86/kg",
-     "grans": "Max 2 köp/hushåll",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Kalkonprinskorv, Kalkonköttbullar",
-     "info": "Ingelsta kalkon. Ursprung Sverige, 320-400 g",
-     "pris": "45 kr/st",
-     "jfr": "112:50-140:62/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Julkorv",
-     "info": "Scan, 300 g",
-     "pris": "20 kr/st",
-     "jfr": "66:67/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Vällagrad ost",
-     "info": "Falbygdens, Ca 510-720 g",
-     "pris": "120 kr/kg",
-     "jfr": "",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Julostkaka",
-     "info": "Frödinge, 750 g",
-     "pris": "50 kr/st",
-     "jfr": "66:67/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Deli prinskorv",
-     "info": "Scan, 450 g",
-     "pris": "55 kr/st",
-     "jfr": "122:22/kg",
-     "grans": "",
-     "medlem": "Stammis",
-     "klipp": ""
-    },
-    {
-     "namn": "Grönkål",
-     "info": "ICA, 450 g",
-     "pris": "2 för 30 kr",
+     "namn": "Pizzakit",
+     "info": "ICA, 600 g",
+     "pris": "2 för 40 kr",
      "jfr": "33:33/kg",
      "grans": "",
      "medlem": "Stammis",
      "klipp": ""
     },
     {
-     "namn": "Gammaldags gräddglass",
-     "info": "Triumf Glass, 1,75 liter",
-     "pris": "2 för 70 kr",
-     "jfr": "20:00/liter",
+     "namn": "Fryst torskryggfilé",
+     "info": "Findus, 420 g",
+     "pris": "2 för 230 kr",
+     "jfr": "273:81/kg",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Chips, Tacosås, Tortilla original",
+     "info": "Santa Maria, 185 g, 200 g, 230 g, 320 g",
+     "pris": "5 för 55 kr",
+     "jfr": "34:38-59:46/kg",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Västerbottensost",
+     "info": "Norrmejerier, 450 g",
+     "pris": "85 kr/st",
+     "jfr": "188:89/kg",
      "grans": "",
      "medlem": "Stammis",
      "klipp": ""
     },
     {
-     "namn": "Frysta grönsaker",
-     "info": "Apetit, 500-600 g",
-     "pris": "2 för 38 kr",
-     "jfr": "31:67-38:00/kg",
+     "namn": "Mogen avokado 3-pack",
+     "info": "ICA. Spanien/Chile/Marocko, 330 g",
+     "pris": "30 kr/st",
+     "jfr": "90:91/kg",
      "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Gräddglass",
+     "info": "SIA Glass, 1,5 liter",
+     "pris": "2 för 65 kr",
+     "jfr": "21:67/liter",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Potatisgratäng, rotfruktsgratäng",
+     "info": "Peka, 700-800 g",
+     "pris": "2 för 45 kr",
+     "jfr": "28:12-32:14/kg",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Noblesse",
+     "info": "Marabou, 150 g",
+     "pris": "2 för 60 kr",
+     "jfr": "200:00/kg",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Läsk mixers",
+     "info": "Schweppes, 150 cl",
+     "pris": "2 för 39 kr +pant",
+     "jfr": "13:00/liter + pant",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Halloumi",
+     "info": "Fontana, 200 g",
+     "pris": "27 kr/st",
+     "jfr": "135:00/kg",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "TUC Kex",
+     "info": "LU, 100 g",
+     "pris": "3 för 30 kr",
+     "jfr": "100:00/kg",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Marina sallader, röror",
+     "info": "Rydbergs, 175-200 g",
+     "pris": "2 för 35 kr",
+     "jfr": "87:50-100:00/kg",
+     "grans": "",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Läsk",
+     "info": "Pepsi, Zingo, 7-up, 150 cl",
+     "pris": "3 för 45 kr +pant",
+     "jfr": "10:00/liter + pant",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "Stammis",
+     "klipp": ""
+    },
+    {
+     "namn": "Läsk",
+     "info": "Pepsi, Zingo, 7-up, 150 cl",
+     "pris": "6 för 80 kr +pant",
+     "jfr": "8:89/liter + pant",
+     "grans": "Max 1 köp/hushåll",
      "medlem": "Stammis",
      "klipp": ""
     },
@@ -786,256 +759,355 @@
      "klipp": ""
     },
     {
-     "namn": "Julrevben",
-     "info": "ICA. Ursprung Sverige, Ca 1250 g",
-     "pris": "69 kr/kg",
+     "namn": "Röd spetspaprika i påse",
+     "info": "ICA. Spanien/Egypten/Marocko, 200 g",
+     "pris": "18 kr/st",
+     "jfr": "90:00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Svenska äpplen",
+     "info": "ICA",
+     "pris": "25 kr/kg",
      "jfr": "",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Revbensspjäll",
-     "info": "ICA. Ursprung Sverige, Ca 1100 g",
-     "pris": "59 kr/kg",
-     "jfr": "",
+     "namn": "Rödbetor i påse",
+     "info": "ICA. Sverige, 1 kg",
+     "pris": "10 kr/st",
+     "jfr": "10:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Lövbiff av innanlår",
-     "info": "ICA. Ursprung Sverige, Ca 450 g",
-     "pris": "199 kr/kg",
-     "jfr": "",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Julbukett",
-     "info": "",
-     "pris": "79 kr/st",
-     "jfr": "79:00/st",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Jordgubbar i ask",
-     "info": "Spanien/Marocko/Egypten, 250 g",
-     "pris": "40 kr/st",
-     "jfr": "160:00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Äpplen Royal Gala i påse",
-     "info": "ICA. Italien, 1,5 kg",
-     "pris": "25 kr/st",
-     "jfr": "16:67/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Päron Migo 6-pack",
-     "info": "ICA. Nederländerna/Belgien, 900 g",
-     "pris": "25 kr/st",
-     "jfr": "27:78/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Plommontomater i ask",
-     "info": "ICA. Spanien, 500 g",
-     "pris": "20 kr/st",
-     "jfr": "40:00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Brysselkål i påse",
-     "info": "ICA. Nederländerna, 500 g",
+     "namn": "Ekologiska morötter i påse",
+     "info": "ICA I love eco. Sverige, 1 kg",
      "pris": "15 kr/st",
-     "jfr": "30:00/kg",
+     "jfr": "15:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Laxsida",
-     "info": "Pacific. Ursprung Norge, ca 1200 g",
-     "pris": "129 kr/kg",
+     "namn": "Brudorkidé",
+     "info": "ICA",
+     "pris": "129 kr/st",
+     "jfr": "129:00/st",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Tulpaner 12-pack",
+     "info": "ICA. Glada Hudik",
+     "pris": "99 kr/st",
+     "jfr": "99:00/st",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Fläskfilé",
+     "info": "ICA. Ursprung Sverige, Ca 500 g",
+     "pris": "149 kr/kg",
      "jfr": "",
-     "grans": "Max 2 köp/hushåll",
+     "grans": "",
      "medlem": "",
-     "klipp": "Superklipp"
+     "klipp": ""
     },
     {
-     "namn": "Rå julkorv",
-     "info": "ICA. Ursprung Sverige, 400 g",
+     "namn": "Renytterfilé",
+     "info": "Norrlandsvilt. Ursprung Sverige, Ca 600 g",
+     "pris": "599 kr/kg",
+     "jfr": "",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Lammytterfilé",
+     "info": "Naturkött. Ursprung Nya Zeeland, Ca 600 g",
+     "pris": "399 kr/kg",
+     "jfr": "",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Romanticatomater i ask",
+     "info": "ICA. Nederländerna/Spanien, 300 g",
      "pris": "35 kr/st",
-     "jfr": "87:50/kg",
+     "jfr": "116:67/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Barista havredryck",
-     "info": "Oddlygood, 1 liter",
-     "pris": "2 för 32 kr",
-     "jfr": "16:00/liter",
+     "namn": "Gröna kärnfria druvor i ask",
+     "info": "ICA. Sydafrika/Peru, 500 g",
+     "pris": "30 kr/st",
+     "jfr": "60:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Marschall",
-     "info": "ICA, 2-pack",
-     "pris": "2 för 30 kr",
-     "jfr": "7:50/st",
+     "namn": "Italienska delikatesser",
+     "info": "Zeta, 70, 120 g",
+     "pris": "2 för 79 kr",
+     "jfr": "329:17-564:29/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
     },
     {
-     "namn": "Chokladkaka Premium",
-     "info": "Marabou, 100 g",
-     "pris": "2 för 55 kr",
-     "jfr": "275:00/kg",
+     "namn": "Tårta",
+     "info": "Almondy, 400-420 g",
+     "pris": "42 kr/st",
+     "jfr": "100:00-105:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Senap på tub",
-     "info": "Slotts, 220 g",
-     "pris": "2 för 26 kr",
-     "jfr": "59:09/kg",
+     "namn": "Majonnäs på tub",
+     "info": "Heinz, 220 ml",
+     "pris": "2 för 30 kr",
+     "jfr": "68:18/liter",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Kronljus",
+     "info": "ICA, 20-pack",
+     "pris": "69 kr/st",
+     "jfr": "3:45/st",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Kaffe",
+     "info": "Zoegas, 450-500 g",
+     "pris": "2 för 140 kr",
+     "jfr": "140:00-155:56/kg",
      "grans": "Max 1 köp/hushåll",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Gurka, Rödbetor",
-     "info": "Felix, 710-715 g",
+     "namn": "Crème Fraiche",
+     "info": "Arla, Arla Köket, 2 dl",
+     "pris": "2 för 20 kr",
+     "jfr": "50:00/liter",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Fruktdryck",
+     "info": "Proviva, 1 liter",
      "pris": "2 för 50 kr",
-     "jfr": "49:02-55:56/kg utan spad",
+     "jfr": "25:00/liter",
      "grans": "",
      "medlem": "",
      "klipp": ""
     },
     {
-     "namn": "Pepparkakor",
-     "info": "ICA, 300 g",
-     "pris": "2 för 35 kr",
-     "jfr": "58:33/kg",
+     "namn": "Juice, Smoothie",
+     "info": "Brämhults, 850 ml",
+     "pris": "35 kr +pant",
+     "jfr": "41:18/liter + pant",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Levainbröd",
+     "info": "Pågen, 650 g",
+     "pris": "25 kr/st",
+     "jfr": "38:46/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Tvättmedel, Sköljmedel",
+     "info": "Via, Comfort, 760 g, 760-925 ml",
+     "pris": "3 för 90 kr",
+     "jfr": "0:49-1:58/tvätt",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Ryggbiff",
+     "info": "ICA. Ursprung Sverige, Ca 1000 g",
+     "pris": "275 kr/kg",
+     "jfr": "",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Entrecôtekärna, entrecôtekappa",
+     "info": "ICA. Ursprung Sverige, Ca 500-900 g",
+     "pris": "235 kr/kg",
+     "jfr": "",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Chips, Ostbågar",
+     "info": "OLW, 200-275 g",
+     "pris": "3 för 60 kr",
+     "jfr": "72:73-100:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
     },
     {
-     "namn": "Vörtbröd",
-     "info": "Skogaholm, 600 g",
-     "pris": "25 kr/st",
-     "jfr": "41:67/kg",
+     "namn": "Chokladpåsar",
+     "info": "Anthon Berg, 120 g",
+     "pris": "30 kr/st",
+     "jfr": "250:00/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Såser",
+     "info": "Lohmanders, 230 ml",
+     "pris": "2 för 32 kr",
+     "jfr": "69:57/liter",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Ballerina, Brago, Singoalla",
+     "info": "Göteborgs Kex, 175-225 g",
+     "pris": "2 för 30 kr",
+     "jfr": "66:67-85:71/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Vispgrädde",
+     "info": "Skånemejerier, 5 dl",
+     "pris": "2 för 50 kr",
+     "jfr": "50:00/liter",
+     "grans": "Max 1 köp/hushåll",
+     "medlem": "",
+     "klipp": ""
+    },
+    {
+     "namn": "Cider",
+     "info": "Herrljunga, 1 liter",
+     "pris": "3 för 39 kr +pant",
+     "jfr": "13:00/liter + pant",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Caviarmix",
+     "info": "ICA, 75 g",
+     "pris": "2 för 40 kr",
+     "jfr": "266:67/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Paj med västerbottensost",
+     "info": "Carolines Kök, 800 g",
+     "pris": "99 kr/st",
+     "jfr": "123:75/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Räkor med skal 70/90",
+     "info": "Royal Greenland, 1000 g",
+     "pris": "2 för 229 kr",
+     "jfr": "114:50/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Riven ost",
+     "info": "Arla, Kvibille, 150 g",
+     "pris": "2 för 40 kr",
+     "jfr": "133:33/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
     },
     {
      "namn": "Färskost",
-     "info": "Philadelphia, 145-200 g",
-     "pris": "2 för 35 kr",
-     "jfr": "87:50-120:69/kg",
+     "info": "Boursin, 150 g",
+     "pris": "30 kr/st",
+     "jfr": "200:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
     },
     {
-     "namn": "Kolsyrat vatten",
-     "info": "Loka, 1,5 liter",
-     "pris": "3 för 29 kr +pant",
-     "jfr": "6:44/liter + pant",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Julmust",
-     "info": "Nygårda, 12x33 cl",
-     "pris": "2 för 95 kr +pant",
-     "jfr": "11:99/liter + pant",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Läsk",
-     "info": "Coca-Cola, Fanta, Sprite, 1,5 liter",
-     "pris": "3 för 45 kr +pant",
-     "jfr": "10:00/liter + pant",
+     "namn": "Brie, Getost, Gorgonzola",
+     "info": "Galbani, President, 150-200 g",
+     "pris": "30 kr/st",
+     "jfr": "150:00-200:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
     },
     {
-     "namn": "Chips, Ringar och Bågar",
-     "info": "Estrella, 200 - 275 g",
-     "pris": "2 för 45 kr",
-     "jfr": "81:82-112:50/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Frysta jordgubbstärningar",
-     "info": "ICA, 250 g",
-     "pris": "2 för 35 kr",
-     "jfr": "70:00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Chokladkaka",
-     "info": "Marabou, 90-100 g",
-     "pris": "2 för 30 kr",
-     "jfr": "150:00-166:67/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Majonnäs i tub",
-     "info": "Kavli, 275 g",
-     "pris": "2 för 32 kr",
-     "jfr": "58:18/kg",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Chokladpraliner Champs Elysées",
-     "info": "Lindt, 469 g, 482 g",
-     "pris": "199 kr/st",
-     "jfr": "412:86-424:31/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Digestivekex",
-     "info": "Mc Vities, 400 g",
-     "pris": "2 för 25 kr",
-     "jfr": "31:25/kg",
+     "namn": "Burrata",
+     "info": "ICA, 100 g",
+     "pris": "20 kr/st",
+     "jfr": "200:00/kg",
      "grans": "",
      "medlem": "",
      "klipp": "Superklipp"
+    },
+    {
+     "namn": "Potatisprodukter",
+     "info": "Aviko, 600-750 g",
+     "pris": "2 för 40 kr",
+     "jfr": "26:67-33:33/kg",
+     "grans": "",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Fläskytterfilé",
+     "info": "ICA. Ursprung Sverige, Ca 1000 g",
+     "pris": "59 kr/kg",
+     "jfr": "",
+     "grans": "Max 2 köp/hushåll",
+     "medlem": "",
+     "klipp": "Superklipp"
+    },
+    {
+     "namn": "Halv oxfilé",
+     "info": "Ursprung Sverige, Ca 1000 g",
+     "pris": "449 kr/kg",
+     "jfr": "",
+     "grans": "Max 2 köp/hushåll",
+     "medlem": "",
+     "klipp": ""
     },
     {
      "namn": "Dessertost",
@@ -1047,127 +1119,10 @@
      "klipp": "Superklipp"
     },
     {
-     "namn": "Smaksatt yoghurt vanilj",
-     "info": "Valio, 1000 g",
-     "pris": "19 kr/st",
-     "jfr": "19:00/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "Vitlöksbaguetter",
-     "info": "ICA, 350 g",
-     "pris": "2 för 38 kr",
-     "jfr": "54:29/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Amerikansk Löjrom",
-     "info": "Pandalus, 80 g",
-     "pris": "2 för 189 kr",
-     "jfr": "1 181:25/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "5-minuterssill",
-     "info": "Abba, 430 g",
-     "pris": "2 för 75 kr",
-     "jfr": "174:42-178:57/kg utan spad",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "Chokladaskar",
-     "info": "Fazer, 228-300g",
-     "pris": "2 för 95 kr",
-     "jfr": "158:33-208:33/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Såser",
-     "info": "Eriks, 170-230 ml",
-     "pris": "2 för 35 kr",
-     "jfr": "76:09-102:94/liter",
-     "grans": "",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "Tonic Water",
-     "info": "Britvic, 200 ml",
-     "pris": "3 för 35 kr",
-     "jfr": "58:33/liter",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Tonic Water",
-     "info": "Britvic, 200 ml",
-     "pris": "6 för 55 kr",
-     "jfr": "45:83/liter",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Risgröt",
-     "info": "Felix, 500 g",
-     "pris": "5 för 50 kr",
-     "jfr": "20:00/kg",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "Risgröt",
-     "info": "Felix, 500 g",
-     "pris": "3 för 35 kr",
-     "jfr": "23:33/kg",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Alkoholfri öl",
-     "info": "Heineken, Mariestads, Melleruds, 33 cl",
-     "pris": "3 för 30 kr",
-     "jfr": "30:30/l",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Alkoholfri öl",
-     "info": "Heineken, Mariestads, Melleruds, 33 cl",
-     "pris": "7 för 60 kr",
-     "jfr": "25:97/l",
-     "grans": "Max 1 köp/hushåll",
-     "medlem": "",
-     "klipp": ""
-    },
-    {
-     "namn": "Små delikatessköttbullar",
-     "info": "Felix, 420 g",
-     "pris": "2 för 85 kr",
-     "jfr": "101:19/kg",
-     "grans": "",
-     "medlem": "",
-     "klipp": "Superklipp"
-    },
-    {
-     "namn": "Fast potatis i påse",
-     "info": "ICA. Sverige, 2 kg",
-     "pris": "15 kr/st",
-     "jfr": "7:50/kg",
+     "namn": "Energidryck",
+     "info": "Red Bull, 250 ml",
+     "pris": "3 för 35 kr +pant",
+     "jfr": "46:67/lit exkl pant",
      "grans": "",
      "medlem": "",
      "klipp": ""
