@@ -1,25 +1,226 @@
 {
- "vecka": 52,
- "skapad": "2026-12-21T23:39:01Z",
- "giltigTill": "2026-12-27",
+ "vecka": 53,
+ "skapad": "2026-12-28T08:53:56Z",
+ "giltigTill": "2027-01-03",
  "anmarkning": "",
  "recept": [
   {
-   "titel": "Lasagne med köttfärssås och crème fraîche",
+   "titel": "Pasta med burrata, rostade oliver och tomater",
    "kok": "Italienskt",
-   "vegetarisk": false,
+   "vegetarisk": true,
    "portioner": 12,
-   "tid": "45 min",
-   "sammanfattning": "Enkel lasagne där crème fraîche ersätter béchamel; receptet anger nötfärs, här används blandfärsen på erbjudande.",
+   "tid": "60 min",
+   "sammanfattning": "Ugnsrostade små tomater och svarta oliver vänds med pasta och toppas med krämig burrata och färsk basilika.",
    "kalla": {
     "namn": "ICA.se",
-    "url": "https://ica.se/recept/lasagne-719684"
+    "url": "https://www.ica.se/recept/pasta-med-burrata-rostade-oliver-och-tomater-725859/"
    },
    "ingredienser": [
     {
-     "mangd": "1,5 kg",
-     "vara": "blandfärs",
-     "basvara": "färs",
+     "mangd": "750 g",
+     "vara": "cocktailtomater",
+     "basvara": "tomat",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "25 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "6 dl",
+     "vara": "svarta oliver med kärnor",
+     "basvara": "oliver",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olivolja till rostning",
+     "basvara": "olja",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "39,95 kr/st"
+     },
+     "skafferi": true
+    },
+    {
+     "mangd": "900 g (2 förp à 500 g)",
+     "vara": "pasta, gärna trofie",
+     "basvara": "pasta",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "15 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olivolja till pastan",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "6 förp (à 275 g)",
+     "vara": "burrata",
+     "basvara": "burrata",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "22 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 krukor",
+     "vara": "färsk basilika",
+     "basvara": "basilika",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "10 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "flingsalt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "svartpeppar",
+     "basvara": "peppar",
+     "erbjudande": null,
+     "skafferi": true
+    }
+   ],
+   "steg": [
+    "Sätt ugnen på 175 °C.",
+    "Fördela tomater och oliver i två stora ugnsformar eller en långpanna, ringla över oljan och rosta mitt i ugnen ca 45 min.",
+    "Koka pastan i en stor kastrull med rikligt saltat vatten enligt förpackningen, gärna i två omgångar. Häll av och vänd med olivolja.",
+    "Lägg upp pastan, fördela tomater och oliver över, toppa med burrata och riven basilika och smaka av med flingsalt och peppar."
+   ]
+  },
+  {
+   "titel": "Kyckling i röd curry med sojabönor",
+   "kok": "Thailändskt",
+   "vegetarisk": false,
+   "portioner": 12,
+   "tid": "30 min",
+   "sammanfattning": "Snabb röd curry med kokosmjölk och sojabönor; receptet anger kycklingfilé, här används kycklinglårfilén på erbjudande, och lök, morot och lime från receptets tips.",
+   "kalla": {
+    "namn": "ICA.se",
+    "url": "https://www.ica.se/recept/kyckling-i-rod-curry-723330/"
+   },
+   "ingredienser": [
+    {
+     "mangd": "9 dl",
+     "vara": "jasminris",
+     "basvara": "ris",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1,8 kg (3 förp à 620 g)",
+     "vara": "kycklinglårfilé",
+     "basvara": "kyckling",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "59,95 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "2 msk",
+     "vara": "olja",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "3 st",
+     "vara": "gula lökar",
+     "basvara": "lök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 st",
+     "vara": "morötter",
+     "basvara": "morot",
+     "erbjudande": {
+      "butik": "ICA",
+      "pris": "15 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 burkar (à 400 g)",
+     "vara": "kokosmjölk",
+     "basvara": "kokosmjölk",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "2 msk",
+     "vara": "röd currypasta",
+     "basvara": "currypasta",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "750 g (3 förp à 250 g)",
+     "vara": "frysta sojabönor",
+     "basvara": "sojabönor",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "salt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "3 st",
+     "vara": "lime",
+     "basvara": "lime",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "3 kr/st"
+     },
+     "skafferi": false
+    }
+   ],
+   "steg": [
+    "Koka riset enligt förpackningen.",
+    "Skär kycklingen i bitar, lök och morötter i tunna skivor.",
+    "Bryn kycklingen i olja i en stor gryta i tre omgångar så att den får färg, och fräs lök och morot med den sista omgången.",
+    "Lägg tillbaka all kyckling, rör ner kokosmjölk och currypasta och låt sjuda ca 10 min tills kycklingen håller 72 °C inuti.",
+    "Rör ner sojabönorna, låt koka upp och sjuda några minuter tills de är varma. Smaka av med salt.",
+    "Servera med ris och limeklyftor."
+   ]
+  },
+  {
+   "titel": "Pad thai med räkor",
+   "kok": "Thailändskt",
+   "vegetarisk": false,
+   "portioner": 10,
+   "tid": "45 min",
+   "sammanfattning": "Risnudlar wokade med grönsaker, ägg och söt-syrlig tamarindsås, toppade med räkor, jordnötter och koriander.",
+   "kalla": {
+    "namn": "Köket.se",
+    "url": "https://www.koket.se/pad-thai-med-rakor"
+   },
+   "ingredienser": [
+    {
+     "mangd": "800 g (2 förp à 400 g)",
+     "vara": "skalade vannameiräkor, tinade",
+     "basvara": "räkor",
      "erbjudande": {
       "butik": "Hemköp",
       "pris": "69,95 kr/st",
@@ -28,657 +229,30 @@
      "skafferi": false
     },
     {
-     "mangd": "6 msk",
-     "vara": "olja",
-     "basvara": "olja",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,5 tsk",
-     "vara": "salt",
-     "basvara": "salt",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "3 krm",
-     "vara": "svartpeppar",
-     "basvara": "peppar",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "6 burkar (à 390 g)",
-     "vara": "pastasås med basilika",
-     "basvara": "pastasås",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "36 st",
-     "vara": "lasagneplattor",
-     "basvara": "pasta",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "12 dl (6 burkar à 2 dl)",
-     "vara": "crème fraîche",
-     "basvara": "crème fraîche",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "8 kr/st"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "2 st",
-     "vara": "krispsallad",
-     "basvara": "sallad",
-     "erbjudande": null,
-     "skafferi": false
-    }
-   ],
-   "steg": [
-    "Sätt ugnen på 225 °C och smörj två stora ugnsformar (eller en långpanna) med 2 msk olja.",
-    "Bryn färsen i omgångar i resten av oljan i en stor gryta eller stekpanna. Krydda med salt och peppar.",
-    "Häll i all pastasås och låt koka upp under omrörning.",
-    "Lägg lager av plattor och köttfärssås i formarna och bred ut crème fraîche över varje såslager och överst.",
-    "Grädda i nedre delen av ugnen ca 25–30 min, något längre än i originalet eftersom formarna är fulla, tills plattorna är mjuka.",
-    "Riv salladen och servera till."
-   ]
-  },
-  {
-   "titel": "Teriyakilax i ugn med ris och haricots verts",
-   "kok": "Japanskt",
-   "vegetarisk": false,
-   "portioner": 12,
-   "tid": "30 min",
-   "sammanfattning": "Ugnsbakad lax med teriyaki och sesamfrön, serverad med ris och gröna bönor.",
-   "kalla": {
-    "namn": "ICA.se",
-    "url": "https://www.ica.se/recept/lax-i-ugn-med-teriyaki-725470/"
-   },
-   "ingredienser": [
-    {
-     "mangd": "1,5 kg",
-     "vara": "laxfilé (från laxsida)",
-     "basvara": "lax",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "129 kr/kg"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "4,5 dl",
-     "vara": "teriyakimarinad",
-     "basvara": "teriyaki",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 msk",
-     "vara": "sesamfrön",
-     "basvara": "sesamfrön",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "9 dl",
-     "vara": "ris",
-     "basvara": "ris",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "900 g (2 påsar à 450 g)",
-     "vara": "haricots verts",
-     "basvara": "haricots verts",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "15 kr/st",
-      "villkor": "Klubbpris"
-     },
-     "skafferi": false
-    }
-   ],
-   "steg": [
-    "Sätt ugnen på 175 °C. Skär laxsidan i 12 bitar à ca 125 g (tina först om den är fryst).",
-    "Lägg bitarna i två ugnsformar eller en långpanna med lite mellanrum, ringla ca ½ msk teriyaki över varje bit och strö över sesamfrön.",
-    "Baka mitt i ugnen ca 12–15 min, tills laxen har ca 52–54 °C inuti. Baka två formar på olika fals och byt plats halvvägs.",
-    "Koka riset och bönorna enligt förpackningen under tiden.",
-    "Servera laxen med ris, bönor och resten av teriyakin."
-   ]
-  },
-  {
-   "titel": "Bulgogi med ssamjang och ris",
-   "kok": "Koreanskt",
-   "vegetarisk": false,
-   "portioner": 12,
-   "tid": "1 tim + marinering",
-   "sammanfattning": "Tunt skivat nötkött i söt marinad på päron, vitlök och soja, serverat som salladswraps med ris och kimchi.",
-   "kalla": {
-    "namn": "Köket.se",
-    "url": "https://www.koket.se/bulgogi-marinerat-notkott"
-   },
-   "ingredienser": [
-    {
-     "mangd": "2 kg",
-     "vara": "lövbiff av innanlår",
-     "basvara": "nötkött",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "199 kr/kg"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "3 st",
-     "vara": "päron",
-     "basvara": "päron",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "25 kr/st"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "1 st",
-     "vara": "gul lök (stor)",
-     "basvara": "lök",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "8 kr/st",
-      "villkor": "Klubbpris"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "12 klyftor",
-     "vara": "vitlök",
-     "basvara": "vitlök",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 cm",
-     "vara": "färsk ingefära",
-     "basvara": "ingefära",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 msk",
-     "vara": "japansk soja",
-     "basvara": "soja",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 msk",
-     "vara": "rostad sesamolja",
-     "basvara": "sesamolja",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 st",
-     "vara": "salladslökar",
-     "basvara": "salladslök",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 klyftor",
-     "vara": "vitlök till ssamjang",
-     "basvara": "vitlök",
+     "mangd": "750 g",
+     "vara": "platta risnudlar",
+     "basvara": "nudlar",
      "erbjudande": null,
      "skafferi": false
     },
     {
      "mangd": "3 st",
-     "vara": "salladslökar till ssamjang",
-     "basvara": "salladslök",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "2 st",
-     "vara": "silverlökar",
+     "vara": "rödlökar",
      "basvara": "lök",
      "erbjudande": null,
      "skafferi": false
     },
     {
-     "mangd": "1,5 dl",
-     "vara": "valnötter",
-     "basvara": "valnötter",
+     "mangd": "ca 400 g",
+     "vara": "vitkål",
+     "basvara": "kål",
      "erbjudande": null,
      "skafferi": false
     },
-    {
-     "mangd": "2 msk",
-     "vara": "rostade sesamfrön",
-     "basvara": "sesamfrön",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 msk",
-     "vara": "sesamolja till ssamjang",
-     "basvara": "sesamolja",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "1,5 dl",
-     "vara": "doenjang",
-     "basvara": "doenjang",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 msk",
-     "vara": "gochujang",
-     "basvara": "gochujang",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "2 msk",
-     "vara": "flytande honung",
-     "basvara": "honung",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 msk",
-     "vara": "vatten",
-     "basvara": "vatten",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "9 dl",
-     "vara": "rundkornigt ris",
-     "basvara": "ris",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "2 huvuden",
-     "vara": "salladsblad",
-     "basvara": "sallad",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "ca 500 g",
-     "vara": "kimchi",
-     "basvara": "kimchi",
-     "erbjudande": null,
-     "skafferi": false
-    }
-   ],
-   "steg": [
-    "Skär lövbiffen i lagom stora remsor.",
-    "Mixa päron, lök, 12 vitlöksklyftor, ingefära, soja och sesamolja till en slät marinad. Gör det gärna i två omgångar.",
-    "Vänd ner köttet och grovhackad salladslök i en stor skål. Marinera 30 min, högst 2 timmar.",
-    "Hacka vitlök, salladslök, silverlök och valnötter till ssamjang och blanda med sesamfrön, sesamolja, doenjang, gochujang, honung och vatten.",
-    "Koka riset.",
-    "Stek köttet på hög värme i en stekpanna eller grillpanna, i 4–5 omgångar så att det får yta i stället för att koka. Skaka av överflödig marinad först.",
-    "Servera med ris, kimchi, salladsblad och ssamjang, gärna som wraps i salladsbladen."
-   ]
-  },
-  {
-   "titel": "Chili sin carne med picklad jalapeño",
-   "kok": "Mexikanskt",
-   "vegetarisk": true,
-   "portioner": 12,
-   "tid": "30 min",
-   "sammanfattning": "Snabb vegetarisk chili på vegofärs, vita bönor och tomat, med syrlig jalapeño och gräddfil.",
-   "kalla": {
-    "namn": "Köket.se",
-    "url": "https://www.koket.se/chili-sin-carne-siri-barjes-recept"
-   },
-   "ingredienser": [
     {
      "mangd": "3 st",
-     "vara": "gula lökar",
-     "basvara": "lök",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "8 kr/st",
-      "villkor": "Klubbpris"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "3 klyftor",
-     "vara": "vitlök",
-     "basvara": "vitlök",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "1 msk",
-     "vara": "paprikapulver",
-     "basvara": "paprikapulver",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,5 krm",
-     "vara": "cayennepeppar",
-     "basvara": "cayennepeppar",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,2 kg",
-     "vara": "vegofärs",
-     "basvara": "vegofärs",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "49,95 kr/st",
-      "villkor": "Klubbpris"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "3 burkar (à 400 g)",
-     "vara": "små vita bönor",
-     "basvara": "bönor",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 burkar (à 400 g)",
-     "vara": "krossade tomater",
-     "basvara": "tomat",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 msk",
-     "vara": "japansk soja",
-     "basvara": "soja",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "",
-     "vara": "olja till stekning",
-     "basvara": "olja",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "",
-     "vara": "salt och peppar",
-     "basvara": "salt",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "12 st",
-     "vara": "jalapeños",
-     "basvara": "jalapeño",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "2 dl",
-     "vara": "vatten till lagen",
-     "basvara": "vatten",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,25 dl",
-     "vara": "vinäger",
-     "basvara": "vinäger",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "3 msk",
-     "vara": "strösocker",
-     "basvara": "socker",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,5 krm",
-     "vara": "salt till lagen",
-     "basvara": "salt",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "6 dl (2 burkar à 3 dl)",
-     "vara": "gräddfil",
-     "basvara": "gräddfil",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "2 för 22 kr",
-      "villkor": "Stammis"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "9 dl",
-     "vara": "ris",
-     "basvara": "ris",
-     "erbjudande": null,
-     "skafferi": false
-    }
-   ],
-   "steg": [
-    "Koka upp vatten, vinäger, socker och salt tills sockret löst sig. Skiva jalapeñon och lägg den i lagen.",
-    "Koka riset.",
-    "Hacka lök och vitlök. Fräs löken i olja i en stor gryta tills den fått lite färg.",
-    "Tillsätt vegofärsen i två omgångar tillsammans med vitlök, paprikapulver och cayenne och stek några minuter.",
-    "Häll i krossade tomater och soja och låt koka ca 10 min. Späd med vatten om det blir för tjockt.",
-    "Skölj bönorna, rör ner dem och värm igenom. Smaka av med salt och peppar.",
-    "Servera med ris, picklad jalapeño och gräddfil."
-   ]
-  },
-  {
-   "titel": "Västerbottenpaj",
-   "kok": "Svensk husman",
-   "vegetarisk": true,
-   "portioner": 12,
-   "tid": "1 tim 45 min",
-   "sammanfattning": "Klassisk ostpaj med grahamsbotten och fyllning på Västerbottensost, ägg och grädde.",
-   "kalla": {
-    "namn": "ICA.se",
-    "url": "https://www.ica.se/recept/klassisk-vasterbottenpaj-725368/"
-   },
-   "ingredienser": [
-    {
-     "mangd": "3 dl",
-     "vara": "vetemjöl",
-     "basvara": "vetemjöl",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,5 dl",
-     "vara": "grahamsmjöl",
-     "basvara": "mjöl",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "190 g",
-     "vara": "smör",
-     "basvara": "smör",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "40 kr/st",
-      "villkor": "Stammis"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "1 st + 1 äggula",
-     "vara": "ägg till degen",
-     "basvara": "ägg",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 st",
-     "vara": "ägg till fyllningen",
-     "basvara": "ägg",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "4 dl",
-     "vara": "vispgrädde",
-     "basvara": "grädde",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "2 för 50 kr",
-      "villkor": "Stammis"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "1,5 dl",
-     "vara": "mjölk",
-     "basvara": "mjölk",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "450 g",
-     "vara": "västerbottensost",
-     "basvara": "ost",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "89,95 kr/st",
-      "villkor": "Klubbpris"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "3 krm",
-     "vara": "salt",
-     "basvara": "salt",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "1,5 krm",
-     "vara": "svartpeppar",
-     "basvara": "peppar",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "3 dl",
-     "vara": "gräddfil till servering",
-     "basvara": "gräddfil",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "2 för 22 kr",
-      "villkor": "Stammis"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "1 knippe",
-     "vara": "gräslök",
-     "basvara": "gräslök",
-     "erbjudande": null,
-     "skafferi": false
-    }
-   ],
-   "steg": [
-    "Blanda mjölsorterna med smöret, tillsätt ägg och äggula och arbeta snabbt ihop till en deg.",
-    "Tryck ut degen i en stor form, ca 25 x 35 cm (eller två mindre pajformar). Låt vila i kylen 30 min.",
-    "Sätt ugnen på 200 °C. Nagga botten och förgrädda 12–15 min.",
-    "Sänk ugnen till 175 °C. Vispa ägg, grädde och mjölk, riv osten och rör ner den tillsammans med salt och peppar.",
-    "Häll fyllningen i skalet och grädda ca 50–55 min tills den stannat och fått färg. Känn efter i mitten att den inte är lös.",
-    "Servera med gräddfil och hackad gräslök."
-   ]
-  },
-  {
-   "titel": "Revbensspjäll med ingefära och honung",
-   "kok": "Kinesiskt inspirerat",
-   "vegetarisk": false,
-   "portioner": 12,
-   "tid": "2 tim",
-   "sammanfattning": "Ugnsstekta revbensspjäll glaserade med honung, soja, citron och färsk ingefära, med kokt potatis.",
-   "kalla": {
-    "namn": "Köket.se",
-    "url": "https://www.koket.se/revbensspjall-med-ingefara"
-   },
-   "ingredienser": [
-    {
-     "mangd": "3 kg",
-     "vara": "tjocka revbensspjäll",
-     "basvara": "fläsk",
-     "erbjudande": {
-      "butik": "ICA",
-      "pris": "59 kr/kg"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "1 msk",
-     "vara": "salt",
-     "basvara": "salt",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "2 krm",
-     "vara": "svartpeppar",
-     "basvara": "peppar",
-     "erbjudande": null,
-     "skafferi": true
-    },
-    {
-     "mangd": "9 msk",
-     "vara": "honung",
-     "basvara": "honung",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "6 msk",
-     "vara": "kinesisk soja",
-     "basvara": "soja",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "1 msk (ca ½ citron)",
-     "vara": "pressad citron",
-     "basvara": "citron",
-     "erbjudande": {
-      "butik": "Hemköp",
-      "pris": "10 kr/st"
-     },
-     "skafferi": false
-    },
-    {
-     "mangd": "6 msk",
-     "vara": "riven färsk ingefära",
-     "basvara": "ingefära",
-     "erbjudande": null,
-     "skafferi": false
-    },
-    {
-     "mangd": "2,5 kg",
-     "vara": "fast potatis",
-     "basvara": "potatis",
+     "vara": "morötter",
+     "basvara": "morot",
      "erbjudande": {
       "butik": "ICA",
       "pris": "15 kr/st"
@@ -686,20 +260,593 @@
      "skafferi": false
     },
     {
-     "mangd": "1 burk",
-     "vara": "syltad ingefära till servering",
+     "mangd": "10 st",
+     "vara": "salladslökar",
+     "basvara": "salladslök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "8 st",
+     "vara": "vitlöksklyftor",
+     "basvara": "vitlök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "12 cm",
+     "vara": "färsk ingefära",
      "basvara": "ingefära",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 krukor",
+     "vara": "färsk koriander",
+     "basvara": "koriander",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "5 st",
+     "vara": "ägg",
+     "basvara": "ägg",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "400 g",
+     "vara": "böngroddar",
+     "basvara": "böngroddar",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "250 g",
+     "vara": "jordnötter",
+     "basvara": "jordnötter",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "5 st",
+     "vara": "lime",
+     "basvara": "lime",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "3 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "neutral rapsolja",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "salt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "ljus sirap",
+     "basvara": "sirap",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "tamarindkoncentrat",
+     "basvara": "tamarind",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1 dl + 1 msk",
+     "vara": "fisksås",
+     "basvara": "fisksås",
      "erbjudande": null,
      "skafferi": false
     }
    ],
    "steg": [
-    "Sätt ugnen på 175 °C. Krydda köttet med salt och peppar och lägg det i två långpannor.",
-    "Stek mitt i ugnen ca 1,5–2 timmar, tills köttet släpper från benen. Byt plats på pannorna halvvägs.",
-    "Koka potatisen under den sista halvtimmen.",
-    "Värm honung, soja, citron och ingefära i en kastrull.",
-    "Skär köttet i bitar, pensla med glasyren och grädda ca 5–10 min till.",
-    "Servera med potatis och syltad ingefära."
+    "Blötlägg nudlarna lite kortare tid än förpackningen anger och häll av.",
+    "Rör ihop sirap, tamarind och fisksås. Strimla lök, kål, morot och salladslök; hacka vitlök, ingefära, korianderstjälkar och jordnötter.",
+    "Woka i två omgångar i den största wok eller stekpanna du har: fräs grönsakerna 1–2 min på hög värme, tillsätt vitlök, ingefära och korianderstjälkar och fräs 1–2 min till.",
+    "Lägg i hälften av nudlarna och såsen och vänd runt.",
+    "Skjut nudlarna åt sidan, knäck i hälften av äggen, låt dem stelna lite och rör sedan runt så att nudlarna täcks.",
+    "Vänd ner böngroddar, jordnötter och räkor. Gör om med resten av ingredienserna.",
+    "Toppa med korianderblad och servera med limeklyftor."
+   ]
+  },
+  {
+   "titel": "Fläskytterfilé i ugn med cidersås och krispiga potatisar",
+   "kok": "Svensk husman",
+   "vegetarisk": false,
+   "portioner": 12,
+   "tid": "60 min",
+   "sammanfattning": "Helstekt fläskytterfilé med gräddig sås på äppelcider och kalvfond, serverad med ugnsrostad potatis och persilja.",
+   "kalla": {
+    "namn": "Köket.se",
+    "url": "https://www.koket.se/flaskytterfile-i-ugn-med-cidersas-och-krispiga-potatisar"
+   },
+   "ingredienser": [
+    {
+     "mangd": "2,4 kg",
+     "vara": "fläskytterfilé",
+     "basvara": "fläsk",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "59,95 kr/kg",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "ca 2 msk",
+     "vara": "smör till stekning",
+     "basvara": "smör",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "39,95 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "6 st",
+     "vara": "schalottenlökar",
+     "basvara": "lök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "6 st",
+     "vara": "vitlöksklyftor",
+     "basvara": "vitlök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "6 dl",
+     "vara": "äppelcider",
+     "basvara": "cider",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "2 för 30 kr"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "koncentrerad kalvfond",
+     "basvara": "fond",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "29,95 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "9 dl (2 förp à 5 dl)",
+     "vara": "vispgrädde",
+     "basvara": "grädde",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "22 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "salt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "svartpeppar",
+     "basvara": "peppar",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "äppelcidervinäger",
+     "basvara": "vinäger",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "6 kvistar",
+     "vara": "färsk timjan",
+     "basvara": "timjan",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "2,7 kg (6 påsar à 450 g)",
+     "vara": "delikatesspotatis",
+     "basvara": "potatis",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "7 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "olivolja",
+     "basvara": "olja",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "39,95 kr/st"
+     },
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "flingsalt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1 kruka",
+     "vara": "färsk persilja",
+     "basvara": "persilja",
+     "erbjudande": null,
+     "skafferi": false
+    }
+   ],
+   "steg": [
+    "Sätt ugnen på 225 °C.",
+    "Dela potatisen, fördela den i två ugnsformar, ringla över olivolja och flingsalt och rosta ca 30 min. Rör om halvvägs och byt plats på formarna.",
+    "Putsa filéerna och bryn dem i smör i en het stekpanna, en eller två i taget.",
+    "Lägg köttet i en ugnsform och stek i ugnen till 65–70 °C inuti, ca 15–20 min. Låt vila innan du skär upp.",
+    "Fräs hackad schalottenlök och vitlök i samma panna, häll i cidern och koka ner till ungefär hälften.",
+    "Tillsätt kalvfond, timjan och grädde och låt koka tills såsen tjocknar. Smaka av med salt, peppar och vinäger.",
+    "Vänd potatisen med hackad persilja och servera med skivat kött och sås."
+   ]
+  },
+  {
+   "titel": "Falafelwraps med kålsallad och tahinidressing",
+   "kok": "Mellanöstern",
+   "vegetarisk": true,
+   "portioner": 12,
+   "tid": "30 min",
+   "sammanfattning": "Krispig falafel i tortilla med picklad rödlök, citronvänd spetskål, morot, gurka och tahinidressing.",
+   "kalla": {
+    "namn": "Köket.se",
+    "url": "https://www.koket.se/falafelwrap-med-krispig-kalsallad-och-tahinidressing"
+   },
+   "ingredienser": [
+    {
+     "mangd": "1,2 kg (2 förp à 600 g)",
+     "vara": "fryst falafel",
+     "basvara": "falafel",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "35 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "12 st (2 förp à 8 st)",
+     "vara": "tortillabröd",
+     "basvara": "tortilla",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "10 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "6 st",
+     "vara": "morötter, rivna",
+     "basvara": "morot",
+     "erbjudande": {
+      "butik": "ICA",
+      "pris": "15 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 st",
+     "vara": "gurkor",
+     "basvara": "gurka",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "12 st",
+     "vara": "salladsblad",
+     "basvara": "sallad",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 st",
+     "vara": "rödlökar",
+     "basvara": "lök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "4,5 dl",
+     "vara": "vatten till picklingen",
+     "basvara": "vatten",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "3 dl",
+     "vara": "strösocker",
+     "basvara": "socker",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "ättiksprit (12 %)",
+     "basvara": "ättika",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "900 g",
+     "vara": "spetskål",
+     "basvara": "kål",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olivolja",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "2 st",
+     "vara": "citroner till kålen",
+     "basvara": "citron",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "salt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "tahini",
+     "basvara": "tahini",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "vatten till dressingen",
+     "basvara": "vatten",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1,5 dl",
+     "vara": "neutral olja",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "japansk soja",
+     "basvara": "soja",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1 st",
+     "vara": "citron till dressingen",
+     "basvara": "citron",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 st",
+     "vara": "vitlöksklyftor",
+     "basvara": "vitlök",
+     "erbjudande": null,
+     "skafferi": false
+    }
+   ],
+   "steg": [
+    "Koka upp vatten, socker och ättika och dra av från värmen. Skiva rödlöken tunt, lägg i lagen och låt svalna.",
+    "Strimla spetskålen tunt och massera den med olivolja, citronsaft och salt tills den mjuknar lite.",
+    "Vispa ihop tahini, vatten, olja, soja, citronsaft och riven vitlök. Späd med mer vatten om den är för tjock.",
+    "Skölj salladen, skiva gurkan och riv morötterna.",
+    "Stek falafeln från fryst i olja i omgångar, eller värm den i ugnen på två plåtar, ca 10 min tills den är genomvarm och krispig.",
+    "Värm tortillabröden och låt alla bygga sina egna wraps med sallad, gurka, morot, falafel, lök, kål och dressing."
+   ]
+  },
+  {
+   "titel": "Harissahalloumi med rostade morötter",
+   "kok": "Medelhavsinspirerat",
+   "vegetarisk": true,
+   "portioner": 12,
+   "tid": "45 min",
+   "sammanfattning": "Ugnsrostade morötter och salladslök vända i hemgjord harissa, serverade med stekt halloumi, citronyoghurt, spenat och ris.",
+   "kalla": {
+    "namn": "ICA.se",
+    "url": "https://www.ica.se/recept/harissahalloumi-med-rostade-morotter-721390/"
+   },
+   "ingredienser": [
+    {
+     "mangd": "12 st (ca 1 kg)",
+     "vara": "morötter",
+     "basvara": "morot",
+     "erbjudande": {
+      "butik": "ICA",
+      "pris": "15 kr/st"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olivolja till rostning",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "375 g",
+     "vara": "salladslök",
+     "basvara": "salladslök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "450 g (3 förp à 150 g)",
+     "vara": "sockerärtor",
+     "basvara": "sockerärtor",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 st",
+     "vara": "vitlöksklyftor",
+     "basvara": "vitlök",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1,5 tsk",
+     "vara": "mald spiskummin",
+     "basvara": "spiskummin",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1,5 tsk",
+     "vara": "sambal oelek",
+     "basvara": "sambal",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "1 msk",
+     "vara": "paprikapulver",
+     "basvara": "paprika",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "tomatpuré",
+     "basvara": "tomatpuré",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olivolja till harissan",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "2 st",
+     "vara": "citroner, skal",
+     "basvara": "citron",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "2 krukor",
+     "vara": "färsk persilja",
+     "basvara": "persilja",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "6 dl",
+     "vara": "matyoghurt",
+     "basvara": "yoghurt",
+     "erbjudande": null,
+     "skafferi": false
+    },
+    {
+     "mangd": "",
+     "vara": "salt",
+     "basvara": "salt",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "",
+     "vara": "svartpeppar",
+     "basvara": "peppar",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "1 kg (5 förp à 200 g)",
+     "vara": "halloumi",
+     "basvara": "halloumi",
+     "erbjudande": {
+      "butik": "ICA",
+      "pris": "27 kr/st",
+      "villkor": "Stammis"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "3 msk",
+     "vara": "olja till stekning",
+     "basvara": "olja",
+     "erbjudande": null,
+     "skafferi": true
+    },
+    {
+     "mangd": "195 g (3 påsar à 65 g)",
+     "vara": "babyspenat",
+     "basvara": "spenat",
+     "erbjudande": {
+      "butik": "Hemköp",
+      "pris": "10 kr/st",
+      "villkor": "Klubbpris"
+     },
+     "skafferi": false
+    },
+    {
+     "mangd": "9 dl",
+     "vara": "ris",
+     "basvara": "ris",
+     "erbjudande": null,
+     "skafferi": false
+    }
+   ],
+   "steg": [
+    "Sätt ugnen på 200 °C och koka riset enligt förpackningen.",
+    "Skala morötterna, vänd dem i olja i en långpanna och rosta ca 10 min. Lägg i halverad salladslök och rosta ca 10 min till.",
+    "Förväll sockerärtorna i saltat vatten ca 2 min.",
+    "Rör ihop pressad vitlök, spiskummin, sambal, paprikapulver, tomatpuré och olja till harissa.",
+    "Riv citronskal ner i yoghurten, rör i hackad persilja och smaka av med salt och peppar.",
+    "Skiva halloumin och stek den gyllene i omgångar.",
+    "Vänd de rostade grönsakerna och sockerärtorna med harissan och servera med halloumi, spenat, ris och yoghurt."
    ]
   }
  ]
