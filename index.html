@@ -71,16 +71,23 @@ svg{display:block}
 .stapel i{position:absolute;left:0;right:0;bottom:0;background:#4a93e0}
 .regn{color:#1b5fb4}
 .tim .u{margin-top:.05rem}
-#dagar{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+#nedre{flex:1;min-height:0;display:flex}
+#dagar{flex:none;width:15.8rem;display:flex;flex-direction:column;justify-content:space-around}
+/* UV i dag: nivåer och råd enligt WHO:s skala */
+#uvRuta{flex:1;min-width:0;margin-left:.8rem;padding:.4rem .75rem .45rem;border-radius:1rem;display:flex;flex-direction:column;justify-content:center}
+#uvRuta .uvrad{display:flex;align-items:center;white-space:nowrap}
+#uvRuta .uvrad span{font-size:.9rem;font-weight:600}
+#uvRuta .uvrad b{font-size:1.6rem;font-weight:400;line-height:1;margin:0 .45rem}
+#uvRuta .uvrad i{font-style:normal;font-size:.78rem;font-weight:600;padding:.1rem .55rem;border-radius:.7rem;text-shadow:none;color:#17181c;background:#9fdca6}
+#uvRuta .uvrad .n1{background:#ffe27a}#uvRuta .uvrad .n2{background:#ffb23e}#uvRuta .uvrad .n3{background:#f2836b}#uvRuta .uvrad .n4{background:#d3a6ee}
+#uvRuta p{font-size:.85rem;line-height:1.25;margin-top:.2rem}
+#uvRuta .uvtid{font-weight:600}
 .dag{display:flex;align-items:center;font-size:.95rem}
-.dag .n{width:3rem;font-weight:600}
+.dag .n{width:2.6rem;font-weight:600}
 .dag .ikon{width:1.45rem;height:1.45rem;margin-right:.5rem}
-.dag .regn{width:6.9rem;font-size:.88rem}
-.dag .lo{width:2.2rem;text-align:right;color:#5f5a56}
-.dag .hi{width:2.2rem;font-weight:600;text-align:right}
-.dag .spann{flex:1;height:.36rem;border-radius:.2rem;background:rgba(60,50,40,.12);margin:0 .1rem 0 .6rem;position:relative}
-.dag .spann i{position:absolute;top:0;bottom:0;border-radius:.2rem;background:#ffb23e}
-.dag .uv{width:3.5rem;text-align:right;font-size:.88rem;color:#5f5a56}
+.dag .regn{flex:1;white-space:nowrap;font-size:.88rem}
+.dag .lo{width:2.55rem;text-align:right;color:#5f5a56}
+.dag .hi{width:2.7rem;font-weight:600;text-align:right}
 
 .lista{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:1rem}
 #kKal{flex:1.25;margin-right:0}
@@ -383,7 +390,7 @@ body:not(.bocka) .vara .prick{display:none}
 
 /* Mörkt */
 .mork{color:#f1ece5;background:#1f1b19;background-image:linear-gradient(160deg,#2d2724,#1f1b19 60%,#171412)}
-.mork #datum,.mork #fot,.mork .nrad span,.mork .nsub,.mork #kanns,.mork .matt span,.mork .tim,.mork .dag .lo,.mork .dag .uv,.mork .grupp,.mork .rad .sub,.mork .tomt,.mork .not,.mork .vecka button,.mork #ruta p{color:#b7ada4}
+.mork #datum,.mork #fot,.mork .nrad span,.mork .nsub,.mork #kanns,.mork .matt span,.mork .tim,.mork .dag .lo,.mork .grupp,.mork .rad .sub,.mork .tomt,.mork .not,.mork .vecka button,.mork #ruta p{color:#b7ada4}
 .mork .kort{background:#332d29;background-image:linear-gradient(170deg,#3b3430,#2d2724);box-shadow:0 .5rem 1.3rem rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
 .mork .netik.bra{background:rgba(90,200,130,.18);color:#8fe0ad}
 .mork .netik.okej{background:rgba(255,178,62,.22);color:#ffc879}
@@ -391,7 +398,7 @@ body:not(.bocka) .vara .prick{display:none}
 .mork #flikar #kugge{background:rgba(255,255,255,.07);color:#b7ada4}
 .mork #timmar,.mork .vecka .idag{background:rgba(255,255,255,.07)}
 .mork .tim .t,.mork .vecka b{color:#f1ece5}
-.mork .stapel,.mork .dag .spann{background:rgba(255,255,255,.13)}
+.mork .stapel{background:rgba(255,255,255,.13)}
 .mork .regn{color:#8fc0f5}
 .mork .rad,.mork .not{border-color:rgba(255,255,255,.1)}
 .mork .rrad,.mork .ring li,.mork .rutrad,.mork .rutpunkt{border-color:rgba(255,255,255,.08)}
@@ -456,13 +463,12 @@ body:not(.bocka) .vara .prick{display:none}
 .hp{position:absolute;display:block;font-style:normal;pointer-events:none}
 .hk > *:not(.himmel){position:relative;z-index:1}
 .hnamn{text-shadow:none;background:rgba(0,0,0,.22)!important;display:inline-block;align-self:flex-start;margin-top:.35rem;padding:.15rem .6rem;border-radius:1rem;background:rgba(255,255,255,.22);font-size:.85rem;font-weight:600;color:#fff}
-.hk #kanns,.hk .matt span,.hk .tim,.hk .dag .lo,.hk .dag .uv,.hk #uvNu span,.hk #uvMatt span{color:rgba(255,255,255,.8)}
+.hk #kanns,.hk .matt span,.hk .tim,.hk .dag .lo,.hk #uvNu span,.hk #uvMatt span{color:rgba(255,255,255,.8)}
 .hk .tim .t,.hk .dag .n,.hk .dag .hi,.hk #beskr{color:#fff}
-.hk #timmar,.hk #uvBlock{background:rgba(8,20,45,.16);border:1px solid rgba(255,255,255,.2)}
-.hk .stapel,.hk .dag .spann{background:rgba(255,255,255,.2)}
+.hk #timmar,.hk #uvBlock,.hk #uvRuta{background:rgba(8,20,45,.16);border:1px solid rgba(255,255,255,.2)}
+.hk .stapel{background:rgba(255,255,255,.2)}
 .hk .stapel i{background:#9fd3ff}
 .hk .regn{color:#d3ebff}
-.hk .dag .spann i{background:#ffd47a}
 .hk .matt b,.hk #uvMatt b{color:#fff}
 .hk .tim .ikon svg,.hk .dag .ikon svg,.hk #nuikon svg,.hk #uvNu .ikon svg{-webkit-filter:drop-shadow(0 1px 2px rgba(0,0,0,.2));filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 .pausa .hp{-webkit-animation-play-state:paused!important;animation-play-state:paused!important}
@@ -550,6 +556,9 @@ body:not(.bocka) .vara .prick{display:none}
 .smal #uvBlock{min-height:8rem}
 .smal .lista,.smal #kKal,.smal #ute > .kort,.smal #ute #kMat{width:100%;height:auto;margin:0 0 1rem}
 .smal .dag{padding:.2rem 0}
+.smal #nedre{display:block}
+.smal #dagar{width:auto}
+.smal #uvRuta{margin:.7rem 0 0}
 </style>
 </head>
 <body>
@@ -575,7 +584,7 @@ body:not(.bocka) .vara .prick{display:none}
         <div id="beskr"></div><div id="kanns"></div><div class="hnamn" id="hNamn"></div>
         <div class="matt" id="matt"></div>
       </div>
-      <div id="prognos"><div id="timmar"></div><div id="dagar"></div></div>
+      <div id="prognos"><div id="timmar"></div><div id="nedre"><div id="dagar"></div><div id="uvRuta"></div></div></div>
     </div>
   </div>
   <div id="sidor">
@@ -1309,10 +1318,10 @@ function ritaVader() {
   for (i = i0 + 1; i <= i0 + 12; i++) { risk = Math.max(risk, h.precipitation_probability[i] || 0); sum += h.precipitation[i] || 0; }
   var uvNu = Math.round(h.uv_index[i0] || 0), di = dy.time.indexOf(ds(nu)), uvMax = Math.round(dy.uv_index_max[di] || 0);
   var ma = $('matt'); tom(ma);
-  [['Närmaste 12 timmarna', ''], ['Nederbördsrisk', Math.round(risk) + ' %'], ['Mängd', mm(sum)], ['UV nu', uvNu + ', ' + uvOrd(uvNu)], ['UV högst idag', uvMax + ', ' + uvOrd(uvMax)]].forEach(function (r) { var d = el('div'); d.appendChild(el('span', '', r[0])); d.appendChild(el('b', '', r[1])); ma.appendChild(d); });
-  var steg = 1, sist = i0 + 9, j, pr, pm, uv;
+  [['Närmaste 12 timmarna', ''], ['Nederbördsrisk', Math.round(risk) + ' %'], ['Mängd', mm(sum)]].forEach(function (r) { var d = el('div'); d.appendChild(el('span', '', r[0])); d.appendChild(el('b', '', r[1])); ma.appendChild(d); });
+  var steg = 1, sist = i0 + 9, j, pr, pm;
   for (i = i0; i < sist; i += steg) {
-    for (j = pr = pm = uv = 0; j < steg; j++) { pr = Math.max(pr, h.precipitation_probability[i + j + 1] || 0); pm += h.precipitation[i + j + 1] || 0; uv = Math.max(uv, h.uv_index[i + j] || 0); }
+    for (j = pr = pm = 0; j < steg; j++) { pr = Math.max(pr, h.precipitation_probability[i + j + 1] || 0); pm += h.precipitation[i + j + 1] || 0; }
     var k = el('div', 'tim'), p = Math.round(pr), ic = el('div', 'ikon'), st = el('div', 'stapel'), fy = el('i');
     k.appendChild(el('div', '', i === i0 ? (steg > 1 ? 'Nu–' + tva((+h.time[i].slice(11, 13) + steg) % 24) : 'Nu') : steg > 1 ? h.time[i].slice(11, 13) + '–' + tva((+h.time[i].slice(11, 13) + steg) % 24) : h.time[i].slice(11, 13)));
     ic.innerHTML = ikon(h.weather_code[i], h.is_day[i]); k.appendChild(ic);
@@ -1320,24 +1329,33 @@ function ritaVader() {
     fy.style.height = p + '%'; st.appendChild(fy); k.appendChild(st);
     k.appendChild(el('div', 'regn', p + ' %'));
     k.appendChild(el('div', 'regn', mm(pm)));
-    k.appendChild(el('div', 'u', 'UV ' + Math.round(uv)));
     t.appendChild(k);
   }
   ritaVaderUte(h, c, i0, nu, risk, sum, uvMax);
+  ritaUV(h, ds(nu), nu.getHours(), uvNu, uvMax);
   ritaHimmel();
-  var dd = $('dagar'), lo = 99, hi = -99; tom(dd);
-  for (i = di + 1; i <= di + 4; i++) { lo = Math.min(lo, dy.temperature_2m_min[i]); hi = Math.max(hi, dy.temperature_2m_max[i]); }
+  var dd = $('dagar'); tom(dd);
   for (i = di + 1; i <= di + 4; i++) {
-    var r = el('div', 'dag'), q = el('div', 'ikon'), sp = el('div', 'spann'), b = el('i'), a = dy.temperature_2m_min[i], z = dy.temperature_2m_max[i], bredd = Math.max(1, hi - lo);
+    var r = el('div', 'dag'), q = el('div', 'ikon');
     r.appendChild(el('div', 'n', DAGK[fran(dy.time[i]).getDay()]));
     q.innerHTML = ikon(dy.weather_code[i], 1); r.appendChild(q);
     r.appendChild(el('div', 'regn', Math.round(dy.precipitation_probability_max[i] || 0) + ' %, ' + mm(dy.precipitation_sum[i])));
-    r.appendChild(el('div', 'lo', grad(a)));
-    b.style.left = (a - lo) / bredd * 100 + '%'; b.style.width = Math.max(4, (z - a) / bredd * 100) + '%'; sp.appendChild(b); r.appendChild(sp);
-    r.appendChild(el('div', 'hi', grad(z)));
-    r.appendChild(el('div', 'uv', 'UV ' + Math.round(dy.uv_index_max[i] || 0)));
+    r.appendChild(el('div', 'lo', grad(dy.temperature_2m_min[i])));
+    r.appendChild(el('div', 'hi', grad(dy.temperature_2m_max[i])));
     dd.appendChild(r);
   }
+}
+
+// UV i dag med råd. WHO: 0–2 inget skydd, 3–7 skydd, 8 och uppåt extra skydd. Tiden gäller timmarna då index är minst 3.
+function ritaUV(h, dag, timme, uvNu, uvMax) {
+  var r = $('uvRuta'), n = uvMax < 3 ? 0 : uvMax < 6 ? 1 : uvMax < 8 ? 2 : uvMax < 11 ? 3 : 4, a = -1, z = -1, i, k, rad = el('div', 'uvrad'), ordet = uvOrd(uvMax), tid = '', rad2;
+  tom(r);
+  rad.appendChild(el('span', '', 'UV i dag')); rad.appendChild(el('b', '', uvMax)); rad.appendChild(el('i', 'n' + n, ordet.charAt(0).toUpperCase() + ordet.slice(1))); r.appendChild(rad);
+  for (i = 0; i < h.time.length; i++) if (h.time[i].slice(0, 10) === dag && Math.round(h.uv_index[i] || 0) >= 3) { k = +h.time[i].slice(11, 13); if (a < 0) a = k; z = k + 1; }
+  if (n && a >= 0) tid = timme >= z ? 'Över för i dag. Nu ' + uvNu + '.' : 'Skydda dig ' + tva(a) + '–' + tva(z) + '. Nu ' + uvNu + '.';
+  if (tid) r.appendChild(el('p', 'uvtid', tid));
+  rad2 = !n ? 'Inget solskydd behövs.' : tid && timme >= z ? 'Inget solskydd behövs längre.' : n < 3 ? 'Skugga mitt på dagen, kläder, hatt och solkräm.' : 'Undvik solen mitt på dagen. Täck huden och sök skugga.';
+  r.appendChild(el('p', '', rad2));
 }
 
 // Lämna hemmet: kompakt väder, fyra timmar per kolumn resten av dagen, minst tre kolumner
