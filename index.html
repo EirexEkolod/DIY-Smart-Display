@@ -225,6 +225,7 @@ body:not(.bocka) .vara .prick{display:none}
 .skrad .namn{font-weight:600}
 .skrad .sub{overflow:hidden;text-overflow:ellipsis}
 .skrad.slut .namn{color:#8c847d;text-decoration:line-through;font-weight:400}
+.skett{display:block;font:inherit;font-size:.82rem;font-weight:600;padding:.4rem .8rem;margin:.35rem 0 .1rem;border-radius:1rem;background:rgba(60,50,40,.09);color:inherit}
 .skslut{flex:none;font-size:.82rem;font-weight:600;padding:.45rem .8rem;border-radius:1rem;background:rgba(60,50,40,.09);margin-left:.6rem}
 .hemma{font:inherit;font-size:.78rem;font-weight:600;padding:.22rem .6rem;border-radius:.8rem;margin:.25rem 0 .1rem;background:rgba(46,150,85,.17);color:#1d6b3c;text-align:left}
 .hemma.kop{background:rgba(60,50,40,.09);color:#17181c}
@@ -413,6 +414,7 @@ body:not(.bocka) .vara .prick{display:none}
 .mork .brevrad{border-color:rgba(255,255,255,.1)}
 .mork #skInfo,.mork #kSkSok svg{color:#b7ada4}
 .mork .skrad.slut .namn{color:#978d85}
+.mork .skett{background:rgba(255,255,255,.1)}
 .mork .skslut{background:rgba(255,255,255,.1)}
 .mork .hemma{background:rgba(90,200,130,.18);color:#8fe0ad}
 .mork .hemma.kop{background:rgba(255,255,255,.1);color:#f1ece5}
@@ -1752,14 +1754,15 @@ function exSigne() {
 }
 /* ---------- Skafferi ----------
    Registret skrivs av Claude utifrån foton och sparas som skafferi.json i GitHub-arkivet bredvid index.html.
-   Skärmen läser bara filen. "Slut" sparas på den här skärmen och gäller tills varan syns i en nyare uppdatering. */
-var skaff = null, skaffFel = '', skaffGang = 0, skaffSlut = {};
+   "Slut" och "Använd 1" visas direkt, ligger kvar på skärmen som väntande ändringar (skaffAndr) och skickas samlat till
+   Google-skriptet en stund efter det senaste trycket. Skriptet ändrar registret i GitHub. Misslyckas det försöker skärmen igen. */
+var skaff = null, skaffFel = '', skaffGang = 0, skaffAndr = {}, skaffTimer = null, skaffSkickar = false, skaffVantFel = ''; // skaffAndr: { nyckel: { sedd, mangd, n: använda, slut: true/false } }
 var SKPLATS = [['Kyl', 'Kyl'], ['Frys', 'Frys'], ['Skåp', 'Skap']];
 // Kategorierna i den ordning de visas. Samma lista finns i färdigheten "skafferi"; okända kategorier hamnar efter dem.
 var SKKAT = ['Grönsaker', 'Frukt och bär', 'Kött', 'Fisk och skaldjur', 'Vegetariskt protein', 'Mejeri och ägg', 'Pålägg', 'Färdigmat och rester', 'Bröd', 'Pasta, ris och gryn', 'Bönor och linser', 'Konserver', 'Såser', 'Smaksättare', 'Kryddor', 'Olja och vinäger', 'Mjöl och bakning', 'Nötter och frön', 'Snacks och sötsaker', 'Dryck'];
 var SKPLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 var SKBOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-try { skaffSlut = JSON.parse(localStorage.getItem('skafferiSlut') || '{}') || {}; } catch (e) { skaffSlut = {}; }
+try { skaffAndr = JSON.parse(localStorage.getItem('skafferiAndr') || '{}') || {}; } catch (e) { skaffAndr = {}; }
 function hamtaSkaff() {
   skaffGang = +new Date();
   if (!/^https?:$/.test(location.protocol)) { skaff = exSkaff(); skaffFel = ''; ritaSkaff(); if (recept) ritaRecept(); return; } // lokal fil: exempel
@@ -1767,7 +1770,7 @@ function hamtaSkaff() {
   x.open('GET', 'skafferi.json?t=' + (+new Date()), true);
   x.onload = function () {
     if (x.status === 200) {
-      try { var d = JSON.parse(x.responseText); if (!d || !d.varor || typeof d.varor.length !== 'number') throw 0; skaff = d; skaffFel = ''; skaffRensa(); }
+      try { var d = JSON.parse(x.responseText); if (!d || !d.varor || typeof d.varor.length !== 'number') throw 0; skaffFel = ''; if (!skaffGammal(d)) { skaff = d; skaffRensa(); } skaffSkicka(3000); }
       catch (e) { skaffFel = 'Filen skafferi.json går inte att läsa.'; }
     } else if (x.status === 404) { skaff = { varor: [] }; skaffFel = ''; }
     else skaffFel = 'Registret kunde inte hämtas.';
@@ -1778,13 +1781,73 @@ function hamtaSkaff() {
 }
 function skNyck(v) { return String(v.namn).toLowerCase() + '|' + skPlats(v); }
 function skPlats(v) { return v.plats === 'Kyl' || v.plats === 'Frys' ? v.plats : 'Skåp'; }
-function skSlut(v) { return skaffSlut[skNyck(v)] === (v.sedd || '-'); } // en nyare "sedd" betyder att varan finns igen
-function skaffSpara() { try { localStorage.setItem('skafferiSlut', JSON.stringify(skaffSlut)); } catch (e) {} }
-function skaffRensa() { // glöm markeringar för varor som inte finns kvar eller har setts igen
-  var kvar = {}; skaff.varor.forEach(function (v) { if (v && v.namn && skSlut(v)) kvar[skNyck(v)] = v.sedd || '-'; });
-  skaffSlut = kvar; skaffSpara();
+function skAndr(v) { var a = skaffAndr[skNyck(v)]; return a && a.sedd === (v.sedd || '-') && a.mangd === (v.mangd || '') ? a : null; } // gäller bara samma version av varan
+function skSlut(v) { var a = skAndr(v); return a && a.slut !== undefined ? a.slut : !!v.slut && (!v.sedd || v.slut >= v.sedd); } // en nyare "sedd" betyder att varan finns igen
+function skaffSpara() { try { localStorage.setItem('skafferiAndr', JSON.stringify(skaffAndr)); } catch (e) {} }
+function skaffRensa() { // glöm ändringar för varor som inte finns kvar eller har ändrats i registret
+  var kvar = {}; skaff.varor.forEach(function (v) { if (v && v.namn && skAndr(v)) kvar[skNyck(v)] = skaffAndr[skNyck(v)]; });
+  skaffAndr = kvar; skaffSpara();
+}
+function skaffAndra(v, f) { // f ändrar posten; tomma poster tas bort
+  var k = skNyck(v), a = skAndr(v) || { sedd: v.sedd || '-', mangd: v.mangd || '', n: 0 };
+  f(a); if (a.n > 0 || a.slut !== undefined) skaffAndr[k] = a; else delete skaffAndr[k];
+  skaffSpara(); ritaSkaff(); skaffSkicka(12000);
+}
+// GitHub publicerar filen först efter någon minut. Under tiden gäller svaret från skriptet, även efter omladdning.
+function skaffGammal(d) {
+  var s; try { s = JSON.parse(localStorage.getItem('skafferiReg') || 'null'); } catch (e) {}
+  if (!s || !s.reg || !(new Date() - s.tid < 600000) || String(d.uppdaterad) >= String(s.reg.uppdaterad)) return false;
+  skaff = s.reg; skaffRensa(); return true;
+}
+function skaffSkicka(ms) {
+  clearTimeout(skaffTimer); if (!kopplad()) return;
+  skaffTimer = setTimeout(function () {
+    if (skaffSkickar) { skaffSkicka(3000); return; }
+    var sant = {}, l = ((skaff && skaff.varor) || []).filter(function (v) { return v && v.namn && skAndr(v); }).map(function (v) {
+      var a = skAndr(v), ut = { namn: v.namn, plats: v.plats, sedd: a.sedd, mangd: a.mangd, anvant: a.n || 0 }; if (a.slut !== undefined) ut.slut = a.slut;
+      sant[skNyck(v)] = { n: a.n || 0, slut: a.slut }; return ut;
+    });
+    if (!l.length) { skaffVantFel = ''; return; }
+    skaffSkickar = true;
+    anrop('POST', inst.url, { nyckel: inst.nyckel, vad: 'skafferi', andringar: l }, function (f, d) {
+      skaffSkickar = false;
+      if (f || !d.ok || !d.skafferi) { // ett äldre skript svarar utan "skafferi"
+        skaffVantFel = !f && d.ok ? 'Kod.gs behöver uppdateras' : 'försöker igen';
+        ritaSkaff(); return; // nytt försök när registret hämtas nästa gång
+      }
+      skaffVantFel = ''; skaff = d.skafferi.register;
+      // Det som har tryckts medan anropet pågick räknas vidare från det nya antalet
+      var ny = {}; skaff.varor.forEach(function (v) {
+        var k = skNyck(v), a = skaffAndr[k], t = sant[k]; if (!a) return;
+        if (!t) { ny[k] = a; return; }
+        var n = (a.n || 0) - t.n, r = { sedd: v.sedd || '-', mangd: v.mangd || '', n: n > 0 ? n : 0 };
+        if (a.slut !== t.slut && a.slut !== undefined) r.slut = a.slut;
+        if (r.n || r.slut !== undefined) ny[k] = r;
+      });
+      skaffAndr = ny; skaffRensa();
+      try { localStorage.setItem('skafferiReg', JSON.stringify({ tid: +new Date(), reg: skaff })); } catch (e) {}
+      ritaSkaff(); if (recept) ritaRecept();
+      if (d.skafferi.hoppade && d.skafferi.hoppade.length) visaToast('Registret hade ändrats. Kontrollera ' + d.skafferi.hoppade.join(', ') + '.', null);
+      for (var q in ny) { skaffSkicka(12000); break; }
+    });
+  }, ms);
 }
 function skDagar(v) { var d = v.bastFore && fran(v.bastFore), n = new Date(); return d ? Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5) : null; }
+/* Mängder som går att räkna: "3 st", "2 burkar", "4". Vikt och volym räknas inte, till exempel "500 g" och "1 liter". */
+var SKMATT = /^(kg|hg|g|gram|mg|l|liter|dl|cl|ml|msk|tsk|krm)$/i;
+var SKEN = { burkar: 'burk', flaskor: 'flaska', 'påsar': 'påse', klyftor: 'klyfta', knippen: 'knippe', 'förpackningar': 'förpackning', bitar: 'bit', askar: 'ask', tuber: 'tub', skivor: 'skiva', rutor: 'ruta', limpor: 'limpa', kartonger: 'kartong', 'lådor': 'låda', 'filéer': 'filé', portioner: 'portion', huvuden: 'huvud', 'nät': 'nät' };
+function skAntal(v) { // { n: kvar, text: mängden som ska visas } eller null om mängden inte går att räkna
+  var m = /^((?:cirka|ca) )?(\d+)(?:\s+([^\s,]+)([\s\S]*))?$/.exec(String(v.mangd || '').replace(/^\s+|\s+$/g, ''));
+  if (!m || m[3] && SKMATT.test(m[3])) return null;
+  var n = Math.max(1, +m[2] - skBort(v)), e = m[3] || '';
+  return { n: n, text: (m[1] || '') + n + (e ? ' ' + (n === 1 && SKEN[e.toLowerCase()] || e) : '') + (m[4] || '') };
+}
+function skBort(v) { var a = skAndr(v); return a ? a.n || 0 : 0; }
+function skMangd(v) { var a = skAntal(v); return a && skBort(v) ? a.text : v.mangd; }
+function anvandEn(v) {
+  skaffAndra(v, function (a) { a.n = (a.n || 0) + 1; });
+  visaToast(v.namn + ': ' + skMangd(v) + ' kvar', 'skaffen', function () { skaffAndra(v, function (a) { a.n = Math.max(0, (a.n || 0) - 1); }); visaToast(v.namn + ': ' + skMangd(v) + ' kvar', null); }, 5000);
+}
 // Tryckt datum, sista förbrukningsdag eller en uppskattning som Claude har gjort
 function skTyp(v) { return v.datumtyp === 'uppskattat' ? 'håller till cirka' : v.datumtyp === 'sista' ? 'sista förbrukningsdag' : 'bäst före'; }
 function skDatum(t) { var d = fran(t); return d.getDate() + '/' + (d.getMonth() + 1) + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); }
@@ -1802,7 +1865,7 @@ function hemmaVara(g) {
 function ritaSkaff() {
   var alla = ((skaff && skaff.varor) || []).filter(function (v) { return v && v.namn; }), sok = $('skSok').value.toLowerCase().replace(/^\s+|\s+$/g, '');
   var hemma = alla.filter(function (v) { return !skSlut(v); }).length, upp = skaff && skaff.uppdaterad && fran(skaff.uppdaterad);
-  $('skInfo').textContent = skaffFel ? skaffFel : !skaff ? 'Hämtar…' : alla.length ? hemma + (hemma === 1 ? ' vara' : ' varor') + (upp ? ', uppdaterat ' + kort(ds(upp)) : '') : '';
+  $('skInfo').textContent = skaffFel ? skaffFel : !skaff ? 'Hämtar…' : alla.length ? hemma + (hemma === 1 ? ' vara' : ' varor') + (upp ? ', uppdaterat ' + kort(ds(upp)) : '') + (skaffVantFel ? '. Ändringar är inte sparade: ' + skaffVantFel : '') : '';
   SKPLATS.forEach(function (p) {
     var r = $('r' + p[1]), s = r.scrollTop, l = alla.filter(function (v) { return skPlats(v) === p[0]; }), grupper = {}, namn = [];
     tom(r); antal('n' + p[1], l.filter(function (v) { return !skSlut(v); }).length || null);
@@ -1826,15 +1889,25 @@ function ritaSkaff() {
 function skRad(v) {
   var slut = skSlut(v), d = skDagar(v), rad = el('div', 'rad skrad' + (slut ? ' slut' : '')), m = el('div', 'mitt'), ch = el('div', 'chips'), nyck = 'skaff|' + skNyck(v), har = paListan(v.namn);
   m.appendChild(el('div', 'namn', v.namn));
-  var sub = [d !== null && d <= 7 || slut ? v.kategori : '', slut ? '' : v.mangd, d !== null && d > 7 && !slut ? skTyp(v) + ' ' + skDatum(v.bastFore) : ''].filter(function (t) { return t; }).join(' · ');
+  var sub = [d !== null && d <= 7 || slut ? v.kategori : '', slut ? '' : skMangd(v), d !== null && d > 7 && !slut ? skTyp(v) + ' ' + skDatum(v.bastFore) : ''].filter(function (t) { return t; }).join(' · ');
   if (sub) m.appendChild(el('div', 'sub', sub));
   if (d !== null && d <= 7 && !slut) ch.appendChild(el('span', 'chip ' + (d < 0 && v.datumtyp !== 'uppskattat' ? 'ute' : 'klipp'), forsta(skTyp(v)) + (d < 0 && v.datumtyp !== 'uppskattat' ? ' var ' : ' ') + (d === 0 ? 'i dag' : kort(v.bastFore)) + (d < 0 && v.datumtyp === 'uppskattat' ? ', titta och lukta' : '')));
   if (v.osaker && !slut) ch.appendChild(el('span', 'chip medl', 'Osäker, kontrollera'));
   if (ch.firstChild) m.appendChild(ch);
+  var ant = slut ? null : skAntal(v);
+  if (ant && ant.n > 1) { // är bara en kvar räcker knappen Slut
+    var en = el('button', 'skett', 'Använd 1');
+    en.setAttribute('aria-label', 'Använd 1 av ' + v.namn + ', ' + ant.text + ' hemma');
+    en.onclick = function () { anvandEn(v); };
+    m.appendChild(en);
+  }
   rad.appendChild(m);
   var b = el('button', 'skslut', slut ? 'Finns' : 'Slut');
   b.setAttribute('aria-label', slut ? v.namn + ' finns hemma' : v.namn + ' är slut');
-  b.onclick = function () { if (slut) delete skaffSlut[skNyck(v)]; else skaffSlut[skNyck(v)] = v.sedd || '-'; skaffSpara(); ritaSkaff(); };
+  b.onclick = function () { // samma läge som i registret behöver inte skickas
+    var reg = !!v.slut && (!v.sedd || v.slut >= v.sedd);
+    skaffAndra(v, function (a) { if (!slut === reg) delete a.slut; else a.slut = !slut; });
+  };
   rad.appendChild(b);
   var k = el('button', 'eplus' + (vantande[nyck] ? ' vantar' : har ? ' har' : ''));
   k.innerHTML = har ? SKBOCK : SKPLUS;
@@ -1924,7 +1997,7 @@ function ritaRecept() {
 }
 function kopNyck(x, g) { return x.titel + '|' + g.vara; }
 function hemmaKnapp(x, g, v) { // tryck för att köpa varan ändå, till exempel om mängden inte räcker
-  var k = kopNyck(x, g), pa = !!kopAnda[k], b = el('button', 'hemma' + (pa ? ' kop' : ''), pa ? 'Köps ändå. Hemma: ' + v.namn : 'Hemma: ' + v.namn + (v.mangd ? ', ' + v.mangd : '')), d = el('div');
+  var k = kopNyck(x, g), pa = !!kopAnda[k], b = el('button', 'hemma' + (pa ? ' kop' : ''), pa ? 'Köps ändå. Hemma: ' + v.namn : 'Hemma: ' + v.namn + (v.mangd ? ', ' + skMangd(v) : '')), d = el('div');
   b.setAttribute('aria-pressed', pa);
   b.onclick = function () { if (receptVantar) return; if (pa) delete kopAnda[k]; else kopAnda[k] = true; ritaRecept(); };
   d.appendChild(b); return d;
