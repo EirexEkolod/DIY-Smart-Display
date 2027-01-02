@@ -1,7 +1,14 @@
 {
- "uppdaterad": "2027-01-01T09:58:45Z",
+ "uppdaterad": "2027-01-02T11:07:55Z",
  "varor": [
+  {"namn": "Fläskytterfilé, marinerad", "basvara": "fläsk", "mangd": "896 g", "plats": "Kyl", "kategori": "Kött", "bastFore": "2027-01-11", "datumtyp": "tryckt", "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
+  {"namn": "Proteinkvarg vanilj", "basvara": "kvarg", "mangd": "900 g förpackning, öppnad", "plats": "Kyl", "kategori": "Mejeri och ägg", "bastFore": "2027-01-17", "datumtyp": "tryckt", "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
+  {"namn": "Tillagad kyckling", "basvara": "matrester", "mangd": "2 lådor", "plats": "Kyl", "kategori": "Färdigmat och rester", "bastFore": "2027-01-04", "datumtyp": "uppskattat", "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
+  {"namn": "Tortelloni ricotta och prosciutto", "basvara": "tortelloni", "mangd": "250 g", "plats": "Kyl", "kategori": "Pasta, ris och gryn", "bastFore": "2027-01-27", "datumtyp": "tryckt", "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
   {"namn": "Vindruvor, gröna kärnfria", "basvara": "vindruvor", "mangd": "500 g", "plats": "Kyl", "kategori": "Frukt och bär", "bastFore": "2027-01-08", "datumtyp": "uppskattat", "tillagd": "2027-01-01", "sedd": "2027-01-01", "osaker": false},
+  {"namn": "Ägg", "basvara": "ägg", "mangd": "10 st", "plats": "Kyl", "kategori": "Mejeri och ägg", "bastFore": "2026-12-07", "datumtyp": "tryckt", "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
+  {"namn": "Citron", "basvara": "citron", "mangd": "5 st", "plats": "Skåp", "kategori": "Frukt och bär", "bastFore": null, "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
+  {"namn": "Lime", "basvara": "lime", "mangd": "2 st", "plats": "Skåp", "kategori": "Frukt och bär", "bastFore": null, "tillagd": "2027-01-02", "sedd": "2027-01-02", "osaker": false},
   {"namn": "Mango", "basvara": "mango", "mangd": "3 st", "plats": "Skåp", "kategori": "Frukt och bär", "bastFore": null, "tillagd": "2027-01-01", "sedd": "2027-01-01", "osaker": false}
  ]
 }
