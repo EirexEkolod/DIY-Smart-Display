@@ -21,6 +21,8 @@ button:focus,input:focus,select:focus{outline:2px solid #1f6fd1;outline-offset:2
 /* Ringen visas bara när man styr med tangentbord */
 .peka button:focus{outline:0}
 svg{display:block}
+/* Safari 10 struntar i display:flex på knappar. Ikonerna centreras därför med marginaler, och ikon + text ligger på rad som inline-block. */
+.plus svg,.eplus svg,#kugge svg{margin:0 auto}
 
 #app{display:flex;flex-direction:column;height:100%;padding:1.5rem 1.125rem 1.125rem}
 #topp{display:flex;flex:none;height:19rem;margin-bottom:1rem}
@@ -112,11 +114,12 @@ body:not(.bocka) .vara .prick{display:none}
 .kalrad .band{flex:none;width:.28rem;border-radius:.2rem;margin-right:.7rem;background:#2f7bd6}
 
 #sidor{flex:1;min-height:0;display:flex;position:relative}
-.sida{flex:1;min-height:0;display:none}
+/* Absolut placerade: annars räknar Safari 10 inte kortens höjd i procent, och de växer efter innehållet */
+.sida{position:absolute;top:0;left:0;right:0;bottom:0;display:none}
 .sida.visa{display:flex}
 #flikar{flex:none;display:flex;justify-content:flex-start;margin-top:.75rem;position:relative;padding-right:7.35rem}
 #flikar #ssKnapp{position:absolute;right:3.6rem;top:0;width:3rem;height:3rem;padding:0;justify-content:center;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
-#flikar #ssKnapp svg{width:1.3rem;height:1.3rem;margin:0;flex:none}
+#flikar #ssKnapp svg{width:1.3rem;height:1.3rem;margin:0 auto;flex:none}
 #flikar #ssKnapp span{display:none}
 /* Skärmsläckare */
 #ss{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:#000;cursor:pointer;overflow:hidden}
@@ -129,7 +132,8 @@ body:not(.bocka) .vara .prick{display:none}
 #ssTid b{display:block;font-size:4.2rem;font-weight:200;line-height:1;letter-spacing:-.03em}
 #ssTid span{display:block;font-size:1.25rem;margin-top:.3rem}
 #flikar #las{position:static;flex:none;margin-right:.75rem;height:3rem;padding:0 1.1rem 0 .9rem;border-radius:1.5rem;background:rgba(255,255,255,.45);color:#55504c}
-#flikar #las svg{width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
+#flikar #las svg{display:inline-block;vertical-align:middle;width:1.3rem;height:1.3rem;margin-right:.45rem;flex:none}
+#las span{display:inline-block;vertical-align:middle}
 #flikar #las.upp{background:#17181c;color:#fff}
 .bocka .rad{cursor:pointer}
 .bocka .prick{width:1.5rem;height:1.5rem;margin:-.1rem .65rem 0 0;border-width:.16rem;background:transparent;display:block}
@@ -142,7 +146,7 @@ body:not(.bocka) .vara .prick{display:none}
 #flikar button{height:2.6rem;padding:0 .72rem;border-radius:1.3rem;font-size:.98rem;font-weight:600;color:#55504c;display:flex;align-items:center;white-space:nowrap}
 #flikar .aktiv{background:#fff;color:#17181c;box-shadow:0 .1rem .35rem rgba(88,66,52,.22)}
 #flikar i{display:none;width:.55rem;height:.55rem;border-radius:50%;background:#e08a00;margin-left:.5rem}
-#flikar .varning i{display:block}
+#flikar .varning i{display:inline-block;vertical-align:middle}
 
 /* Lämna hemmet visar bara vädret överst, Till Signe ingenting */
 .utantopp #topp{display:none}
@@ -219,7 +223,7 @@ body:not(.bocka) .vara .prick{display:none}
 #kSkSok svg{flex:none;width:1.25rem;height:1.25rem;color:#5f5a56;margin-right:.7rem}
 #skSok{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1.15rem;color:inherit;padding:.2rem 0;outline:0;-webkit-appearance:none;border-radius:0}
 #skInfo{flex:none;font-size:.88rem;color:#5f5a56;margin-left:1rem}
-#skRad{flex:1;min-height:0;display:flex}
+#skRad{flex:1;min-height:0;display:flex;position:relative}
 #skRad .lista:last-child{margin-right:0}
 .skrad{align-items:center}
 .skrad .namn{font-weight:600}
@@ -368,7 +372,7 @@ body:not(.bocka) .vara .prick{display:none}
 .val button,#nyDag{height:2.6rem;margin:.25rem;padding:0 1rem;border-radius:1.3rem;background:#fff;color:#17181c;font-weight:600;font-size:.98rem;box-shadow:0 .1rem .3rem rgba(88,66,52,.22);display:flex;align-items:center}
 #nyDag{border:0;font-family:inherit;-webkit-appearance:none;min-width:9.5rem}
 .val .vald,#nyDag.vald{background:#17181c;color:#fff}
-.pp{display:block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;border:.14rem solid #a39a92}
+.pp{display:inline-block;vertical-align:middle;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;border:.14rem solid #a39a92}
 .pp.p4{border-color:#cf3f26;background:#cf3f26}.pp.p3{border-color:#f08c00;background:#f08c00}.pp.p2{border-color:#2f7bd6;background:#2f7bd6}
 #nyTips{margin-top:.8rem!important}
 #nyBesked{min-height:1.4rem;font-weight:600;margin-top:.6rem!important;color:#17181c!important}
@@ -471,18 +475,16 @@ body:not(.bocka) .vara .prick{display:none}
 .staende #vader{flex:none;height:19rem}
 .staende #listor{flex-wrap:wrap}
 .staende #flikar #las,.staende #flikar #ssKnapp{padding:0;width:3rem;justify-content:center}
-.staende #flikar #ssKnapp svg{margin:0}
+.staende #flikar #ssKnapp svg{margin:0 auto}
 .staende #ssKnapp span{display:none}
-.staende #flikar #las svg{margin:0}
+.staende #flikar #las svg{display:block;margin:0 auto}
 .staende #las span{display:none}
 .staende #flikar button{padding:0 .4rem;font-size:.8rem}
 .staende #signe{flex-wrap:wrap;align-content:stretch}
 .staende #matlag,.staende #rutiner{flex-direction:column}
-.staende #skRad{flex-wrap:wrap;align-content:flex-start}
-.staende #skRad .lista{flex:none;width:calc(50% - .5rem);height:calc(50% - .5rem);margin:0 1rem 1rem 0}
-.staende #skRad #kKyl{margin-right:1rem}
-.staende #skRad #kFrys{margin-right:0}
-.staende #skRad #kSkap{width:100%;margin:0}
+.staende #skRad .lista{position:absolute;top:0;left:0;width:calc(50% - .5rem);height:calc(50% - .5rem);margin:0}
+.staende #skRad #kFrys{left:auto;right:0}
+.staende #skRad #kSkap{top:auto;bottom:0;width:100%}
 .staende #kRutLista{width:auto;height:auto;max-height:28%;margin:0 0 1rem}
 .staende #kRLista{width:auto;height:30%;margin:0 0 1rem}
 .staende .rdelar{display:block}
@@ -516,6 +518,7 @@ body:not(.bocka) .vara .prick{display:none}
 .smal #nu{width:auto;padding:0 0 1rem}
 .smal .tim:nth-child(n+7){display:none}
 .smal #sidor,.smal .sida.visa{display:block}
+.smal .sida{position:static}
 .smal #app{padding-bottom:5rem}
 .smal #flikar{position:fixed;left:0;right:0;bottom:.8rem;z-index:3}
 .smal #flikar div{background:#ddd6cd}
@@ -529,13 +532,13 @@ body:not(.bocka) .vara .prick{display:none}
 .smal #kRLista{height:auto;max-height:22rem}
 .smal #kRutLista{height:auto}
 .smal #skRad{display:block}
-.smal #skRad .lista,.smal #skRad #kSkap{width:100%;height:auto;margin:0 0 1rem}
+.smal #skRad .lista,.smal #skRad #kSkap{position:static;width:100%;height:auto;margin:0 0 1rem}
 .smal #kSkSok{flex-wrap:wrap}
 .smal #skInfo{width:100%;margin:.3rem 0 0}
 .smal #kBild{height:75vw;margin-bottom:1rem}
 .smal #flikar #ssKnapp{display:none}
 .smal #flikar #las{position:absolute;top:0;left:.6rem;padding:0;width:3rem;justify-content:center;background:#ddd6cd}
-.smal #flikar #las svg{margin:0}
+.smal #flikar #las svg{display:block;margin:0 auto}
 .smal #las span{display:none}
 .smal.mork #flikar div{background:#2d2724}
 .smal #inkop .erbj .rulla{max-height:30rem}
